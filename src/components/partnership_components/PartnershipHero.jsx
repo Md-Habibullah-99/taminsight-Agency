@@ -30,7 +30,7 @@ export default function PartnershipHero() {
           </div>
           
           <div className="partnership_hero-button-container">
-            <BecomeSoemthingButton to="https://www.guthib.com" label="Become our paprtner" className="" onClick icon={true} />
+            <BecomeSoemthingButton to="/partnership_form" label="Become Our Partner" className="" onClick icon={true} />
           </div>
           
           

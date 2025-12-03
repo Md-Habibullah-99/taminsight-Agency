@@ -8,7 +8,7 @@ import LookingFor from "../partnership_components/LookingFor";
 import PartnershipBenifits_last from "../partnership_components/PartnershipBenifits_last";
 import PartnershipFAQItem from "../partnership_components/PartnershipFAQs";
 import AffiliateSupport from "../affiliate_components/AffiliateSupport";
-import BecomeAffiliatePartnerSection from "../affiliate_components/BecomeAffiliatePartnerSection";
+import BecomePartnerSection from "../sub_components/BecomePartnerSection";
 
 
 export default function Partnership() {
@@ -23,7 +23,7 @@ export default function Partnership() {
       <PartnershipBenifits_last />
       <PartnershipFAQItem />
       <AffiliateSupport />
-      <BecomeAffiliatePartnerSection text={"Become Our Partner"} />
+      <BecomePartnerSection text={"Become Our Partner"} />
     </>
   );
 }

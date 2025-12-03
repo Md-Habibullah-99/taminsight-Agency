@@ -1,11 +1,11 @@
 
-import AffiliateForm from "../affiliate_components/AffiliateForm"
+import Form from "../sub_components/Form"
 
 
 export default function AffiliateFormPage (){
   return (
     <>
-    <AffiliateForm />
+    <Form />
     </>
   )
 }

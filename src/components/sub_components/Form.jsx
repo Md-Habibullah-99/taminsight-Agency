@@ -4,11 +4,14 @@ import React, { useState } from 'react';
 // 🚨 IMPORTANT: REPLACE THIS WITH YOUR ACTUAL FORMSPREE FORM ID
 const FORMSPREE_FORM_ID = 'f/mblzwapb';
 
-export default function AffiliateForm() {
+export default function Form({
+  title = 'Join In Our Affiliate Program',
+  dropDownTitle = 'What Are We Looking?'
+}) {
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
-    weAreLookingFor: 'What Are We Looking?',
+    weAreLookingFor: dropDownTitle,
     companyLink: '',
     jobTitle: '',
     referralReason: '',
@@ -64,7 +67,7 @@ export default function AffiliateForm() {
         setFormData({
           fullName: '',
           email: '',
-          weAreLookingFor: 'What Are We Looking?',
+          weAreLookingFor: dropDownTitle,
           companyLink: '',
           jobTitle: '',
           referralReason: '',
@@ -102,7 +105,7 @@ export default function AffiliateForm() {
       <div className="hero_header ">
         <div data-scroll-reveal="" className="hero_content is-home">
           <h2 className="hero_heading heading-gradient">
-            Join In Our Affiliate Program
+            {title}
           </h2>
 
           {/* Attach handleSubmit to the form */}
@@ -138,8 +141,8 @@ export default function AffiliateForm() {
               required
             >
               {/* Note: The 'name' attribute must match the state key */}
-              <option value="What Are We Looking?" disabled>
-                What Are We Looking?
+              <option value={dropDownTitle} disabled>
+                {dropDownTitle}
               </option>
               <option value="Individual Entrepreneur">1. Individual Entrepreneur</option>
               <option value="Strong Interpersonal">2. Strong Interpersonal</option>

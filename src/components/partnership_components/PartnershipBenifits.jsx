@@ -126,7 +126,7 @@ export default function PartnershipBenifits() {
 
           </div>
           <div className="affiliate-partner-bottom-button-container">
-            <BecomeSoemthingButton />
+            <BecomeSoemthingButton to="/partnership_form" label="Become Our Partner"/>
           </div>
         </div>
       </div>

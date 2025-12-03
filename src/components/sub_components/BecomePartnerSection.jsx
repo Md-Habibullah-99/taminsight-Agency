@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 
-export default function BecomeAffiliatePartnerSection({text}) {
+export default function BecomePartnerSection({text}) {
   return (
     <>
       <div className="affiliate-program" id="program">

@@ -60,7 +60,7 @@ export default function SharedResponsibility() {
             <h6>journey with Reestify today! </h6>
           </div>
           <div>
-            <BecomeSoemthingButton label="Become Our Partner" />
+            <BecomeSoemthingButton to="/partnership_form" label="Become Our Partner" />
           </div>
         </div>
         <div className="reasponsibility_content-container">
