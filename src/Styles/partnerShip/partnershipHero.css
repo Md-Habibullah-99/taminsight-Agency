@@ -65,7 +65,7 @@
 
 .free_value-hero .free_value {
   position: absolute;
-  top: -72px;
+  top: 0px;
   left: 1056px;
   z-index: 2;
   /* Restore interactivity for this floating badge */
