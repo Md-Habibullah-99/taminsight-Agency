@@ -1,10 +1,10 @@
 import React from "react";
-import AnimatedCards from "../sub_components/AnimatedCards";
-import LottiePlayer from "../sub_components/LottiePlayer";
+import AnimatedCards from "./AnimatedCards";
+import LottiePlayer from "./LottiePlayer";
 import options from "../../data/process/supportCardOptions.json";
 
 
-export default function AffiliateSupport (){
+export default function Support (){
   return (
     <section id="how-it-works" className="services">
       <div id="process" className="c-bg-filled gradient-process"></div>

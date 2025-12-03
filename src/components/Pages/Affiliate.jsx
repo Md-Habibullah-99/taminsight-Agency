@@ -4,7 +4,7 @@ import AffiliateModel from "../affiliate_components/Model";
 import Program from "../affiliate_components/Program";
 import WhyShouldJoin from "../affiliate_components/WhyShouldJoin";
 import AffiliateFAQItem from "../affiliate_components/AffiliateFAQ";
-import AffiliateSupport from "../affiliate_components/AffiliateSupport";
+import Support from "../sub_components/Support";
 import BecomePartnerSection from "../sub_components/BecomePartnerSection";
 
 
@@ -16,7 +16,7 @@ function Affiliate() {
       <Program />
       <WhyShouldJoin />
       <AffiliateFAQItem />
-      <AffiliateSupport />
+      <Support />
       <BecomePartnerSection text={"Become Our Affiliate Partner"}/>
     </>
   )

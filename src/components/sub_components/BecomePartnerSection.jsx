@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 
-export default function BecomePartnerSection({text}) {
+export default function BecomePartnerSection({text, to="/affiliate_form"}) {
   return (
     <>
       <div className="affiliate-program" id="program">
@@ -8,7 +8,7 @@ export default function BecomePartnerSection({text}) {
         <div className="affiliate_program__bg"></div>
           <div className="container-large become_our_affiliate_partner_section_content_container-main">
             <div className="section-header is-section-align-left">
-              <Link to="/affiliate_form" className="become-affiliate-align-left">
+              <Link to={to} className="become-affiliate-align-left">
                 <div className="become_our_affiliate_partner_section_content_container">
                   <div data-scroll-reveal="" className="text-eyebrow">
                     <div>Think We Can Help?</div>
