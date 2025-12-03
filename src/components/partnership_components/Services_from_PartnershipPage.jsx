@@ -15,8 +15,8 @@ export default function Services({servicesArr = []}) {
         
       </div>
       <div className="partner-services_bottom-value">
-        <div>Total Free Value <span className="price">$3000</span>
-          <a href="https://www.guthib.com">
+        <div className="total-value-wrapper">Total Free Value <span className="price">$3000</span>
+          <a href="https://www.guthib.com" className="grab-offer-link">
             <Grab_Value content={["Grab Your", "Offer"]} />
           </a>
         </div>
