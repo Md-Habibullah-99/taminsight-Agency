@@ -108,6 +108,12 @@ const Hero = () => {
             <div className="company-img-container">
               <img src="images/companyLogo/bcbLogo.png" alt="BCB Logo" className="bcb-logo-img" />
             </div>
+            <div className="company-img-container">
+              <img src="images/companyLogo/team_alpha.png" alt="Team Alpha Logo" className="team-alpha-logo" />
+            </div>
+            <div className="company-img-container">
+              <img src="images/companyLogo/badc_logo.png" alt="BADC Logo" className="badc-logo" />
+            </div>
           </div>
         </div>
       </div>
