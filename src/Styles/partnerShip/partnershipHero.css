@@ -29,6 +29,8 @@
   /* So the image tucks under the headline nicely but remains responsive */
   margin-top: clamp(-240px, -14vw, -272px);
   margin-bottom: 56px;
+  margin-left: auto;
+  margin-right: auto;
   max-width: calc(124ch + var(--space--80));
   padding-left: calc(68ch + var(--space--80) - 108px);
   padding-right: calc(8ch + var(--space--80) - 124px);
@@ -65,7 +67,7 @@
 
 .free_value-hero .free_value {
   position: absolute;
-  top: -72px;
+  top: 0px;
   left: 1056px;
   z-index: 2;
   /* Restore interactivity for this floating badge */
@@ -148,11 +150,6 @@
 }
 
 @media (max-width: 640px) {
-  .partnership_hero-image-container {
-    margin-top: 0; /* Avoid aggressive overlap on small screens */
-    padding-left: 16px;
-    padding-right: 16px;
-  }
   .partnership_hero-image-inner-container {
     aspect-ratio: 4 / 3;
     border-radius: 18px;

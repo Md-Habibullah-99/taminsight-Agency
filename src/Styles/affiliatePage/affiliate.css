@@ -42,6 +42,7 @@
 .become_our_affiliate_partner_section_content_container-main {
   padding-top: 52px;
   padding-bottom: 44px;
+  padding-left: 1vw;
   margin-bottom: -32px;
 }
 
@@ -82,6 +83,7 @@
    Duplicated from affiliate_hero.css so this section can be styled independently
 ============================= */
 .whyshouldjoin_header {
+  margin-left: 3vw;
   display: flex;
   flex-flow: row;
   align-items: center;

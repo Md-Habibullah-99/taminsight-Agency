@@ -70,21 +70,27 @@
 .benefits-cart-container-container{
   display: flex;
   justify-content: center;
+  width: 100%;
+  padding-inline: clamp(12px, 4vw, 32px);
 }
 .benefits-cart-container {
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
-  max-width: 1024px;
-	gap: 16px;
+  max-width: min(1200px, 94vw);
+	gap: 20px;
+  align-items: stretch;
 }
 
 .benefits-card-left_right{
 	display: flex;
 	flex-direction: column;
-	.benefits-cart-inner-container {
+  justify-content: space-between;
+  align-self: stretch;
+  gap: 24px;
+	/* .benefits-cart-inner-container {
 		margin-top: 16px;
 		margin-bottom: 8px;
-	}
+	} */
 }
 
 .benefit-card {
@@ -100,6 +106,7 @@
 	padding-bottom: 28px;
 	margin-left: 0;
 	margin-right: 0;
+  height: auto;
 }
 
 .benefit-card:hover {
@@ -162,6 +169,7 @@
 @media (max-width: 991px) {
 	.benefits-cart-container {
 		gap: 16px;
+		grid-template-columns: 1fr 1fr;
 	}
 	.benefit-card {
 		max-width: none;
@@ -171,9 +179,11 @@
 @media (max-width: 640px) {
 	.benefits-cart-container {
 		gap: 16px;
+		grid-template-columns: 1fr;
 	}
 	.benefit-card {
 		flex: 0 1 auto;
+		width: 100%;
 	}
 	.benefit-bottom-button-container {
 		margin-top: 56px;
@@ -191,5 +201,12 @@
 		margin-inline: auto;
 		padding-bottom: 32px;
 	}
+}
+
+/* Align bottom button center and spacing */
+.affiliate-partner-bottom-button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(24px, 4vw, 40px);
 }
 
