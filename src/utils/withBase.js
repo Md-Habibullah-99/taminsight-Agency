@@ -1,5 +1,4 @@
-// Prefix a relative path with Vite's base at runtime ("/" in dev, 
-// "/<repo>/" on GitHub Pages in production).
+// Prefix a relative path with Vite's base at runtime.
 export function withBase(path = "") {
   const base = (import.meta.env?.BASE_URL ?? "/");
   const cleanBase = base.endsWith("/") ? base.slice(0, -1) : base;
