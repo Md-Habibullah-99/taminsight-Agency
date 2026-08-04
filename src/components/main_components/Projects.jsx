@@ -280,7 +280,7 @@ function Projects() {
                           alt=""
                           src={withBase('/images/selectedProjects/logo&identity/tamim-khan-logo-design-04-1080.jpg')}
                           loading="lazy" className="img_absolute" /><img sizes="(max-width: 1000px) 100vw, 1000px"
-                            srcSet={[500,800,1000].map(w=>`${withBase('/images/selectedProjects/logo&identity/tamim-khan-logo-design-05-'+w+'.jpg')} ${w}w`).join(', ')}
+                            srcSet={[500,800].map(w=>`${withBase('/images/selectedProjects/logo&identity/tamim-khan-logo-design-05-'+w+'.jpg')} ${w}w`).join(', ')}
                             alt=""
                             src={withBase('/images/selectedProjects/logo&identity/tamim-khan-logo-design-05-1080.jpg')}
                             loading="lazy" className="img_absolute" /></div>

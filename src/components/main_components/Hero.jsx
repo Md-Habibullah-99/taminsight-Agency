@@ -24,7 +24,7 @@ const Hero = () => {
             <p>Since 2018, I've helped 50+ founders transform their brands across SaaS, AI, dating, healthcare,
               e-commerce, fashion and more through designs that create meaningful connections.<br /></p>
           </div>
-          <div data-scroll-reveal="" className="hero_cta is-home"><a href="#plans"
+          <div data-scroll-reveal="" className="hero_cta is-home"><a href="/#/#plans"
               className="btn_cta btn-primary w-inline-block">
               <div className="btn_content">
                 <div className="weight-bold">See more</div><svg xmlns="http://www.w3.org/2000/svg"
