@@ -3,7 +3,7 @@ import BecomeButton from "../sub_components/BecomeAffiliateButton";
 export default function AffiliateHero() {
   return (
     <>
-      <div className="hero_header is_affiliate">
+      <div className="hero_header is_affiliate" id="top">
         <div className="hero_header_title-container">
           <div className="affiliate_hero-title-mini">SHARE, GET PAID, REPEAT</div>
           <h1 className="work_areas">

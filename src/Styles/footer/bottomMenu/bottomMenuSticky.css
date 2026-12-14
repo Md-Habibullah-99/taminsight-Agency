@@ -1,3 +1,22 @@
-.bottom-menu-sticky{
+/*
+ * Sticky (not fixed) so the pill stops at the end of the page content instead of
+ * covering the footer. The wrapper is zero-height so it reserves no space in the
+ * page flow; the pill overflows upward from the anchor (flex-end alignment).
+ */
+.bottom-menu-sticky {
   position: sticky;
+  bottom: 0;
+  height: 0;
+  padding-bottom: 0;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.bottom-menu-sticky > .bottom-menu-wrap {
+  margin-bottom: 2vw;
+  pointer-events: auto;
+}
+
+.bottom-menu-sticky .menu_link-text {
+  white-space: nowrap;
 }

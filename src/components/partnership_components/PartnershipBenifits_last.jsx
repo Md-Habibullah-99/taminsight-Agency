@@ -24,7 +24,7 @@ export default function PartnershipBenifits_last() {
   ]
   
   return (
-    <section className="intro">
+    <section className="intro" id="partners">
       <div className="c-bg-filled into-gradient"></div>
       <div className="global-padding global-padding-section">
         <div className="container-large">

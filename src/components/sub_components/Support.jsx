@@ -2,9 +2,9 @@ import AnimatedCards from "./AnimatedCards";
 import options from "../../data/process/supportCardOptions.json";
 
 
-export default function Support (){
+export default function Support({ id = "support" }) {
   return (
-    <section className="services">
+    <section className="services" id={id}>
       <div className="c-bg-filled gradient-process"></div>
       <div className="global-padding global-padding-section">
         <div className="container-large">

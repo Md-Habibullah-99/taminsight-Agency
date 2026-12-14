@@ -4,7 +4,7 @@ import howAffiliateWorks from "../../data/affiliate/howAffiliateWorks.json"
 export default function AffiliateModel() {
   return (
     <>
-      <div className="hero_header is-home affiliate-model">
+      <div className="hero_header is-home affiliate-model" id="overview">
         {/* Background gradient for affiliate model */}
         <div className="affiliate-model__bg"></div>
 

@@ -7,7 +7,7 @@ import howPartnershipWorks from "../../data/partnership/howPartnershipWorks.json
 export default function PartnershipHowitsWorks(){
   return (
     <>
-  <div className="hero_header is-home affiliate-model">
+  <div className="hero_header is-home affiliate-model" id="plan">
     {/* Background gradient for affiliate model */}
     <div className="affiliate-model__bg"></div>
         

@@ -1,20 +1,13 @@
 import { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { NavHashLink } from 'react-router-hash-link';
 import gsap from 'gsap';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 
 gsap.registerPlugin(ScrollToPlugin);
 
-const LINKS = [
-  { id: 'home', label: null },
-  { id: 'projects', label: 'Work' },
-  { id: 'process', label: 'Process' },
-  { id: 'plans', label: 'Plans' },
-  { id: 'quick-intro', label: 'About' },
-  { id: 'faqs', label: 'Faqs' },
-];
-
 const SHOW_AFTER_PX = 500;
+const HIDDEN_OFFSET_PX = 100; // slide distance (the sticky wrapper is zero-height, so % would be 0)
 const SHAPE_TRANSITION_MS = 1000;
 const SCROLL_DURATION_S = 1;
 const SCROLL_OFFSET_PX = -80;
@@ -33,8 +26,12 @@ function scrollWithOffset(el) {
   });
 }
 
-/** Sticky pill menu at the bottom of the home page with a sliding "active" shape and scroll-spy. */
-export default function BottomMenuSticky() {
+/**
+ * Sticky pill menu at the bottom of a page with a sliding "active" shape and scroll-spy.
+ * `links`: [{ id, label, also? }] — first entry is the back-to-top icon (see data/sectionNav.js).
+ */
+export default function BottomMenuSticky({ links: navLinks = [] }) {
+  const { pathname } = useLocation();
   const stickyRef = useRef(null);
   const menuRef = useRef(null);
   const shapeRef = useRef(null);
@@ -73,15 +70,29 @@ export default function BottomMenuSticky() {
     links().forEach((link) => classObserver.observe(link, { attributes: true, attributeFilter: ['class'] }));
 
     // --- Show the menu only after scrolling past the hero ---
-    gsap.set(sticky, { y: '100%', autoAlpha: 0 });
+    gsap.set(sticky, { y: HIDDEN_OFFSET_PX, autoAlpha: 0 });
+    // ...and hide it again once the footer comes into view, so it never covers the
+    // closing CTA band or the footer.
+    const footer = document.querySelector('footer');
+    let shown = null;
     const onScroll = () => {
-      const show = window.scrollY > SHOW_AFTER_PX;
-      gsap.to(sticky, { y: show ? '0%' : '100%', scale: show ? 1 : 0.8, autoAlpha: show ? 1 : 0, duration: 1, ease: 'power3.out' });
+      const footerInView = footer ? footer.getBoundingClientRect().top < window.innerHeight : false;
+      const show = window.scrollY > SHOW_AFTER_PX && !footerInView;
+      if (show === shown) return;
+      shown = show;
+      gsap.to(sticky, { y: show ? 0 : HIDDEN_OFFSET_PX, scale: show ? 1 : 0.8, autoAlpha: show ? 1 : 0, duration: 1, ease: 'power3.out' });
     };
     window.addEventListener('scroll', onScroll);
 
     // --- Scroll-spy: mark the link of the section in the middle of the viewport ---
-    const sections = LINKS.map(({ id }) => document.getElementById(id)).filter(Boolean);
+    // Each observed section maps to the menu link it highlights.
+    const linkIdBySection = new Map();
+    navLinks.forEach(({ id, also = [] }) => [id, ...also].forEach((sid) => linkIdBySection.set(sid, id)));
+    const sections = Array.from(linkIdBySection.keys())
+      .map((sid) => document.getElementById(sid))
+      .filter(Boolean)
+      .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    const linkIdFor = (el) => linkIdBySection.get(el.id);
     let currentId = null;
     let pendingClickId = null;
     let lockUntil = 0;
@@ -131,13 +142,13 @@ export default function BottomMenuSticky() {
     const sectionObserver = new IntersectionObserver((entries) => {
       const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
       const target = visible.length ? visible[0].target : sectionAtViewportMiddle();
-      if (target) setActive(target.id);
+      if (target) setActive(linkIdFor(target));
     }, { rootMargin: '-45% 0px -45% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] });
     sections.forEach((s) => sectionObserver.observe(s));
 
     const sync = () => {
       const target = sectionAtViewportMiddle();
-      if (target) setActive(target.id);
+      if (target) setActive(linkIdFor(target));
       updateShape();
     };
     const initTimeout = setTimeout(sync, 100);
@@ -151,20 +162,20 @@ export default function BottomMenuSticky() {
       window.removeEventListener('resize', sync);
       menu.removeEventListener('click', onMenuClick);
     };
-  }, []);
+  }, [navLinks]);
 
   return (
     <div className="bottom-menu-sticky" ref={stickyRef}>
       <div className="bottom-menu-wrap">
         <nav className="bottom-menu" ref={menuRef} aria-label="Page sections">
-          {LINKS.map(({ id, label }) => (
+          {navLinks.map(({ id, label }, index) => (
             label ? (
-              <NavHashLink key={id} smooth to={`/#${id}`} className="bottom-menu-link w-inline-block" activeClassName="active" scroll={scrollWithOffset}>
-                <p className={`menu_link-text${id === 'projects' ? '' : ' fw2'}`}>{label}</p>
+              <NavHashLink key={id} smooth to={`${pathname}#${id}`} className="bottom-menu-link w-inline-block" activeClassName="active" scroll={scrollWithOffset}>
+                <p className={`menu_link-text${index === 1 ? '' : ' fw2'}`}>{label}</p>
                 <div className="bottom-menu-link-bg"></div>
               </NavHashLink>
             ) : (
-              <NavHashLink key={id} smooth to={`/#${id}`} className="bottom-menu-link is-link-icon w-inline-block" activeClassName="active" scroll={scrollWithOffset} aria-label="Back to top">
+              <NavHashLink key={id} smooth to={`${pathname}#${id}`} className="bottom-menu-link is-link-icon w-inline-block" activeClassName="active" scroll={scrollWithOffset} aria-label="Back to top">
                 <div className="bottom-menu-link-bg is-link-bg"></div>
                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24" fill="none" className="svgsprite svg-s-32" aria-hidden="true">
                   <path

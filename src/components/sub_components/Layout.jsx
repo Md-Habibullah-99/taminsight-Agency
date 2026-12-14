@@ -3,6 +3,8 @@ import Header from "../main_components/Header";
 import Footer from "../main_components/Footer";
 import useCustomCursor from "../../hooks/useCustomCursor";
 import useReloadOnBfcacheRestore from "../../hooks/useReloadOnBfcacheRestore";
+import BottomMenuSticky from "./BottomMenu_stickey";
+import { SECTION_NAV } from "../../data/sectionNav";
 
 export default function Layout() {
   const { dotRef, outlineRef, outerOutlineRef, tooltipRef } = useCustomCursor();
@@ -10,6 +12,7 @@ export default function Layout() {
   const { pathname } = useLocation();
   // The "click to copy email" band is hidden on affiliate routes.
   const isAffiliatePage = pathname.startsWith('/affiliate');
+  const sectionLinks = SECTION_NAV[pathname];
 
   return (
     <>
@@ -26,6 +29,8 @@ export default function Layout() {
       <main>
         <Outlet />
       </main>
+      {/* Re-mount per route so the scroll-spy binds to the new page's sections. */}
+      {sectionLinks && <BottomMenuSticky key={pathname} links={sectionLinks} />}
       <Footer showPrimaryUp={!isAffiliatePage} />
     </>
   );

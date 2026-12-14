@@ -8,7 +8,7 @@ const cards = partnerCategories.map(({ value, img, description }) => ({ title: v
 
 export default function LookingFor() {
   return (
-    <section className="services">
+    <section className="services" id="looking-for">
       <div className="c-bg-filled gradient-process"></div>
       <div className="global-padding global-padding-section">
         <div className="container-large">

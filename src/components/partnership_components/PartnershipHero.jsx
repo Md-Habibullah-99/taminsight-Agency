@@ -8,7 +8,7 @@ import Grab_Value from "../sub_components/Grab_Value"
 
 export default function PartnershipHero() {
   return (
-    <section className="partnership_hero">
+    <section className="partnership_hero" id="top">
       <div className="hero_header whyshouldjoin_header global-padding-section-left-right partnership_header">
         <div className="hero_header_title-container whyshouldjoin_title-container ">
           <h6 className="">JOIN US TODAY TO</h6>

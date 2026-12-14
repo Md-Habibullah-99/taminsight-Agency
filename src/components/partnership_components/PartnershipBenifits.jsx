@@ -82,7 +82,7 @@ export default function PartnershipBenifits() {
 
   return (
     <>
-      <div className="affiliate-program affiliate-program_container">
+      <div className="affiliate-program affiliate-program_container" id="benefits">
         {/* color gradient */}
         <div className="affiliate_program__bg"></div>
         <div className="global-padding global-padding-section">

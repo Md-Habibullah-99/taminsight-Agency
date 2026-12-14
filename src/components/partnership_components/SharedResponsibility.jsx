@@ -54,7 +54,7 @@ export default function SharedResponsibility() {
   ]
   
   return (
-    <div className="shared_reasponsibility-main-container">
+    <div className="shared_reasponsibility-main-container" id="roles">
       <div className="shared_reasponsibility-sub-container">
         <div className="reasponsibility_content-container">
           <h2>Shared Responsibility, Collaborative Growth</h2>
