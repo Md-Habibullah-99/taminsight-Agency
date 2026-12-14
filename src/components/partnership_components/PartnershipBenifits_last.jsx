@@ -1,6 +1,9 @@
 
 
-import { Link } from "react-router-dom";
+import CtaLink from "../ui/CtaLink";
+import { AsteriskIcon } from "../ui/Icons";
+import { withBase } from "../../utils/withBase";
+import { PLACEHOLDER_URL } from "../../data/site";
 
 export default function PartnershipBenifits_last() {
   
@@ -9,31 +12,26 @@ export default function PartnershipBenifits_last() {
       name: "Alicia Jarrett",
       title: "Co-Founder, SCO",
       image: "/images/cats/horaizontalCat.jpg",
-      video_link: "https://www.guthib.com"
+      video_link: PLACEHOLDER_URL
     }
     ,
     {
       name: "Mina Soliman",
       title: "Founder at Culturize.inc",
       image: "/images/cats/horaizontalCat.jpg",
-      video_link: "https://www.guthib.com"
+      video_link: PLACEHOLDER_URL
     }
   ]
   
   return (
-    <section id="quick-intro" className="intro">
+    <section className="intro">
       <div className="c-bg-filled into-gradient"></div>
       <div className="global-padding global-padding-section">
         <div className="container-large">
           <div className="quickintro-grid">
             <div className="quickintro-grid__item is-left partner-benifits-last">
               <div data-scroll-reveal="" className="text-eyebrow is-intro">
-                <div className="icon-16">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 200 200"
-                    fill="none" className="svgsprite">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M120 0H80V51.7157L43.4315 15.1472L15.1472 43.4314L51.7158 80H0V120H51.7157L15.1472 156.568L43.4315 184.853L80 148.284V200H120V148.284L156.569 184.853L184.853 156.569L148.284 120H200V80H148.284L184.853 43.4314L156.569 15.1471L120 51.7157V0Z" fill="currentColor"></path>
-                  </svg>
-                </div>
+                <div className="icon-16"><AsteriskIcon /></div>
                 <div className="pl-8 fw2">BENEFITS<br /></div>
               </div>
               <h4>Our Partners</h4>
@@ -42,40 +40,25 @@ export default function PartnershipBenifits_last() {
               </div>
 
               <div className="become-partner--benefits">
-                <div className="price_card_footer"><Link to="/partnership_form"
-                  className="btn_cta btn-white w-inline-block">
-                  <div className="btn_content"><span>Become Our Partner</span><svg xmlns="http://www.w3.org/2000/svg"
-                    className="svgsprite btn_icon icon" width="100%" viewBox="0 0 16 16" fill="none">
-                    <path d="M9.33333 4L13.5 8L9.33333 12M13 8H2.5" stroke="currentColor" stroke-width="1.5"
-                      stroke-linecap="square"></path>
-                  </svg></div>
-                </Link></div>
+                <div className="price_card_footer">
+                  <CtaLink to="/partnership_form" variant="white" labelClassName="">Become Our Partner</CtaLink>
+                </div>
 
               </div>
-{/* 
-              <div className="ourpartners-bottom-part-is-left">
-                <div className="ourpartners-bottom-part-is-left-elements">
-                  <div className="ourpartners-bottom-part-is-left-title">125<div className="plus text-eyebrow is-intro">+</div></div>
-                  <div className="ourpartners-bottom-part-is-left-description">Project Accomplished</div>
-                </div>
-                <div className="ourpartners-bottom-part-is-left-elements">
-                  <div className="ourpartners-bottom-part-is-left-title">85<div className="plus text-eyebrow is-intro">+</div></div>
-                  <div className="ourpartners-bottom-part-is-left-description">Happy Clients</div>
-                </div>
-              </div> */}
+
 
             </div>
-            <div class="quickintro-grid__item is-right">
-              <div class="our-partners-image_card-container" data-scroll-reveal="">
+            <div className="quickintro-grid__item is-right">
+              <div className="our-partners-image_card-container" data-scroll-reveal="">
                 {
-                  our_partners.map((partner, idx) => (
-                    <div class="our-partners-image-card" key={idx}>
-                      <div class="our-partners-image-container">
+                  our_partners.map((partner) => (
+                    <div className="our-partners-image-card" key={partner.name}>
+                      <div className="our-partners-image-container">
                         
-                        <div class="overlay-content">
+                        <div className="overlay-content">
                           <div className="play-icon">
                             <a href={partner.video_link}>
-                            <img src="/public/images/play.png" alt="" />
+                            <img src={withBase("/images/play.png")} alt={`Play ${partner.name} video`} />
                             </a>
                             </div>
                           <div className="overlay-content-text">
@@ -84,7 +67,7 @@ export default function PartnershipBenifits_last() {
                           </div>
                         </div>
 
-                        <img src={partner.image} alt="" />
+                        <img src={withBase(partner.image)} alt={partner.name} />
                       </div>
                     </div>
                   ))

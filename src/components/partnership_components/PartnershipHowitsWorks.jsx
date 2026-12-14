@@ -1,14 +1,13 @@
 
 
-import AnimatedCards from "../sub_components/AnimatedCards"
-import LottiePlayer from "../sub_components/LottiePlayer"
+import AnimatedCards from "../sub_components/AnimatedCards";
 import howPartnershipWorks from "../../data/partnership/howPartnershipWorks.json"
 
 
-export default function PartnershipHowitsWorks({ animate = true }){
+export default function PartnershipHowitsWorks(){
   return (
     <>
-  <div id="delete-vars-btn" className="hero_header is-home affiliate-model">
+  <div className="hero_header is-home affiliate-model">
     {/* Background gradient for affiliate model */}
     <div className="affiliate-model__bg"></div>
         
@@ -27,15 +26,7 @@ export default function PartnershipHowitsWorks({ animate = true }){
           
           <div className="global-padding">
             <div className="container-large">
-          <AnimatedCards
-                items={howPartnershipWorks}
-                getKey={(_, idx) => idx}
-                renderIcon={(item) => item?.lottie_src ? <LottiePlayer src={item.lottie_src} /> : null}
-                animate={animate}
-                aos={{ animation: 'fade-up', delayStep: 100 }}
-                className="simple_steps"
-                itemClassName="simple_steps_item"
-              />
+          <AnimatedCards items={howPartnershipWorks} />
             </div>
           </div>
         </div>

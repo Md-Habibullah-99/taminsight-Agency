@@ -1,30 +1,28 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
-// Scrolls window to top whenever the route changes
+// Scrolls window to top whenever the route changes.
 export default function ScrollToTop() {
-  const location = useLocation()
+  const { pathname, hash, key } = useLocation()
 
   useEffect(() => {
-    // If a custom smooth scroll was just initiated (e.g., GSAP via BottomMenu), skip auto scroll.
+    // A GSAP smooth scroll (bottom menu) is running: don't interrupt it.
     if (window.__customSmoothScrollActive) return
 
-    // Ignore router path hashes like "#/route"; only honor element ids like "#section"
-    const isRouteHash = location.hash.startsWith('#/')
-    if (location.hash && !isRouteHash) {
+    // Router hashes look like "#/route"; only element ids like "#section" are scroll targets.
+    if (hash && !hash.startsWith('#/')) {
       try {
-        const el = document.querySelector(location.hash)
+        const el = document.querySelector(hash)
         if (el) {
-          // Let HashLink/GSAP handle smoothness elsewhere
           el.scrollIntoView({ behavior: 'auto', block: 'start' })
           return
         }
-      } catch (_) {
-        // fall through to top
+      } catch {
+        // invalid selector: fall through to top
       }
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
-  }, [location.pathname, location.hash, location.key])
+  }, [pathname, hash, key])
 
   return null
 }

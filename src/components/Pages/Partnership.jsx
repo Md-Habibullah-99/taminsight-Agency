@@ -13,7 +13,7 @@ import BecomePartnerSection from "../sub_components/BecomePartnerSection";
 
 export default function Partnership() {
   return (
-    <>
+    <div className="page_wrap">
       <PartnershipHero />
       <PartnershipHowitsWorks />
       <PartnershipBenifits />
@@ -24,6 +24,6 @@ export default function Partnership() {
       <PartnershipFAQItem />
       <Support />
       <BecomePartnerSection text={"Become Our Partner"} to={"/partnership_form"}/>
-    </>
+    </div>
   );
 }

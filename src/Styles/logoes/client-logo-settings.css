@@ -202,3 +202,10 @@
     max-width: 70px;
   } */
 }
+/* "Brands I've Worked With" heading (was an inline style in Hero.jsx) */
+.clients_logo_heading {
+  font-size: 1.3rem;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space--24);
+  text-align: center;
+}

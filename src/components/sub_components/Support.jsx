@@ -1,13 +1,11 @@
-import React from "react";
 import AnimatedCards from "./AnimatedCards";
-import LottiePlayer from "./LottiePlayer";
 import options from "../../data/process/supportCardOptions.json";
 
 
 export default function Support (){
   return (
-    <section id="how-it-works" className="services">
-      <div id="process" className="c-bg-filled gradient-process"></div>
+    <section className="services">
+      <div className="c-bg-filled gradient-process"></div>
       <div className="global-padding global-padding-section">
         <div className="container-large">
           <div className="section-header">
@@ -23,14 +21,7 @@ export default function Support (){
           <div className="section-content">
             <div className="block_main_wrapper">
 
-              <AnimatedCards
-                items={options}
-                getKey={(_, idx) => idx}
-                renderIcon={(item) => item?.lottie_src ? <LottiePlayer src={item.lottie_src} /> : null}
-                aos={{ animation: 'fade-up', delayStep: 100 }}
-                className="simple_steps"
-                itemClassName="simple_steps_item"
-              />
+              <AnimatedCards items={options} />
               
             </div>
           </div>

@@ -98,7 +98,7 @@
   inset: 0;
   background: linear-gradient(
     to right,
-    #bdbdbd 50%,
+    var(--color--gray-300) 50%,
     rgba(224, 224, 224, 0.7) 70%,
     rgba(224, 224, 224, 0.3) 85%,
     rgba(224, 224, 224, 0) 100% 

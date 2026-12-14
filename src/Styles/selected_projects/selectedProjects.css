@@ -60,7 +60,7 @@
 }
 
 .project_description {
-    color: #757575;
+    color: var(--color--gray-600);
     display: inline;
 }
 

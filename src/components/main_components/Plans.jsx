@@ -1,11 +1,19 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Swiper from "swiper";
 import 'swiper/css';
+import { PLACEHOLDER_URL } from "../../data/site";
+
+const PLAN_TABS = [
+  { id: "monthly", label: "Monthly" },
+  { id: "custom", label: "Fixed project" },
+];
 
 export default function Plans() {
   const swiperRef = useRef(null);
   const swiperInstanceRef = useRef(null);
   const autoSlideTimeoutRef = useRef(null);
+  // Which pricing card is shown: "monthly" or "custom" (fixed project).
+  const [activeTab, setActiveTab] = useState("monthly");
 
   useEffect(() => {
     function clientSwiper() {
@@ -99,56 +107,9 @@ export default function Plans() {
 
     const cleanupSwiper = clientSwiper();
 
-    // Tab toggle functionality
-    function setupTabToggles() {
-      const tabLinks = Array.from(document.querySelectorAll('.toggle_tabs a[data-tab]'));
-      const contentPanels = Array.from(document.querySelectorAll('.toggle_content > div[data-tab]'));
-
-      if (tabLinks.length === 0 || contentPanels.length === 0) {
-        return () => {};
-      }
-
-      const clickHandlers = new Map();
-
-      tabLinks.forEach((link) => {
-        const handler = (e) => {
-          e.preventDefault();
-          const tab = link.getAttribute('data-tab');
-
-          // Toggle active state on tabs
-          tabLinks.forEach((t) => t.classList.remove('active'));
-          link.classList.add('active');
-
-          // Toggle active state on content panels
-          contentPanels.forEach((panel) => {
-            if (panel.getAttribute('data-tab') === tab) {
-              panel.classList.add('active');
-            } else {
-              panel.classList.remove('active');
-            }
-          });
-        };
-        clickHandlers.set(link, handler);
-        link.addEventListener('click', handler);
-      });
-
-      // Activate default tab (monthly) to ensure consistent initial state
-      const defaultTab = document.querySelector('.toggle_tabs a[data-tab="monthly"]');
-      if (defaultTab) defaultTab.click();
-
-      // Cleanup listeners
-      return () => {
-        clickHandlers.forEach((handler, link) => {
-          link.removeEventListener('click', handler);
-        });
-      };
-    }
-
-    const cleanupTabs = setupTabToggles();
 
     return () => {
       if (typeof cleanupSwiper === 'function') cleanupSwiper();
-      if (typeof cleanupTabs === 'function') cleanupTabs();
     };
   }, []);
 
@@ -163,18 +124,30 @@ export default function Plans() {
         <div className="container-large">
           <div className="section-header">
             <div className="section_header_wrapper">
-              <h1 data-scroll-reveal="" className="headlng-gradient"><span className="newline">My pricing is simple,
-                </span><span className="heading-style-h1">just like my process.</span></h1>
+              <h1 data-scroll-reveal="" className="headlng-gradient"><span className="newline">My pricing is simple,{" "}</span>
+                <span className="heading-style-h1">just like my process.</span></h1>
             </div>
           </div>
           <div className="section-content">
             <div className="pricing_grid">
               <div className="pricing_grid_left">
-                <div className="pricing_card_tabs toggle_tabs"><a data-tab="monthly"
-                    className="btn_cta btn-style-tab active">Monthly</a><a data-tab="custom"
-                    className="btn_cta btn-style-tab">Fixed project</a></div>
+                <div className="pricing_card_tabs toggle_tabs" role="tablist">
+                  {PLAN_TABS.map(({ id, label }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeTab === id}
+                      data-tab={id}
+                      className={`btn_cta btn-style-tab${activeTab === id ? " active" : ""}`}
+                      onClick={() => setActiveTab(id)}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
                 <div className="toggle_content">
-                  <div data-tab="monthly" className="pricing_card dark active">
+                  <div data-tab="monthly" role="tabpanel" className={`pricing_card dark${activeTab === "monthly" ? " active" : ""}`}>
                     <div className="price_card_wrapper">
                       <div className="pricing_card_group">
                         <div className="price_card_header">
@@ -192,7 +165,7 @@ export default function Plans() {
                               <div className="checklist-icon">
                                 <div className="icon-16"><svg xmlns="http://www.w3.org/2000/svg" width="100%"
                                     viewBox="0 0 16 16" fill="none" className="svgsprite">
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                    <path fillRule="evenodd" clipRule="evenodd"
                                       d="M6.0729 9.7882L12.1823 3.67881C12.5572 3.30391 13.1651 3.30391 13.54 3.67881V3.67881C13.9149 4.05371 13.9149 4.66157 13.54 5.03648L6.78 11.7964C6.38948 12.1869 5.75632 12.1869 5.36579 11.7964L2.67882 9.10942C2.30392 8.73452 2.30391 8.12668 2.67881 7.75177V7.75177C3.05372 7.37685 3.66157 7.37685 4.03648 7.75176L6.0729 9.7882Z"
                                       fill="currentColor" className="path"></path>
                                   </svg></div>
@@ -203,7 +176,7 @@ export default function Plans() {
                               <div className="checklist-icon">
                                 <div className="icon-16"><svg xmlns="http://www.w3.org/2000/svg" width="100%"
                                     viewBox="0 0 16 16" fill="none" className="svgsprite">
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                    <path fillRule="evenodd" clipRule="evenodd"
                                       d="M6.0729 9.7882L12.1823 3.67881C12.5572 3.30391 13.1651 3.30391 13.54 3.67881V3.67881C13.9149 4.05371 13.9149 4.66157 13.54 5.03648L6.78 11.7964C6.38948 12.1869 5.75632 12.1869 5.36579 11.7964L2.67882 9.10942C2.30392 8.73452 2.30391 8.12668 2.67881 7.75177V7.75177C3.05372 7.37685 3.66157 7.37685 4.03648 7.75176L6.0729 9.7882Z"
                                       fill="currentColor" className="path"></path>
                                   </svg></div>
@@ -214,7 +187,7 @@ export default function Plans() {
                               <div className="checklist-icon">
                                 <div className="icon-16"><svg xmlns="http://www.w3.org/2000/svg" width="100%"
                                     viewBox="0 0 16 16" fill="none" className="svgsprite">
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                    <path fillRule="evenodd" clipRule="evenodd"
                                       d="M6.0729 9.7882L12.1823 3.67881C12.5572 3.30391 13.1651 3.30391 13.54 3.67881V3.67881C13.9149 4.05371 13.9149 4.66157 13.54 5.03648L6.78 11.7964C6.38948 12.1869 5.75632 12.1869 5.36579 11.7964L2.67882 9.10942C2.30392 8.73452 2.30391 8.12668 2.67881 7.75177V7.75177C3.05372 7.37685 3.66157 7.37685 4.03648 7.75176L6.0729 9.7882Z"
                                       fill="currentColor" className="path"></path>
                                   </svg></div>
@@ -225,7 +198,7 @@ export default function Plans() {
                               <div className="checklist-icon">
                                 <div className="icon-16"><svg xmlns="http://www.w3.org/2000/svg" width="100%"
                                     viewBox="0 0 16 16" fill="none" className="svgsprite">
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                    <path fillRule="evenodd" clipRule="evenodd"
                                       d="M6.0729 9.7882L12.1823 3.67881C12.5572 3.30391 13.1651 3.30391 13.54 3.67881V3.67881C13.9149 4.05371 13.9149 4.66157 13.54 5.03648L6.78 11.7964C6.38948 12.1869 5.75632 12.1869 5.36579 11.7964L2.67882 9.10942C2.30392 8.73452 2.30391 8.12668 2.67881 7.75177V7.75177C3.05372 7.37685 3.66157 7.37685 4.03648 7.75176L6.0729 9.7882Z"
                                       fill="currentColor" className="path"></path>
                                   </svg></div>
@@ -236,7 +209,7 @@ export default function Plans() {
                               <div className="checklist-icon">
                                 <div className="icon-16"><svg xmlns="http://www.w3.org/2000/svg" width="100%"
                                     viewBox="0 0 16 16" fill="none" className="svgsprite">
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                    <path fillRule="evenodd" clipRule="evenodd"
                                       d="M6.0729 9.7882L12.1823 3.67881C12.5572 3.30391 13.1651 3.30391 13.54 3.67881V3.67881C13.9149 4.05371 13.9149 4.66157 13.54 5.03648L6.78 11.7964C6.38948 12.1869 5.75632 12.1869 5.36579 11.7964L2.67882 9.10942C2.30392 8.73452 2.30391 8.12668 2.67881 7.75177V7.75177C3.05372 7.37685 3.66157 7.37685 4.03648 7.75176L6.0729 9.7882Z"
                                       fill="currentColor" className="path"></path>
                                   </svg></div>
@@ -250,13 +223,13 @@ export default function Plans() {
                           className="btn_cta btn-white w-inline-block">
                           <div className="btn_content"><span>Book a Call</span><svg xmlns="http://www.w3.org/2000/svg"
                               className="svgsprite btn_icon icon" width="100%" viewBox="0 0 16 16" fill="none">
-                              <path d="M9.33333 4L13.5 8L9.33333 12M13 8H2.5" stroke="currentColor" stroke-width="1.5"
-                                stroke-linecap="square"></path>
+                              <path d="M9.33333 4L13.5 8L9.33333 12M13 8H2.5" stroke="currentColor" strokeWidth="1.5"
+                                strokeLinecap="square"></path>
                             </svg></div>
                         </a></div>
                     </div>
                   </div>
-                  <div data-tab="custom" className="pricing_card light">
+                  <div data-tab="custom" role="tabpanel" className={`pricing_card light${activeTab === "custom" ? " active" : ""}`}>
                     <div className="price_card_wrapper">
                       <div className="pricing_card_group">
                         <div className="price_card_header">
@@ -271,7 +244,7 @@ export default function Plans() {
                               <div className="checklist-icon">
                                 <div className="icon-16"><svg xmlns="http://www.w3.org/2000/svg" width="100%"
                                     viewBox="0 0 16 16" fill="none" className="svgsprite">
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                    <path fillRule="evenodd" clipRule="evenodd"
                                       d="M6.0729 9.7882L12.1823 3.67881C12.5572 3.30391 13.1651 3.30391 13.54 3.67881V3.67881C13.9149 4.05371 13.9149 4.66157 13.54 5.03648L6.78 11.7964C6.38948 12.1869 5.75632 12.1869 5.36579 11.7964L2.67882 9.10942C2.30392 8.73452 2.30391 8.12668 2.67881 7.75177V7.75177C3.05372 7.37685 3.66157 7.37685 4.03648 7.75176L6.0729 9.7882Z"
                                       fill="currentColor" className="path"></path>
                                   </svg></div>
@@ -282,7 +255,7 @@ export default function Plans() {
                               <div className="checklist-icon">
                                 <div className="icon-16"><svg xmlns="http://www.w3.org/2000/svg" width="100%"
                                     viewBox="0 0 16 16" fill="none" className="svgsprite">
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                    <path fillRule="evenodd" clipRule="evenodd"
                                       d="M6.0729 9.7882L12.1823 3.67881C12.5572 3.30391 13.1651 3.30391 13.54 3.67881V3.67881C13.9149 4.05371 13.9149 4.66157 13.54 5.03648L6.78 11.7964C6.38948 12.1869 5.75632 12.1869 5.36579 11.7964L2.67882 9.10942C2.30392 8.73452 2.30391 8.12668 2.67881 7.75177V7.75177C3.05372 7.37685 3.66157 7.37685 4.03648 7.75176L6.0729 9.7882Z"
                                       fill="currentColor" className="path"></path>
                                   </svg></div>
@@ -293,7 +266,7 @@ export default function Plans() {
                               <div className="checklist-icon">
                                 <div className="icon-16"><svg xmlns="http://www.w3.org/2000/svg" width="100%"
                                     viewBox="0 0 16 16" fill="none" className="svgsprite">
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                    <path fillRule="evenodd" clipRule="evenodd"
                                       d="M6.0729 9.7882L12.1823 3.67881C12.5572 3.30391 13.1651 3.30391 13.54 3.67881V3.67881C13.9149 4.05371 13.9149 4.66157 13.54 5.03648L6.78 11.7964C6.38948 12.1869 5.75632 12.1869 5.36579 11.7964L2.67882 9.10942C2.30392 8.73452 2.30391 8.12668 2.67881 7.75177V7.75177C3.05372 7.37685 3.66157 7.37685 4.03648 7.75176L6.0729 9.7882Z"
                                       fill="currentColor" className="path"></path>
                                   </svg></div>
@@ -304,7 +277,7 @@ export default function Plans() {
                               <div className="checklist-icon">
                                 <div className="icon-16"><svg xmlns="http://www.w3.org/2000/svg" width="100%"
                                     viewBox="0 0 16 16" fill="none" className="svgsprite">
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                    <path fillRule="evenodd" clipRule="evenodd"
                                       d="M6.0729 9.7882L12.1823 3.67881C12.5572 3.30391 13.1651 3.30391 13.54 3.67881V3.67881C13.9149 4.05371 13.9149 4.66157 13.54 5.03648L6.78 11.7964C6.38948 12.1869 5.75632 12.1869 5.36579 11.7964L2.67882 9.10942C2.30392 8.73452 2.30391 8.12668 2.67881 7.75177V7.75177C3.05372 7.37685 3.66157 7.37685 4.03648 7.75176L6.0729 9.7882Z"
                                       fill="currentColor" className="path"></path>
                                   </svg></div>
@@ -319,11 +292,11 @@ export default function Plans() {
                           <div className="btn_content">
                             <div className="weight-bold">Book a Call</div><svg xmlns="http://www.w3.org/2000/svg"
                               className="svgsprite btn_icon icon" width="100%" viewBox="0 0 16 16" fill="none">
-                              <path d="M9.33333 4L13.5 8L9.33333 12M13 8H2.5" stroke="currentColor" stroke-width="1.5"
-                                stroke-linecap="square"></path>
+                              <path d="M9.33333 4L13.5 8L9.33333 12M13 8H2.5" stroke="currentColor" strokeWidth="1.5"
+                                strokeLinecap="square"></path>
                             </svg>
                           </div>
-                        </a><a href="https://www.guthib.com" className="btn_cta btn-white w-inline-block">
+                        </a><a href={PLACEHOLDER_URL} className="btn_cta btn-white w-inline-block">
                           <div className="btn_content"><span>Send Inquiry</span></div>
                         </a></div>
                     </div>

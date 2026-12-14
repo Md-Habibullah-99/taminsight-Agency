@@ -1,68 +1,90 @@
-@import "tailwindcss";
-
 .input_container-is_form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space--16);
 
   select,
   textarea,
   input:not([type="checkbox"]):not([type="radio"]) {
-    border-radius: 0.75rem;
-    /* rounded-xl */
-    padding: 1rem;
-    /* px-4 py-4 */
-    font-size: 16px;
+    border-radius: var(--radius--12);
+    padding: var(--space--16);
+    font-size: var(--font--text-based);
     min-width: 724px;
-    border: 1px solid rgba(201, 201, 201, 0.562);
+    border: 1px solid var(--color--gray-200);
   }
 }
 
+/* Mobile: fields fill the screen instead of forcing a 724px-wide page */
+@media (max-width: 767px) {
+  .input_container-is_form {
+    width: 100%;
+
+    select,
+    textarea,
+    input:not([type="checkbox"]):not([type="radio"]) {
+      min-width: 0;
+      width: 100%;
+    }
+  }
+}
 
 .input_container-is_form textarea {
   min-height: 200px;
 }
 
 .terms_condition_radio {
-  /* Keep checkbox pinned to the left */
+  /* Keep checkbox pinned to the left: checkbox column + content */
   display: grid;
   grid-template-columns: 16px 1fr;
-  /* checkbox column + content */
   align-items: flex-start;
-  column-gap: 8px;
+  column-gap: var(--space--8);
   justify-items: start;
-  /* ensure items align to the left in their cells */
   text-align: left;
-  /* override any centered parent text */
+}
+
+.terms_condition_radio label {
+  /* read like body copy, not the bold block-level Webflow form label */
+  display: inline;
+  margin-bottom: 0;
+  font-weight: inherit;
+  line-height: 1.4;
+}
+
+.terms_condition_radio label a {
+  text-decoration: underline;
 }
 
 .terms_condition_radio .terms_condition_inner_container {
   width: 16px;
-  /* exact column width */
 }
 
 .terms_condition_radio .terms_condition_inner_container input[type="checkbox"] {
   margin: 0;
-  /* remove negative shift */
   padding: 0;
-  /* don't inherit padding */
   width: 16px;
   height: 16px;
   min-width: 16px;
   border-radius: 0;
-  /* default look */
   justify-self: start;
   align-self: start;
 }
-
-
-/* End terms section */
 
 /* submit button */
 .affiliate_application-submit_button {
   display: inline;
   max-width: 250px;
-  border: 1px solid gray;
+  border: 1px solid var(--color--gray-600);
+}
+
+.affiliate_application-submit_button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* validation / network error message */
+.form_error {
+  color: var(--color--brand-orange);
+  margin-top: var(--space--8);
 }
 
 /* submit another application state */

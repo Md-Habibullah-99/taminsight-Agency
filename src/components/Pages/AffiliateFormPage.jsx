@@ -1,11 +1,5 @@
+import Form from "../sub_components/Form";
 
-import Form from "../sub_components/Form"
-
-
-export default function AffiliateFormPage (){
-  return (
-    <>
-    <Form />
-    </>
-  )
+export default function AffiliateFormPage() {
+  return <Form />;
 }

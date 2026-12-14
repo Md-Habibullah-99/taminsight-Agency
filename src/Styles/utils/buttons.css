@@ -348,6 +348,7 @@
    ========================================================================== */
         .btn_menu {
           display: block;
+          padding: 0;
           width: 2.5rem;
           height: 2.5rem;
           -webkit-tap-highlight-color: transparent;
@@ -562,7 +563,7 @@
         }
 
         .faq-item.active .faq-btn {
-          background-color: #2c2c2f;
+          background-color: var(--color--cod-gray);
           color: #fff;
         }
 

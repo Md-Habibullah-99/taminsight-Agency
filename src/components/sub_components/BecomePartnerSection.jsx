@@ -1,34 +1,28 @@
-import { Link } from "react-router-dom"
+import { Link } from "react-router-dom";
+import { ArrowRightIcon } from "../ui/Icons";
 
-export default function BecomePartnerSection({text, to="/affiliate_form"}) {
+/** Full-width "Think we can help?" banner linking to an application form. */
+export default function BecomePartnerSection({ text, to = "/affiliate_form" }) {
   return (
-    <>
-      <div className="affiliate-program" id="program">
-        {/* color gradient */}
-        <div className="affiliate_program__bg"></div>
-          <div className="container-large become_our_affiliate_partner_section_content_container-main">
-            <div className="section-header is-section-align-left">
-              <Link to={to} className="become-affiliate-align-left">
-                <div className="become_our_affiliate_partner_section_content_container">
-                  <div data-scroll-reveal="" className="text-eyebrow">
-                    <div>Think We Can Help?</div>
-                  </div>
-                  <h2 data-scroll-reveal="" className="heading-gradient">
-                    <div className="btn_content">
-                      <div className="weight-bold">{text}</div><svg xmlns="http://www.w3.org/2000/svg"
-                        className="svgsprite btn_icon icon" width="100%" viewBox="0 0 16 16" fill="none">
-                        <path d="M9.33333 4L13.5 8L9.33333 12M13 8H2.5" stroke="currentColor" strokeWidth="1.5"
-                          strokeLinecap="square"></path>
-                      </svg>
-                    </div>
-                  </h2>
+    <div className="affiliate-program">
+      <div className="affiliate_program__bg"></div>
+      <div className="container-large become_our_affiliate_partner_section_content_container-main">
+        <div className="section-header is-section-align-left">
+          <Link to={to} className="become-affiliate-align-left">
+            <div className="become_our_affiliate_partner_section_content_container">
+              <div data-scroll-reveal="" className="text-eyebrow">
+                <div>Think We Can Help?</div>
+              </div>
+              <h2 data-scroll-reveal="" className="heading-gradient">
+                <div className="btn_content">
+                  <div className="weight-bold">{text}</div>
+                  <ArrowRightIcon />
                 </div>
-              </Link>
+              </h2>
             </div>
-          </div>
-        {/* <div className="global-padding-section">
-        </div> */}
+          </Link>
+        </div>
       </div>
-    </>
-  )
+    </div>
+  );
 }

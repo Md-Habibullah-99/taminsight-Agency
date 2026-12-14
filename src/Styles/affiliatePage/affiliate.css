@@ -1,4 +1,3 @@
-@import "tailwindcss";
 
 .why-should-join {
   
@@ -111,10 +110,6 @@
   margin-top: 32px;
 }
 
-/* Image container: limit width on large screens, full width on small */
-.affiliate-image-outer-container {
-  width: min(420px, 100%);
-}
 
 /* Make WhyShouldJoin responsive */
 @media (max-width: 991px) {
@@ -125,6 +120,17 @@
   }
   .whyshouldjoin_title-container {
     max-width: 44ch;
+  }
+}
+
+@media (max-width: 767px) {
+  .whyshouldjoin_header {
+    margin-left: 0;
+    padding-left: var(--layout--gutter-mobile);
+    padding-right: var(--layout--gutter-mobile);
+  }
+  .whyshouldjoin_title-container {
+    max-width: 100%;
   }
 }
 

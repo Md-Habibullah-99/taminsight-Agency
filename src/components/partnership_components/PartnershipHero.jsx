@@ -1,6 +1,6 @@
 
 
-import BecomeSoemthingButton from "../sub_components/BecomeAffiliateButton"
+import BecomeButton from "../sub_components/BecomeAffiliateButton"
 import { withBase } from "../../utils/withBase"
 import Grab_Value from "../sub_components/Grab_Value"
 
@@ -9,7 +9,7 @@ import Grab_Value from "../sub_components/Grab_Value"
 export default function PartnershipHero() {
   return (
     <section className="partnership_hero">
-      <div id="delete-vars-btn" className="hero_header whyshouldjoin_header global-padding-section-left-right partnership_header">
+      <div className="hero_header whyshouldjoin_header global-padding-section-left-right partnership_header">
         <div className="hero_header_title-container whyshouldjoin_title-container ">
           <h6 className="">JOIN US TODAY TO</h6>
           <h2 className="">
@@ -30,7 +30,7 @@ export default function PartnershipHero() {
           </div>
           
           <div className="partnership_hero-button-container">
-            <BecomeSoemthingButton to="/partnership_form" label="Become Our Partner" className="" onClick icon={true} />
+            <BecomeButton to="/partnership_form" label="Become Our Partner" />
           </div>
           
           

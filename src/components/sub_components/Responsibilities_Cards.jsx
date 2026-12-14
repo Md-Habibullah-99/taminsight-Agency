@@ -5,8 +5,8 @@ import LottiePlayer from "./LottiePlayer"
 export default function Responsibilities_Cards({ content_arr = [] }) {
   return (
     <div className="responsibility-card-container">
-      {content_arr.map((content, idx) => (
-        <div key={idx} className="responsibility-card-sub-container">
+      {content_arr.map((content) => (
+        <div key={content.title} className="responsibility-card-sub-container">
           <div className="responsibility-img-container">
             <LottiePlayer src={content.imgSrc} />
           </div>

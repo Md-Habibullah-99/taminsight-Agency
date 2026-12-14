@@ -1,4 +1,3 @@
-import React from "react";
 import AffiliateHero from "../affiliate_components/AffiliateHero";
 import AffiliateModel from "../affiliate_components/Model";
 import Program from "../affiliate_components/Program";
@@ -10,7 +9,7 @@ import BecomePartnerSection from "../sub_components/BecomePartnerSection";
 
 function Affiliate() {
   return (
-    <>
+    <div className="page_wrap">
       <AffiliateHero />
       <AffiliateModel />
       <Program />
@@ -18,7 +17,7 @@ function Affiliate() {
       <AffiliateFAQItem />
       <Support />
       <BecomePartnerSection text={"Become Our Affiliate Partner"}/>
-    </>
+    </div>
   )
 }
 

@@ -1,4 +1,3 @@
-import React from "react";
 
 import Hero from "../main_components/Hero";
 import Projects from "../main_components/Projects";

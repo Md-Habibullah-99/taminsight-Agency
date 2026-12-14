@@ -186,36 +186,6 @@
           overflow: clip;
         }
 
-        /* WEBFLOW-SPECIFIC RESETS */
-
-        /* Webflow Rich Text fixes */
-        .w-richtext>*:first-child {
-          margin-top: 0;
-        }
-
-        .w-richtext>*:last-child {
-          margin-bottom: 0;
-        }
-
-        .w-richtext a {
-          position: relative;
-          z-index: 4;
-        }
-
-        /* Webflow Clickable Fix */
-        .wf-design-mode .g_clickable_wrap {
-          z-index: 0;
-        }
-
-        .g_clickable_wrap a[href="#"] {
-          display: none;
-        }
-
-        .g_clickable_wrap a[href="#"]~button {
-          display: block;
-        }
-
-
         /* Font family utility classes */
         .ff-primary {
           font-family: var(--font-primary) !important;
@@ -328,32 +298,6 @@
           height: 100%;
           object-fit: cover;
           transition: transform 0.48s cubic-bezier(0.455, 0.03, 0.515, 0.955);
-        }
-
-        /* MARGIN UTILITIES */
-        .u-margin-trim> :first-child,
-        .u-margin-trim> :not(:not(.w-condition-invisible) ~ :not(.w-condition-invisible)) {
-          margin-top: 0;
-        }
-
-        .u-margin-trim> :last-child,
-        .u-margin-trim> :not(:has(~ :not(.w-condition-invisible))) {
-          margin-bottom: 0;
-        }
-
-        /* STYLEGUIDE ELEMENTS */
-        .styleguide_col>*:first-child {
-          display: flex;
-          height: 6.25rem;
-          margin-bottom: 0.5rem;
-          justify-content: center;
-          align-items: center;
-          border-radius: 0.125rem;
-          border-radius: 8px;
-        }
-
-        .styleguide_col>.swatch {
-          border: 1px dashed rgba(0, 0, 0, 0.5);
         }
 
         /* Standard container for regular pages */

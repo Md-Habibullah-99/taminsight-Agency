@@ -8,7 +8,7 @@
 .shared_reasponsibility-sub-container {
   padding-left: 3vw;
   max-width: 1344px;
-  width: 1344px;
+  width: 100%;
   border-top: 1px solid rgba(128, 128, 128, 0.3);
   padding-top: 128px;
   display: flex;
@@ -81,3 +81,31 @@
   justify-content: center;
 }
 
+
+/* Tablet / mobile: stack the three columns and wrap the cards */
+@media (max-width: 991px) {
+  .shared_reasponsibility-sub-container {
+    flex-direction: column;
+    gap: var(--space--48);
+    padding: var(--space--80) var(--layout--gutter-mobile) 0;
+  }
+  .reasponsibility_content-container {
+    max-width: 100%;
+  }
+  .reasponsibility_content-container .responsibility_content-body {
+    padding-right: 0;
+  }
+  .looking-for-card-container {
+    flex-wrap: wrap;
+    gap: var(--space--24);
+  }
+  .looking-for-card-container .looking-for-card-sub-container {
+    flex: 1 1 calc(50% - var(--space--24));
+  }
+}
+
+@media (max-width: 479px) {
+  .looking-for-card-container .looking-for-card-sub-container {
+    flex-basis: 100%;
+  }
+}

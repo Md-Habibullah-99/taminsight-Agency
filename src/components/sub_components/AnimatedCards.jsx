@@ -1,5 +1,8 @@
-import React from 'react';
 import useAOS from '../../hooks/useAOS';
+import LottiePlayer from './LottiePlayer';
+
+// Default icon: the item's Lottie animation, if it has one.
+const lottieIcon = (item) => (item?.lottie_src ? <LottiePlayer src={item.lottie_src} /> : null);
 
 /**
  * AnimatedCards - Reusable list/card renderer with AOS animations built-in.
@@ -7,7 +10,7 @@ import useAOS from '../../hooks/useAOS';
  * Props:
  * - items: Array of objects to render. Default fields: title, description, iconSrc
  * - getKey?: (item, index) => string | number
- * - renderIcon?: (item) => ReactNode (optional)
+ * - renderIcon?: (item) => ReactNode (defaults to the item's `lottie_src` Lottie animation)
  * - titleProp?: string (default: 'title')
  * - descriptionProp?: string (default: 'description')
  * - className?: string wrapper class
@@ -17,7 +20,7 @@ import useAOS from '../../hooks/useAOS';
 export default function AnimatedCards({
   items = [],
   getKey = (_, idx) => idx,
-  renderIcon,
+  renderIcon = lottieIcon,
   titleProp = 'title',
   descriptionProp = 'description',
   className = 'simple_steps',

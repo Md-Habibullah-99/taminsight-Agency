@@ -1,7 +1,32 @@
-import React from "react";
 import AnimatedCards from "../sub_components/AnimatedCards";
-import LottiePlayer from "../sub_components/LottiePlayer";
 import steps from "../../data/process/steps.json";
+import { AsteriskIcon } from "../ui/Icons";
+
+const SERVICES = [
+  {
+    title: "Branding",
+    items: [
+      "Brand Strategy — Naming & Positioning",
+      "Logos & Identities — Brand Messaging",
+      "Brand & Visual Guidelines — Stationery Design",
+    ],
+  },
+  {
+    title: "Creative Production",
+    items: [
+      "Art Direction — Copywriting — Content Design",
+      "3D/Motion Graphics — Illustrations & Infographics",
+      "Packaging Design — Editorial Design",
+      "Campaign Development — Photography",
+    ],
+  },
+];
+
+// Placeholder award entries carried over from the original page.
+const AWARDS = [2023, 2022, 2021, 2020, 2019].map((year) => ({
+  title: `Best Design Award — ${year}`,
+  description: "Awarded for outstanding design excellence.",
+}));
 
 function Process() {
   
@@ -15,22 +40,15 @@ function Process() {
               <div data-scroll-reveal="" className="text-eyebrow is-process">
                 <div>from chaos to clarity </div>
               </div>
-              <h1 data-scroll-reveal="" className="heading-gradient is-bg-cream"><span className="newline">I keep the process
-                </span><span className="newline">simple and the results</span><span className="newline heading-style-h1">
+              <h1 data-scroll-reveal="" className="heading-gradient is-bg-cream"><span className="newline">I keep the process{" "}</span>
+                <span className="newline">simple and the results{" "}</span><span className="newline heading-style-h1">
                   extraordinary.</span></h1>
             </div>
           </div>
           <div className="section-content">
             <div className="block_main_wrapper">
 
-              <AnimatedCards
-                items={steps}
-                getKey={(_, idx) => idx}
-                renderIcon={(item) => item?.lottie_src ? <LottiePlayer src={item.lottie_src} /> : null}
-                aos={{ animation: 'fade-up', delayStep: 100 }}
-                className="simple_steps"
-                itemClassName="simple_steps_item"
-              />
+              <AnimatedCards items={steps} />
               <div className="svg-arrow-down"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 102 110"
                   fill="none" className="svgsprite">
                   <path fillRule="evenodd" clipRule="evenodd"
@@ -47,12 +65,7 @@ function Process() {
                     <div className="headlng-gradient">Product</div>
                   </span><span className="work_areas_list skill-3">
                     <div className="headlng-gradient">Experience</div>
-                    <div className="svg_icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 200 200"
-                        fill="none" className="svgsprite">
-                        <path fillRule="evenodd" clipRule="evenodd"
-                          d="M120 0H80V51.7157L43.4315 15.1472L15.1472 43.4314L51.7158 80H0V120H51.7157L15.1472 156.568L43.4315 184.853L80 148.284V200H120V148.284L156.569 184.853L184.853 156.569L148.284 120H200V80H148.284L184.853 43.4314L156.569 15.1471L120 51.7157V0Z"
-                          fill="currentColor"></path>
-                      </svg></div>
+                    <div className="svg_icon"><AsteriskIcon /></div>
                   </span><span className="work_areas_list skill-4">
                     <div className="headlng-gradient">Delivered</div>
                   </span></h1>
@@ -64,32 +77,18 @@ function Process() {
                   </p>
                 </div>
                 <div className="service_offer-services">
-                  <div className="service_offer-service">
-                    <h5 className="service_offer-service_title"> Branding </h5>
-                    <div className="service_offer-service_description_container">
-
-                      <div className="service_offer-service_description">
-                      <p className="service_offer-service_description-element">Brand Strategy — Naming & Positioning</p>
-                      <p className="service_offer-service_description-element">Logos & Identities — Brand Messaging</p>
-                      <p className="service_offer-service_description-element">Brand & Visual Guidelines — Stationery Design</p>
-                      
+                  {SERVICES.map((service) => (
+                    <div key={service.title} className="service_offer-service">
+                      <h5 className="service_offer-service_title">{service.title}</h5>
+                      <div className="service_offer-service_description_container">
+                        <div className="service_offer-service_description">
+                          {service.items.map((item) => (
+                            <p key={item} className="service_offer-service_description-element">{item}</p>
+                          ))}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <div className="service_offer-service">
-                    <h5 className="service_offer-service_title"> Creative Production </h5>
-                    <div className="service_offer-service_description_container">
-
-                      <div className="service_offer-service_description">
-                      <p className="service_offer-service_description-element">Art Direction — Copywriting — Content Design</p>
-                      <p className="service_offer-service_description-element">3D/Motion Graphics — Illustrations & Infographics</p>
-                      <p className="service_offer-service_description-element">Packaging Design — Editorial Design</p>
-                      
-                      <p className="service_offer-service_description-element">Campaign Development — Photography</p>
-                      
-                      </div>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
               <div className="awards_section-container">
@@ -99,26 +98,12 @@ function Process() {
                   </p>
                 </div>
                 <div className="awards-container">
-                  <div className="award-item">
-                    <p className="award-title">Best Design Award — 2023</p>
-                    <p className="award-description">Awarded for outstanding design excellence.</p>
-                  </div>
-                  <div className="award-item">
-                    <p className="award-title">Best Design Award — 2022</p>
-                    <p className="award-description">Awarded for outstanding design excellence.</p>
-                  </div>
-                  <div className="award-item">
-                    <p className="award-title">Best Design Award — 2021</p>
-                    <p className="award-description">Awarded for outstanding design excellence.</p>
-                  </div>
-                  <div className="award-item">
-                    <p className="award-title">Best Design Award — 2020</p>
-                    <p className="award-description">Awarded for outstanding design excellence.</p>
-                  </div>
-                  <div className="award-item">
-                    <p className="award-title">Best Design Award — 2019</p>
-                    <p className="award-description">Awarded for outstanding design excellence.</p>
-                  </div>
+                  {AWARDS.map((award) => (
+                    <div key={award.title} className="award-item">
+                      <p className="award-title">{award.title}</p>
+                      <p className="award-description">{award.description}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>

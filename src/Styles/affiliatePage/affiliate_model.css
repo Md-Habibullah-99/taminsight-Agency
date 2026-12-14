@@ -42,6 +42,18 @@
 	.affiliate-model .simple_steps_item {
 		flex: 0 0 60%;
 	}
+	/* hero_content centres its children, so without a width it grows to the
+	   full row of step cards; pin it to the viewport so the cards scroll instead */
+	.affiliate-model .hero_content,
+	.affiliate-model .hero_content > .global-padding {
+		width: 100%;
+		max-width: 100%;
+	}
+	.affiliate-model .hero_heading {
+		padding-left: var(--layout--gutter-mobile);
+		padding-right: var(--layout--gutter-mobile);
+		text-align: center;
+	}
 }
 
 /* Phones: tighter spacing and larger breakpoint for single card view */

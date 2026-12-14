@@ -1,23 +1,20 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
 /**
- * useAOS - Initialize Animate On Scroll (AOS) once per component usage.
- * Keep this hook simple and reusable. Prefer calling it once per page/section.
- *
- * @param {Object} options - AOS.init options
- * @param {number} [options.duration=800]
- * @param {boolean} [options.once=true]
+ * Initialise Animate On Scroll (AOS). Safe to call from several components:
+ * AOS.init is idempotent and picks up newly rendered [data-aos] elements.
  */
-export default function useAOS(options = {}) {
-  const opts = useMemo(() => ({ duration: 800, once: true, ...options }), [options.duration, options.once]);
-
+export default function useAOS({ duration = 800, once = true } = {}) {
   useEffect(() => {
-    AOS.init(opts);
-    // When component unmounts, a hard refresh ensures clean state if needed
+    AOS.init({ duration, once });
     return () => {
-      try { AOS.refreshHard(); } catch (_) { /* noop */ }
+      try {
+        AOS.refreshHard();
+      } catch {
+        /* AOS may already be torn down */
+      }
     };
-  }, [opts.duration, opts.once]);
+  }, [duration, once]);
 }
