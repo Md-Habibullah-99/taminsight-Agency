@@ -48,11 +48,11 @@ export default function BottomMenuSticky({ links: navLinks = [] }) {
     const linkForId = (id) => menu.querySelector(`a[href$="#${id}"]`);
 
     // --- Sliding shape behind the active link ---
+    // Layout offsets (not getBoundingClientRect) so the GSAP scale used by the
+    // show/hide animation can't shrink or shift the shape.
     const positionShape = (link) => {
-      const linkRect = link.getBoundingClientRect();
-      const menuRect = menu.getBoundingClientRect();
-      shape.style.transform = `translateX(${linkRect.left - menuRect.left}px)`;
-      shape.style.width = `${linkRect.width}px`;
+      shape.style.transform = `translateX(${link.offsetLeft}px)`;
+      shape.style.width = `${link.offsetWidth}px`;
     };
     const updateShape = () => {
       menu.querySelectorAll('.bottom-menu-link-bg').forEach((bg) => { bg.style.opacity = '0'; });
@@ -84,6 +84,14 @@ export default function BottomMenuSticky({ links: navLinks = [] }) {
     };
     window.addEventListener('scroll', onScroll);
 
+    // Re-check the active section once scrolling settles.
+    let scrollEndTimer = null;
+    const onScrollEnd = () => {
+      clearTimeout(scrollEndTimer);
+      scrollEndTimer = setTimeout(() => sync(), 150);
+    };
+    window.addEventListener('scroll', onScrollEnd, { passive: true });
+
     // --- Scroll-spy: mark the link of the section in the middle of the viewport ---
     // Each observed section maps to the menu link it highlights.
     const linkIdBySection = new Map();
@@ -98,11 +106,19 @@ export default function BottomMenuSticky({ links: navLinks = [] }) {
     let lockUntil = 0;
     let lastUpdate = 0;
 
+    // Updates skipped by the click lock / flicker throttle are retried, so a fast
+    // scroll or jump never leaves the wrong link highlighted.
+    let retryTimer = null;
+    const retryLater = (ms) => {
+      clearTimeout(retryTimer);
+      retryTimer = setTimeout(() => sync(), ms);
+    };
+
     const setActive = (id) => {
       if (!id || currentId === id) return;
       const now = Date.now();
-      if (pendingClickId && id !== pendingClickId && now < lockUntil) return;
-      if (now - lastUpdate < MIN_UPDATE_INTERVAL_MS) return;
+      if (pendingClickId && id !== pendingClickId && now < lockUntil) { retryLater(lockUntil - now + 20); return; }
+      if (now - lastUpdate < MIN_UPDATE_INTERVAL_MS) { retryLater(MIN_UPDATE_INTERVAL_MS - (now - lastUpdate) + 20); return; }
       lastUpdate = now;
       currentId = id;
       if (id === pendingClickId) pendingClickId = null;
@@ -156,9 +172,12 @@ export default function BottomMenuSticky({ links: navLinks = [] }) {
 
     return () => {
       clearTimeout(initTimeout);
+      clearTimeout(retryTimer);
+      clearTimeout(scrollEndTimer);
       classObserver.disconnect();
       sectionObserver.disconnect();
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scroll', onScrollEnd);
       window.removeEventListener('resize', sync);
       menu.removeEventListener('click', onMenuClick);
     };
