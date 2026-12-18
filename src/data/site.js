@@ -20,6 +20,7 @@ export const SOCIAL_LINKS = [
   { label: 'Behance', href: 'https://www.behance.net/taminsight' },
   { label: 'Instagram', href: 'https://www.instagram.com/taminsight/' },
   { label: 'Twitter', href: 'https://twitter.com/taminsight' },
+  { label: 'Facebook', href: 'https://www.facebook.com/taminsight' },
 ];
 
 export const CONTACT_LINKS = [
