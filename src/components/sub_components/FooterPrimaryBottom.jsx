@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Logo from '../ui/Logo';
 import { withBase } from '../../utils/withBase.js';
-import { ADDRESS_LINES, COMPANY_DECK_URL, SOCIAL_LINKS } from '../../data/site.js';
+import { ADDRESS_LINES, COMPANY_DECK_URL, SOCIAL_LINKS, CONTACT_LINKS } from '../../data/site.js';
 
 const external = { target: '_blank', rel: 'noopener noreferrer' };
 
@@ -46,6 +46,14 @@ export default function FooterPrimaryBottom() {
       <div className="footer-primary-bottom-hr"></div>
 
       <div className="footer-primary-right">
+        <FooterColumn title="Contact" className="footer-social__media">
+          {CONTACT_LINKS.map(({ label, href }) => (
+            <div key={label} className="social-link footer-right-content-elements">
+              <a href={href} {...external}>{label}</a>
+            </div>
+          ))}
+        </FooterColumn>
+        
         <FooterColumn title="Social" className="footer-social__media">
           {SOCIAL_LINKS.map(({ label, href }) => (
             <div key={label} className="social-link footer-right-content-elements">

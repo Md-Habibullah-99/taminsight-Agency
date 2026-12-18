@@ -22,4 +22,9 @@ export const SOCIAL_LINKS = [
   { label: 'Twitter', href: 'https://twitter.com/taminsight' },
 ];
 
+export const CONTACT_LINKS = [
+  { label: 'WhatsApp', href: 'https://wa.me/message/DJ34KUTAHB7NO1' },
+  { label: 'Telegram', href: 'https://t.me/tamimm_khan' },
+];
+
 export const ADDRESS_LINES = ['Sultana house', 'House no: 47', 'Road no:5, Block:D', 'Mirpur, Dhaka'];

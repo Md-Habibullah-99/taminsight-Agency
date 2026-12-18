@@ -151,7 +151,7 @@
   margin-right: 0px;
   padding: 25px 25px 30px 25px;
   /* symmetric horizontal padding */
-  width: 35%;
+  width: 40%;
   height: 100%;
   font-size: 14px;
 }
@@ -212,10 +212,19 @@
 
 /* Responsive tweaks */
 /* Use global padding consistently; no local overrides needed */
+@media (max-width: 1080px) {
+  .footer-primary-right {
+    width: 45%;
+  }
+}
+
 @media (max-width: 960px) {
   .title__main {
     font-size: 40px;
     font-weight: 500;
+  }
+  .footer-primary-right {
+    width: 50%;
   }
 }
 
