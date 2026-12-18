@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "check:build": "bash scripts/check-build.sh"
+    "check:build": "bash scripts/check-build.sh",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "aos": "^2.3.4",
@@ -31,7 +32,8 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.4.0",
     "tailwindcss": "^4.1.14",
-    "vite": "^7.1.12"
+    "vite": "^7.1.12",
+    "wrangler": "^4.176.0"
   },
   "engines": {
     "node": ">=20.19 <21 || >=22.12"

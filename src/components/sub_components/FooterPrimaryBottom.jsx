@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Logo from '../ui/Logo';
+import AiSummaryLinks from './AiSummaryLinks';
 import { withBase } from '../../utils/withBase.js';
 import { ADDRESS_LINES, COMPANY_DECK_URL, SOCIAL_LINKS, CONTACT_LINKS } from '../../data/site.js';
 
@@ -41,6 +42,7 @@ export default function FooterPrimaryBottom() {
             </div>
           </a>
         </div>
+        <AiSummaryLinks />
       </div>
 
       <div className="footer-primary-bottom-hr"></div>

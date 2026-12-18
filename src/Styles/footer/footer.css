@@ -134,6 +134,76 @@
   color: #ffffff;
 }
 
+/* "Ask AI about us" row under Company Deck */
+.ai-summary {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ai-summary__title {
+  margin: 0;
+}
+
+.ai-summary__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* same white 32px circle as the Company Deck button */
+.ai-summary__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #000000;
+  transition: opacity .3s, transform .3s cubic-bezier(.4, 0, 0, 1);
+}
+
+.ai-summary__link:hover {
+  opacity: .5;
+}
+
+.ai-summary__link:active {
+  transform: scale(.92);
+}
+
+.ai-summary__link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.ai-summary__icon {
+  display: flex;
+  width: 18px;
+  height: 18px;
+}
+
+.ai-summary__note {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #ffffff;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity .3s, transform .3s cubic-bezier(.4, 0, 0, 1);
+}
+
+.ai-summary__note.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 /* hr */
 .footer-primary-bottom-hr {
   /* full-bleed rule: negate container inline padding */

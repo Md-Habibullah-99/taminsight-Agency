@@ -125,6 +125,7 @@
 
 .program-card__name {
   margin: 0;
+  color: var(--program-accent);
   font-size: var(--font--text-lg);
   font-weight: var(--font--weight-medium);
   line-height: var(--font--lh-md);
