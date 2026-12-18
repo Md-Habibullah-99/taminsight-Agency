@@ -48,84 +48,154 @@
 }
 
 /* ==========================================================================
-   Program tier cards
-   Surface, padding and radius come from the design-system pricing card
-   (.pricing_card.light / .pricing_card.dark); headings and the checklist use
-   the same elements as the rest of the site. This file only adds layout and
-   the entrance animation.
+   Program tier cards (.program-card)
+   Layout: accent name, large figure, spaced label, bordered feature
+   rows, pill CTA. One dark "featured" card. Default site font throughout.
+   Entrance: rise + skew, then the content fades in.
    ========================================================================== */
 .program-cards {
+  --program-accent: var(--color--brand-maroon);
   --program-ease: cubic-bezier(0.22, 1, 0.36, 1);
   align-items: stretch;
 }
 
-/* .pricing_card is display:none unless .active (it's a tab panel on Home) */
-.program-cards .program-card {
-  display: flex;
+.program-card {
+  --card-surface: linear-gradient(180deg, var(--color--based-white), var(--color--gray-50));
+  --card-text: var(--color--gray-800);
+  --card-muted: var(--color--gray-600);
+  --card-row-border: var(--color--gray-200);
+  --card-row-bg: var(--color--based-white);
+
   flex: 1 1 260px;
   max-width: 320px;
-  margin-left: 0;
-  margin-right: 0;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   z-index: 3;
+  display: flex;
+  padding: var(--space--40) var(--space--24) var(--space--32);
+  border-radius: var(--radius--32);
+  background: var(--card-surface);
+  color: var(--card-text);
+  box-shadow:
+    inset 0 0 2em .1em #fff9,
+    0 1px 2px #0000000d,
+    0 24px 48px -24px #0000002e;
   transition:
     transform .6s var(--program-ease),
     box-shadow .6s var(--program-ease);
 }
 
-/* same lighter tone the affiliate cards always had (over the section gradient) */
-.program-cards .program-card.light {
-  background-color: #c4c4c4b9;
+.program-card.is-featured {
+  --card-surface: linear-gradient(180deg, var(--color--gray-800), var(--color--gray-700));
+  --card-text: var(--color--based-white);
+  --card-muted: #ffffffa6;
+  --card-row-border: #ffffff26;
+  --card-row-bg: #ffffff0d;
+  --program-accent: var(--color--based-white);
+  box-shadow:
+    inset 0 0 3px 2px #fff3,
+    inset 0 0 12px 4px #ffffff20,
+    0 24px 48px -20px #00000066;
 }
 
-.program-cards .program-card.is-featured {
-  color: var(--color--text-inverse);
-  background-color: var(--color--gray-800); /* fallback while the dark texture loads */
-}
-
-.program-cards .program-card:hover {
+.program-card:hover {
   transform: translateY(-6px);
-  box-shadow: inset 0 0 2em .1em #fff9, 0 24px 48px -24px #00000040;
+  box-shadow:
+    inset 0 0 2em .1em #fff9,
+    0 1px 2px #0000000d,
+    0 32px 56px -24px #00000040;
 }
 
-.program-cards .program-card.is-featured:hover {
-  box-shadow: 0 24px 48px -20px #00000066;
+.program-card.is-featured:hover {
+  box-shadow:
+    inset 0 0 3px 2px #fff3,
+    inset 0 0 16px 2px #ffffff4d,
+    0 32px 56px -20px #00000080;
 }
 
+/* --- Content --- */
 .program-card__body {
   display: flex;
   flex-direction: column;
-  width: 100%;
-}
-
-.partner-cart-top-elements {
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: var(--space--8);
+  width: 100%;
   text-align: center;
 }
 
-.partner-card-max-element {
-  margin-bottom: 14px;
+.program-card__name {
+  margin: 0;
+  font-size: var(--font--text-lg);
+  font-weight: var(--font--weight-medium);
+  line-height: var(--font--lh-md);
+}
+
+.program-card__figure {
+  margin: var(--space--12) 0 0;
+  font-size: 4rem;
+  font-weight: 600;
+  line-height: var(--font--lh-1);
+  letter-spacing: -0.02em;
+}
+
+.program-card__label {
+  margin: var(--space--16) 0 0;
+  color: var(--card-muted);
+  font-size: var(--font--text-xs);
+  font-weight: var(--font--weight-bold);
+  line-height: var(--font--lh-md);
+  letter-spacing: .24em;
+  text-transform: uppercase;
 }
 
 .program-card__caption {
-  margin: var(--space--16) 0 0;
-  font-weight: 300;
+  margin: var(--space--24) 0 0;
+  padding-inline: var(--space--12);
+  color: var(--card-muted);
+  font-size: var(--font--text-s);
   line-height: var(--font--lh-lg);
-  text-align: center;
 }
 
-.program-cards .checklist.is-pricing-checklist {
-  min-height: 0;
+.program-card__features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space--12);
+  width: 100%;
+  margin: var(--space--32) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.program-card__feature {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space--12);
+  padding: var(--space--12) var(--space--16);
+  border: 1px solid var(--card-row-border);
+  border-radius: var(--radius--12);
+  background: var(--card-row-bg);
+  font-size: var(--font--text-s);
+  line-height: var(--font--lh-md);
+  text-align: left;
+}
+
+.program-card__feature-icon {
   flex: none;
+  color: var(--program-accent);
 }
 
 .program-card__footer {
   display: flex;
   justify-content: center;
+  width: 100%;
   margin-top: auto;
   padding-top: var(--space--32);
+}
+
+.program-card__cta.btn_cta {
+  padding: var(--space--12) var(--space--24);
+  font-size: var(--font--text-s);
 }
 
 /* --- Entrance animation (only once JS has armed it) --- */
@@ -162,11 +232,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .program-cards .program-card,
+  .program-card,
   .program-card__body {
     transition: none !important;
   }
-  .program-cards .program-card:hover {
+  .program-card:hover {
     transform: none;
   }
 }
@@ -178,7 +248,7 @@
     flex-wrap: nowrap;
     justify-content: center;
   }
-  .program-cards .program-card {
+  .program-card {
     flex: 0 0 290px;
     max-width: 290px; /* 4 x 290 + 3 x 24 = 1,236px < 1,320px container */
   }
@@ -186,7 +256,7 @@
 
 /* Tablet: two columns */
 @media (max-width: 991px) {
-  .program-cards .program-card {
+  .program-card {
     flex: 1 1 calc(50% - 12px);
     max-width: none;
   }
@@ -197,11 +267,14 @@
   .affiliate-partner-cart-container {
     justify-content: center;
   }
-  .program-cards .program-card {
+  .program-card {
     flex: 0 1 auto;
     width: 100%;
     max-width: min(420px, 92vw);
     margin-inline: auto;
+  }
+  .program-card__figure {
+    font-size: 3.5rem;
   }
 }
 

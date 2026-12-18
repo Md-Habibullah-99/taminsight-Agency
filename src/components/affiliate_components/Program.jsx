@@ -84,7 +84,7 @@ export default function Program() {
               <ProgramCard
                 key={tier.name}
                 index={i}
-                cta={{ label: "Join now", to: "/affiliate_form" }}
+                cta={{ label: `Join as ${tier.name}`, to: "/affiliate_form" }}
                 {...tier}
               />
             ))}
