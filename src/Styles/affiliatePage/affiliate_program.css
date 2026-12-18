@@ -25,9 +25,6 @@
   -webkit-text-fill-color: currentColor; /* fallback to the color above */
 }
 
-/* Make the affiliate partner card visible when only the class name is used.
-   This overrides common utility/animation hiding rules without changing markup. */
-
 .program-title-description {
   margin-top: 24px;
 }
@@ -39,105 +36,177 @@
   flex-wrap: wrap;
 }
 
-
-.affiliate-partner-card {
-  background-color: rgba(196, 196, 196, 0.726) !important;
-  display: block !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: none !important;
-  transition: box-shadow 0.25s;
-  pointer-events: auto !important;
-  z-index: 3;
-  max-width: 320px;
-  padding-bottom: 28px;
-  margin-left: 0;
-  margin-right: 0;
-}
-.affiliate-partner-card:hover {
-  box-shadow: inset 0 0 2em .1em #fff9;
-}
-
-.partner-cart-top-elements {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.partner-card-checkout-list {
-  margin-top: 16px;
-}
-
-.partner-card-max-element {
-  margin-bottom: 14px;
-}
-
-.partner-card-last-option-description {
-  margin-top: 16px;
-  font-weight: 300;
-  font-size: 18px;
-  line-height: 1.5;
-}
-.partner-card-last-option-description .highlight{
-  font-weight: 600;
-}
-
 .affiliate-partner-bottom-button-container {
   margin-top: 96px;
   display: block;
   text-align: center;
 }
 
-/* Laptops/desktops: 4 cards in one row with a sensible fixed gap */
+/* Checklist spacing used by the "Why should you join" section. */
+.partner-card-checkout-list {
+  margin-top: 16px;
+}
 
+/* ==========================================================================
+   Program tier cards
+   Surface, padding and radius come from the design-system pricing card
+   (.pricing_card.light / .pricing_card.dark); headings and the checklist use
+   the same elements as the rest of the site. This file only adds layout and
+   the entrance animation.
+   ========================================================================== */
+.program-cards {
+  --program-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  align-items: stretch;
+}
+
+/* .pricing_card is display:none unless .active (it's a tab panel on Home) */
+.program-cards .program-card {
+  display: flex;
+  flex: 1 1 260px;
+  max-width: 320px;
+  margin-left: 0;
+  margin-right: 0;
+  z-index: 3;
+  transition:
+    transform .6s var(--program-ease),
+    box-shadow .6s var(--program-ease);
+}
+
+/* same lighter tone the affiliate cards always had (over the section gradient) */
+.program-cards .program-card.light {
+  background-color: #c4c4c4b9;
+}
+
+.program-cards .program-card.is-featured {
+  color: var(--color--text-inverse);
+  background-color: var(--color--gray-800); /* fallback while the dark texture loads */
+}
+
+.program-cards .program-card:hover {
+  transform: translateY(-6px);
+  box-shadow: inset 0 0 2em .1em #fff9, 0 24px 48px -24px #00000040;
+}
+
+.program-cards .program-card.is-featured:hover {
+  box-shadow: 0 24px 48px -20px #00000066;
+}
+
+.program-card__body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.partner-cart-top-elements {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space--8);
+  text-align: center;
+}
+
+.partner-card-max-element {
+  margin-bottom: 14px;
+}
+
+.program-card__caption {
+  margin: var(--space--16) 0 0;
+  font-weight: 300;
+  line-height: var(--font--lh-lg);
+  text-align: center;
+}
+
+.program-cards .checklist.is-pricing-checklist {
+  min-height: 0;
+  flex: none;
+}
+
+.program-card__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  padding-top: var(--space--32);
+}
+
+/* --- Entrance animation (only once JS has armed it) --- */
+.program-cards.is-armed .program-card {
+  opacity: 0;
+  transform: translateY(72px) skewY(6deg) scale(.96);
+  transform-origin: 50% 100%;
+}
+
+.program-cards.is-armed .program-card__body {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.program-cards.is-armed.is-in .program-card {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity .5s ease-out calc(var(--i) * 120ms),
+    transform .9s var(--program-ease) calc(var(--i) * 120ms),
+    box-shadow .6s var(--program-ease);
+}
+
+.program-cards.is-armed.is-in .program-card:hover {
+  transform: translateY(-6px);
+}
+
+.program-cards.is-armed.is-in .program-card__body {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity .6s ease-out calc(var(--i) * 120ms + 350ms),
+    transform .8s var(--program-ease) calc(var(--i) * 120ms + 350ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .program-cards .program-card,
+  .program-card__body {
+    transition: none !important;
+  }
+  .program-cards .program-card:hover {
+    transform: none;
+  }
+}
+
+/* Laptops/desktops: 4 cards in one row */
 @media (min-width: 1200px) {
   .affiliate-partner-cart-container {
     gap: 24px;
-    flex-wrap: nowrap; /* force a single row when space allows */
-    justify-content: center; /* keep even margins on both sides */
+    flex-wrap: nowrap;
+    justify-content: center;
   }
-  .affiliate-partner-card {
+  .program-cards .program-card {
     flex: 0 0 290px;
     max-width: 290px; /* 4 x 290 + 3 x 24 = 1,236px < 1,320px container */
   }
 }
 
-/* Tablet down: use two columns for cards and bigger tap targets */
+/* Tablet: two columns */
 @media (max-width: 991px) {
-  .affiliate-partner-cart-container {
-    gap: 16px; /* match >900px spacing */
-  }
-  .affiliate-partner-card {
+  .program-cards .program-card {
     flex: 1 1 calc(50% - 12px);
     max-width: none;
   }
 }
 
-/* Small phones: single column, reduce outer spacing */
-@media (max-width: 640px) {
-  .affiliate-partner-cart-container {
-    gap: 16px; /* match >900px spacing */
-  }
-  .affiliate-partner-card {
-    /* Allow the card to be narrower than full width and centered */
-    flex: 0 1 auto;
-  }
-  .affiliate-partner-bottom-button-container {
-    margin-top: 56px;
-  }
-}
-
-/* Phones and small tablets: keep cards narrower than full width and well padded at bottom */
+/* Phones: one column, centred, comfortable measure */
 @media (max-width: 767px) {
   .affiliate-partner-cart-container {
     justify-content: center;
   }
-  .affiliate-partner-card {
-    /* Avoid stretching edge-to-edge, keep a comfortable measure */
-    max-width: min(420px, 92vw);
+  .program-cards .program-card {
+    flex: 0 1 auto;
     width: 100%;
+    max-width: min(420px, 92vw);
     margin-inline: auto;
-    padding-bottom: 32px; /* extra safety on small screens */
+  }
+}
+
+@media (max-width: 640px) {
+  .affiliate-partner-bottom-button-container {
+    margin-top: 56px;
   }
 }
