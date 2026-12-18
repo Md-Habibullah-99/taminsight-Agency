@@ -18,11 +18,12 @@ export function buildAiSummaryPrompt(siteUrl) {
 //          the visitor to edit; the others are flaky (ChatGPT has shown only one
 //          letter of a `q` prompt), so every other assistant ALSO copies the
 //          prompt to the clipboard and the footer tells the visitor to paste it.
-// Gemini has no prompt parameter at all: copy only.
+// ChatGPT (neither `q` nor `prompt` filled it in reliably) and Gemini (no prompt
+// parameter) are copy-and-open only.
 export const AI_ASSISTANTS = [
-  { id: 'claude', name: 'Claude', copy: false, url: (q) => `https://claude.ai/new?q=${q}` },
-  { id: 'chatgpt', name: 'ChatGPT', copy: true, url: (q) => `https://chatgpt.com/?prompt=${q}` },
-  { id: 'perplexity', name: 'Perplexity', copy: true, url: (q) => `https://www.perplexity.ai/search?q=${q}` },
-  { id: 'gemini', name: 'Gemini', copy: true, url: () => 'https://gemini.google.com/app' },
-  { id: 'grok', name: 'Grok', copy: true, url: (q) => `https://grok.com/?q=${q}` },
+  { id: 'claude', name: 'Claude', prefill: true, copy: false, url: (q) => `https://claude.ai/new?q=${q}` },
+  { id: 'chatgpt', name: 'ChatGPT', prefill: false, copy: true, url: () => 'https://chatgpt.com/' },
+  { id: 'perplexity', name: 'Perplexity', prefill: true, copy: true, url: (q) => `https://www.perplexity.ai/search?q=${q}` },
+  { id: 'gemini', name: 'Gemini', prefill: false, copy: true, url: () => 'https://gemini.google.com/app' },
+  { id: 'grok', name: 'Grok', prefill: true, copy: true, url: (q) => `https://grok.com/?q=${q}` },
 ];

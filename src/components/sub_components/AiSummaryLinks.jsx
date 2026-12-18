@@ -22,10 +22,12 @@ export default function AiSummaryLinks() {
   const prompt = buildAiSummaryPrompt(`${window.location.origin}/`);
   const encoded = encodeURIComponent(prompt);
 
-  const onCopyMode = (name) => {
+  const onCopyMode = (name, prefill) => {
     // The link itself still opens the assistant; this only puts the prompt on the clipboard.
     copyToClipboard(prompt);
-    setNote(`Prompt copied. If ${name} opens empty, paste it in (Ctrl+V / ⌘V).`);
+    setNote(prefill
+      ? `Prompt copied. If ${name} opens empty, paste it in (Ctrl+V / ⌘V).`
+      : `Prompt copied. Paste it into ${name} (Ctrl+V / ⌘V).`);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setNote(''), NOTE_MS);
   };
@@ -34,7 +36,7 @@ export default function AiSummaryLinks() {
     <div className="ai-summary">
       <p className="footer-primary-right-title ai-summary__title">Ask AI about us</p>
       <ul className="ai-summary__list" role="list">
-        {AI_ASSISTANTS.map(({ id, name, copy, url }) => {
+        {AI_ASSISTANTS.map(({ id, name, prefill, copy, url }) => {
           const Icon = ICONS[id];
           return (
             <li key={id}>
@@ -43,9 +45,11 @@ export default function AiSummaryLinks() {
                 href={url(encoded)}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Ask ${name} about Taminsight${copy ? ' (the prompt is also copied)' : ''}`}
+                aria-label={prefill
+                  ? `Ask ${name} about Taminsight${copy ? ' (the prompt is also copied)' : ''}`
+                  : `Copy a prompt about Taminsight and open ${name}`}
                 title={name}
-                onClick={copy ? () => onCopyMode(name) : undefined}
+                onClick={copy ? () => onCopyMode(name, prefill) : undefined}
               >
                 <span className="ai-summary__icon"><Icon /></span>
               </a>
