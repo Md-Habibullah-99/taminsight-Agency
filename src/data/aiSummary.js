@@ -24,7 +24,13 @@ export function buildAiSummaryPrompt(siteUrl) {
 // it once ("Continue with this search?"). `note` overrides the default footer note.
 export const AI_ASSISTANTS = [
   { id: 'claude', name: 'Claude', prefill: true, copy: false, url: (q) => `https://claude.ai/new?q=${q}` },
-  { id: 'chatgpt', name: 'ChatGPT', prefill: false, copy: true, url: (q) => `https://chatgpt.com/search?q=${q}` },
+  {
+  id: 'chatgpt',
+  name: 'ChatGPT',
+  prefill: true,
+  copy: true,
+  url: (q) => `https://chatgpt.com/?prompt=${q}`,
+},
   { id: 'perplexity', name: 'Perplexity', prefill: true, copy: true, url: (q) => `https://www.perplexity.ai/search?q=${q}` },
   {
     id: 'gemini',
