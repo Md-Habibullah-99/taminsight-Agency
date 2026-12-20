@@ -10,6 +10,10 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), tailwindcss()],
     // Base stays configurable per environment for non-root hosting setups.
     base: env.VITE_BASE || '/',
+    // `npm run dev:api` runs the Worker on :8787; the Vite dev server forwards /api to it.
+    server: {
+      proxy: { '/api': env.VITE_API_PROXY || 'http://127.0.0.1:8787' },
+    },
     build: {
       rollupOptions: {
         output: {
