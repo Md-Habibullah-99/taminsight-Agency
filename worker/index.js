@@ -5,11 +5,15 @@
  * Bindings (see wrangler.toml / .dev.vars.example):
  *   DB                  D1 database (migrations/)
  *   ASSETS              static assets
- *   ADMIN_TOKEN         secret — bearer token for /api/admin/*
+ *   ADMIN_PASSWORD      secret — password for the admin panel (login page)
+ *   ADMIN_PATH          secret — the panel's hidden URL, e.g. /api/desk-xxxxxxxxxxxx
+ *   ADMIN_TOKEN         secret — optional bearer token for scripts calling /api/admin/*
  *   OPENWEATHER_API_KEY secret — used by /api/weather
  *   IP_SALT             secret — salt for hashing client IPs (rate limiting)
  *   ALLOWED_ORIGINS     var    — comma-separated extra origins allowed by CORS
  */
+
+import { handleAdminPanel, hasSession, invoiceRoutes, safeEqual, sameOrigin, sha256 } from './admin.js';
 
 const PROGRAMS = ['affiliate', 'partnership'];
 const STATUSES = ['new', 'reviewed', 'accepted', 'rejected'];
@@ -51,25 +55,16 @@ async function readJson(request) {
 
 const str = (v) => (typeof v === 'string' ? v.trim() : v == null ? '' : String(v).trim());
 
-async function sha256(text) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-/** Constant-time string comparison for the admin token. */
-function safeEqual(a, b) {
-  const x = new TextEncoder().encode(a);
-  const y = new TextEncoder().encode(b);
-  let diff = x.length ^ y.length;
-  for (let i = 0; i < Math.max(x.length, y.length); i++) diff |= (x[i] ?? 0) ^ (y[i] ?? 0);
-  return diff === 0;
-}
-
-function requireAdmin(request, env) {
-  if (!env.ADMIN_TOKEN) throw new HttpError(503, 'Admin API is not configured (set ADMIN_TOKEN).');
+/** Admin access: a logged-in panel session (cookie) or `Authorization: Bearer <ADMIN_TOKEN>`. */
+async function requireAdmin(request, env) {
   const header = request.headers.get('authorization') || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : '';
-  if (!token || !safeEqual(token, env.ADMIN_TOKEN)) throw new HttpError(401, 'Unauthorized.');
+  if (token && env.ADMIN_TOKEN && safeEqual(token, env.ADMIN_TOKEN)) return;
+  if (await hasSession(request, env)) {
+    if (request.method !== 'GET' && !sameOrigin(request, env)) throw new HttpError(403, 'Cross-site request blocked.');
+    return;
+  }
+  throw new HttpError(401, 'Unauthorized.');
 }
 
 function corsHeaders(request, env) {
@@ -80,7 +75,7 @@ function corsHeaders(request, env) {
   if (origin !== self && !extra.includes(origin)) return {};
   return {
     'access-control-allow-origin': origin,
-    'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS',
+    'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
     'access-control-allow-headers': 'content-type, authorization',
     'access-control-max-age': '86400',
     vary: 'Origin',
@@ -342,6 +337,7 @@ const routes = [
   ['GET', /^\/api\/admin\/applications\/(\d+)$/, getApplication, true],
   ['PATCH', /^\/api\/admin\/applications\/(\d+)$/, updateApplication, true],
   ['DELETE', /^\/api\/admin\/applications\/(\d+)$/, deleteApplication, true],
+  ...invoiceRoutes(HttpError, json),
 ];
 
 async function handleApi(request, env, ctx) {
@@ -352,7 +348,7 @@ async function handleApi(request, env, ctx) {
     if (!match) continue;
     pathMatched = true;
     if (method !== request.method) continue;
-    if (admin) requireAdmin(request, env);
+    if (admin) await requireAdmin(request, env);
     if (handler !== health && handler !== weather && !env.DB) {
       throw new HttpError(503, 'Database is not configured (D1 binding "DB").');
     }
@@ -366,6 +362,15 @@ export default {
     const { pathname } = new URL(request.url);
     if (!pathname.startsWith('/api/')) {
       return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status: 404 });
+    }
+
+    // Hidden admin panel (login page, panel, its images). null = not the admin path.
+    try {
+      const panel = await handleAdminPanel(request, env);
+      if (panel) return panel;
+    } catch (err) {
+      console.error('Admin panel error:', err);
+      return json({ error: 'Internal server error.' }, 500);
     }
 
     const cors = corsHeaders(request, env);

@@ -2,6 +2,11 @@ name = "taminsight-agency"
 main = "worker/index.js"
 compatibility_date = "2025-10-06"
 
+# Admin panel images are bundled into the Worker (they are only served after login).
+[[rules]]
+type = "Data"
+globs = ["**/*.png"]
+
 [assets]
 directory = "./dist"
 binding = "ASSETS"
@@ -20,7 +25,7 @@ migrations_dir = "migrations"
 ALLOWED_ORIGINS = ""
 
 # Secrets (never commit): set with `npx wrangler secret put <NAME>`
-#   ADMIN_TOKEN, OPENWEATHER_API_KEY, IP_SALT
+#   ADMIN_PASSWORD, ADMIN_PATH, IP_SALT, OPENWEATHER_API_KEY, ADMIN_TOKEN (optional)
 # For local dev put them in .dev.vars (see .dev.vars.example).
 
 [observability]
