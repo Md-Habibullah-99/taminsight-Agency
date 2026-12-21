@@ -12,7 +12,18 @@ export default defineConfig(({ mode }) => {
     base: env.VITE_BASE || '/',
     // `npm run dev:api` runs the Worker on :8787; the Vite dev server forwards /api to it.
     server: {
-      proxy: { '/api': env.VITE_API_PROXY || 'http://127.0.0.1:8787' },
+      proxy: {
+        '/api': {
+          target: env.VITE_API_PROXY || 'http://127.0.0.1:8787',
+          // Tell the Worker which address the browser used (localhost or a LAN IP with --host),
+          // so the admin login's same-origin check passes in dev.
+          configure(proxy) {
+            proxy.on('proxyReq', (proxyReq, req) => {
+              if (req.headers.host) proxyReq.setHeader('x-forwarded-host', req.headers.host)
+            })
+          },
+        },
+      },
     },
     build: {
       rollupOptions: {

@@ -70,9 +70,7 @@ async function requireAdmin(request, env) {
 function corsHeaders(request, env) {
   const origin = request.headers.get('origin');
   if (!origin) return {};
-  const self = new URL(request.url).origin;
-  const extra = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
-  if (origin !== self && !extra.includes(origin)) return {};
+  if (!sameOrigin(request, env)) return {};
   return {
     'access-control-allow-origin': origin,
     'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',

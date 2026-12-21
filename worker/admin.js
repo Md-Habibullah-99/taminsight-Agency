@@ -9,6 +9,9 @@ import taminsightLetterhead from './admin/assets/taminsight-letterhead.png';
 import interspaceHeader from './admin/assets/interspace-header.png';
 
 const COOKIE = '__Host-tsadmin';
+// Plain-http dev (e.g. the Vite dev server opened from a phone at http://192.168.x.x:5173):
+// browsers drop Secure / __Host- cookies there, so local dev uses a non-Secure cookie.
+const DEV_COOKIE = 'tsadmin-dev';
 const SESSION_HOURS = 12;
 const LOGIN_LOCK = { max: 5, windowMinutes: 15 }; // failed logins per IP before lockout
 const BRANDS = ['taminsight', 'interspace'];
@@ -64,6 +67,19 @@ export function adminPath(env) {
   return p.startsWith('/api/') ? p : null; // must sit under /api/ so the Worker handles it
 }
 
+// ---------------------------------------------------------------- local dev
+
+/**
+ * True only in local development over plain http: `wrangler dev` on localhost, or with
+ * LOCAL_DEV="true" in .dev.vars (needed when the site is opened from another device on the
+ * LAN, e.g. http://192.168.x.x:5173). Never set LOCAL_DEV in production.
+ */
+export function isLocalDev(request, env) {
+  const url = new URL(request.url);
+  if (url.protocol !== 'http:') return false;
+  return env?.LOCAL_DEV === 'true' || ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+}
+
 // ---------------------------------------------------------------- sessions
 
 function readCookie(request, name) {
@@ -82,15 +98,16 @@ async function createSession(env) {
 
 export async function hasSession(request, env) {
   if (!env.ADMIN_PASSWORD) return false;
-  const value = readCookie(request, COOKIE);
+  const value = readCookie(request, isLocalDev(request, env) ? DEV_COOKIE : COOKIE);
   if (!value) return false;
   const [exp, sig] = value.split('.');
   if (!exp || !sig || Number(exp) < Date.now()) return false;
   return safeEqual(sig, await hmac(sessionSecret(env), exp));
 }
 
-const sessionCookie = (value, maxAge) =>
-  `${COOKIE}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Strict`;
+const sessionCookie = (request, env, value, maxAge) => (isLocalDev(request, env)
+  ? `${DEV_COOKIE}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; SameSite=Strict`
+  : `${COOKIE}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Strict`);
 
 // ---------------------------------------------------------------- pages
 
@@ -157,7 +174,7 @@ async function handleLogin(request, env, base) {
   }
   return new Response(null, {
     status: 303,
-    headers: { location: base, 'set-cookie': sessionCookie(await createSession(env), SESSION_HOURS * 3600), 'cache-control': 'no-store' },
+    headers: { location: base, 'set-cookie': sessionCookie(request, env, await createSession(env), SESSION_HOURS * 3600), 'cache-control': 'no-store' },
   });
 }
 
@@ -177,7 +194,7 @@ export async function handleAdminPanel(request, env) {
     return handleLogin(request, env, base);
   }
   if (sub === '/logout' && request.method === 'POST') {
-    return new Response(null, { status: 303, headers: { location: base, 'set-cookie': sessionCookie('', 0) } });
+    return new Response(null, { status: 303, headers: { location: base, 'set-cookie': sessionCookie(request, env, '', 0) } });
   }
   if (request.method !== 'GET') return null;
 
@@ -198,6 +215,8 @@ export async function handleAdminPanel(request, env) {
 /** Blocks cross-site form posts / fetches made with the admin's cookie. */
 export function sameOrigin(request, env) {
   const origin = request.headers.get('origin');
+  // In dev, the Vite proxy sends x-forwarded-host and wrangler rebuilds request.url from it,
+  // so this also matches when the site is opened at a LAN IP (vite.config.js).
   if (!origin || origin === new URL(request.url).origin) return true;
   const allowed = (env.ALLOWED_ORIGINS || '').split(',').map((value) => value.trim()).filter(Boolean);
   return allowed.includes(origin);

@@ -1,0 +1,5 @@
+ADMIN_PATH="/api/desk-replace-with-a-random-path"
+ADMIN_PASSWORD="replace-with-a-strong-local-password"
+IP_SALT="replace-with-a-random-value"
+ALLOWED_ORIGINS="http://localhost:5173"
+LOCAL_DEV="true"

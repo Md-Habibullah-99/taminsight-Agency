@@ -313,6 +313,19 @@ async function loadApplications() {
     $('#appRows').innerHTML = `<tr><td colspan="5" class="empty">${esc(e.message)}</td></tr>`;
   }
 }
+// Live updates: new form submissions appear without reloading the page. Refreshes every
+// 15 s while this tab is visible, and at once when you come back to it. Skipped while an
+// application is open, so the dialog and its unsaved notes are never replaced.
+const LIVE_MS = 15000;
+function liveRefresh() {
+  if (document.hidden || $('#appDlg').open) return;
+  if (state.view === 'applications') loadApplications();
+  else if (state.view === 'invoices') loadInvoices();
+}
+setInterval(liveRefresh, LIVE_MS);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) liveRefresh(); });
+window.addEventListener('focus', liveRefresh);
+
 $('#appPager').addEventListener('click', (e) => {
   const b = e.target.closest('[data-page]'); if (!b) return;
   state.appOffset = Math.max(0, state.appOffset + Number(b.dataset.page) * PAGE); loadApplications();
