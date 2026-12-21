@@ -40,6 +40,18 @@ async function hmac(secret, message) {
   return hex(await crypto.subtle.sign('HMAC', key, enc.encode(message)));
 }
 
+/**
+ * Cleans a password before comparing. Secrets set through the `wrangler secret put` prompt,
+ * the dashboard or a pipe often pick up a trailing newline/space or literal quotes
+ * ("mypass"), and phones can type composed characters differently. Those made the correct
+ * password fail every time.
+ */
+export function cleanPassword(value) {
+  let s = String(value ?? '').normalize('NFC').trim();
+  if (s.length >= 2 && /^(["'`]).*\1$/s.test(s)) s = s.slice(1, -1).trim();
+  return s;
+}
+
 // Changing ADMIN_PASSWORD (or SESSION_SECRET) signs everyone out.
 const sessionSecret = (env) => `${env.SESSION_SECRET || ''}|${env.ADMIN_PASSWORD}`;
 
@@ -130,7 +142,11 @@ async function handleLogin(request, env, base) {
 
   const form = await request.formData().catch(() => null);
   const password = form?.get('password');
-  if (typeof password !== 'string' || !safeEqual(password, env.ADMIN_PASSWORD)) {
+  const expected = cleanPassword(env.ADMIN_PASSWORD);
+  const given = typeof password === 'string' ? cleanPassword(password) : '';
+  if (!given || !expected || !safeEqual(given, expected)) {
+    // Diagnostic for `npx wrangler tail`: lengths only, never the password itself.
+    console.warn(`Admin login failed: entered ${given.length} chars, ADMIN_PASSWORD has ${expected.length} chars (raw ${String(env.ADMIN_PASSWORD ?? '').length}).`);
     if (env.DB) await env.DB.prepare('INSERT INTO login_attempts (ip_hash) VALUES (?)').bind(ipHash).run();
     return loginPage(base, 'Wrong password.', 401);
   }
