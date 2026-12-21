@@ -1,10 +1,8 @@
 import { useState } from 'react';
 import partnerCategories from '../../data/partnerCategories';
 import { PLACEHOLDER_URL } from '../../data/site';
+import { api } from '../../utils/api';
 import '../../Styles/affiliatePage/affiliate_form.css';
-
-// Formspree endpoint id (https://formspree.io/<id>). Override with VITE_FORMSPREE_FORM_ID.
-const FORMSPREE_FORM_ID = import.meta.env.VITE_FORMSPREE_FORM_ID || 'f/mblzwapb';
 
 const emptyForm = (category) => ({
   fullName: '',
@@ -14,10 +12,11 @@ const emptyForm = (category) => ({
   jobTitle: '',
   referralReason: '',
   agreedToTerms: false,
+  website: '', // honeypot — hidden from people, bots fill it in
 });
 
 /**
- * Affiliate / partnership application form, submitted to Formspree.
+ * Affiliate / partnership application form, submitted to the backend (POST /api/applications).
  * - title: page heading
  * - dropDownTitle: placeholder text of the category select
  * - programName: used in the success message ("affiliate", "partnership")
@@ -54,20 +53,19 @@ export default function Form({
     setStatus('submitting');
     setErrorMessage('');
     try {
-      const response = await fetch(`https://formspree.io/${FORMSPREE_FORM_ID}`, {
+      await api('/api/applications', {
         method: 'POST',
-        body: new FormData(e.target),
-        headers: { Accept: 'application/json' },
+        body: { ...formData, program: programName, category: formData.weAreLookingFor },
       });
-      if (!response.ok) {
-        console.error('Formspree error:', await response.json().catch(() => ({})));
-        return fail('There was an error sending your application. Please check your network and try again.');
-      }
       setStatus('success');
       setFormData(emptyForm(dropDownTitle));
     } catch (error) {
       console.error('Submission failed:', error);
-      fail('There was an error sending your application. Please check your network and try again.');
+      const fieldErrors = error.fields ? Object.values(error.fields).join(' ') : '';
+      fail(
+        fieldErrors ||
+          (error.status ? error.message : 'There was an error sending your application. Please check your network and try again.'),
+      );
     }
   };
 
@@ -146,6 +144,17 @@ export default function Form({
             onChange={handleChange}
             placeholder="Why Do You Want To Become Our Referral Partner?"
             aria-label="Why do you want to become our referral partner?"
+          />
+
+          <input
+            type="text"
+            name="website"
+            value={formData.website}
+            onChange={handleChange}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
           />
 
           <div className="terms_condition_radio">

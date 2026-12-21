@@ -5,11 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:api": "wrangler dev --port 8787",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "check:build": "bash scripts/check-build.sh",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply taminsight-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply taminsight-db --remote"
   },
   "dependencies": {
     "aos": "^2.3.4",

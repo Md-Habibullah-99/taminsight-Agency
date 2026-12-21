@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
 import { withBase } from '../utils/withBase.js';
+import { api } from '../utils/api.js';
 
 const TIME_ZONE = 'Asia/Dhaka';
-const CITY = 'Dhaka';
-// Set VITE_OPENWEATHER_API_KEY in .env.local (and in your build environment).
-const API_KEY = import.meta.env.VITE_OPENWEATHER_API_KEY;
 
 const ICONS = { Clouds: 'clouds.svg', Rain: 'rain.svg', Snow: 'snow.svg', Night: 'moon.png', Clear: 'clear.svg' };
 const iconFor = (main) => withBase(`/images/footerElements/watherIcons/${ICONS[main] ?? ICONS.Clear}`);
@@ -23,24 +21,15 @@ export default function useClockWeather() {
   }, []);
 
   useEffect(() => {
-    if (!API_KEY) {
-      setWeather((w) => ({ ...w, temperature: 'N/A' }));
-      return undefined;
-    }
     const controller = new AbortController();
     const load = async () => {
       try {
-        const res = await fetch(
-          `https://api.openweathermap.org/data/2.5/weather?q=${CITY}&units=metric&appid=${API_KEY}`,
-          { signal: controller.signal },
-        );
-        const data = await res.json();
-        if (!data?.main || !data?.weather?.[0]) throw new Error('Bad weather payload');
-        const [current] = data.weather;
+        // The backend proxies OpenWeather so the API key never reaches the browser.
+        const data = await api('/api/weather', { signal: controller.signal });
         setWeather({
-          temperature: `${data.main.temp.toFixed(1)}°C`,
-          icon: iconFor(current.main),
-          description: current.description || current.main || 'weather',
+          temperature: `${data.temperature.toFixed(1)}°C`,
+          icon: iconFor(data.main),
+          description: data.description || data.main || 'weather',
         });
       } catch (err) {
         if (err.name !== 'AbortError') setWeather((w) => ({ ...w, temperature: 'N/A' }));

@@ -1,7 +1,32 @@
 name = "taminsight-agency"
+main = "worker/index.js"
 compatibility_date = "2025-10-06"
+
+# Admin panel images are bundled into the Worker (they are only served after login).
+[[rules]]
+type = "Data"
+globs = ["**/*.png"]
 
 [assets]
 directory = "./dist"
-# Wrangler infers content types based on file extension. Ensure built files are in dist/assets/*.{js,css}.
+binding = "ASSETS"
+# Only /api/* runs the Worker; everything else is served straight from ./dist.
+run_worker_first = ["/api/*"]
 
+[[d1_databases]]
+binding = "DB"
+database_name = "taminsight-db"
+# Replace with the id printed by: npx wrangler d1 create taminsight-db
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[vars]
+# Extra origins allowed to call the API (comma-separated), e.g. a preview domain.
+ALLOWED_ORIGINS = ""
+
+# Secrets (never commit): set with `npx wrangler secret put <NAME>`
+#   ADMIN_PASSWORD, ADMIN_PATH, IP_SALT, OPENWEATHER_API_KEY, ADMIN_TOKEN (optional)
+# For local dev put them in .dev.vars (see .dev.vars.example).
+
+[observability]
+enabled = true
