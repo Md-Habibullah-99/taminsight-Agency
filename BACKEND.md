@@ -16,6 +16,20 @@ no command line needed. Bookmark it.
   name is filled in for you (e.g. `Invoice_Twilight_Limited_Taminsight`). Saved invoices are listed
   with **Open / Duplicate / Delete**. Duplicate is the quick way to bill a repeat client.
 - **Signature image (optional):** upload it in the invoice form. It's kept only in that browser.
+- **Projects:** every invoice belongs to a project. A new invoice creates one named after the
+  invoice title, filed in a **year → month** folder from the invoice date (e.g. `2025 / Feb /
+  Motion for Akij`). Open a project to rename it, change its client, move it to another year/month
+  folder, add notes, and see its **transaction history**: every invoice (billed) and money receipt
+  (received) in date order, with a running balance and the amount still due. To move an invoice or
+  receipt to another project, pick the project at the top of its editor.
+- **Money receipts:** **New Taminsight / Inter Space money receipt**, or **+ Money receipt** on a
+  project page. Pick the project and, optionally, the invoice it pays: the invoice no., client and
+  the amount still due are filled in. The receipt no. (`Fuji/Aug_01/2026`) and the amount in words
+  are written for you; both can be edited. **Download PDF / Print** works like the invoices. The
+  receipt signature image is kept in the browser, separately from the invoice one.
+- **Exports:** **Export Excel** gives an .xlsx with Projects, Transactions, Invoices and Receipts
+  sheets (for everything, one year or month folder, or one project); **CSV** gives the projects or
+  transactions table. Both open in Excel and upload to Google Sheets.
 
 Security: the panel's address isn't linked anywhere, and any other `/api/...` address answers like
 it doesn't exist. The real protection is the password. After 5 wrong passwords an IP is locked out
@@ -43,7 +57,11 @@ Data is stored in a Cloudflare D1 (SQLite) database. The schema is in `migration
 Admin requests work from the logged-in panel automatically. Scripts can use the header
 `Authorization: Bearer <ADMIN_TOKEN>` instead.
 
-Invoices API (used by the panel): `GET/POST /api/admin/invoices`, `GET/PUT/DELETE /api/admin/invoices/:id`.
+Invoices API (used by the panel): `GET/POST /api/admin/invoices`, `GET/PUT/DELETE /api/admin/invoices/:id`
+(the body may carry `projectId`: a project id, or `"new"` to file the invoice in a new project).
+Projects: `GET/POST /api/admin/projects`, `GET/PUT/DELETE /api/admin/projects/:id` (a project with
+invoices or receipts can't be deleted). Receipts: `GET/POST /api/admin/receipts`,
+`GET/PUT/DELETE /api/admin/receipts/:id`. `GET /api/admin/export` returns all three for the exports.
 
 `POST /api/applications` body (JSON or form data):
 `program` (`affiliate`|`partnership`), `fullName`*, `email`*, `category`*, `agreedToTerms`*,

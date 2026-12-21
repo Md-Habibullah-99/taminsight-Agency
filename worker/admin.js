@@ -7,6 +7,7 @@ import appHtml from './admin/app.html';
 import loginHtml from './admin/login.html';
 import taminsightLetterhead from './admin/assets/taminsight-letterhead.png';
 import interspaceHeader from './admin/assets/interspace-header.png';
+import { createProject, resolveProject } from './projects.js';
 
 const COOKIE = '__Host-tsadmin';
 // Plain-http dev (e.g. the Vite dev server opened from a phone at http://192.168.x.x:5173):
@@ -231,6 +232,8 @@ const toInvoice = (r, withData = false) => ({
   client: r.client,
   title: r.title,
   grandTotal: r.grand_total,
+  projectId: r.project_id ?? null,
+  projectName: r.project_name ?? undefined,
   createdAt: r.created_at,
   updatedAt: r.updated_at,
   ...(withData && { data: JSON.parse(r.data) }),
@@ -249,6 +252,7 @@ function cleanInvoice(body, HttpError) {
     billNo: s(data.billNo, 120) || 'Untitled',
     client: s(data.to?.name, 200),
     title: s(data.title, 300),
+    date: /^\d{4}-\d{2}-\d{2}$/.test(data.date || '') ? data.date : '',
     grandTotal: Number.isFinite(total) ? total : 0,
     raw,
   };
@@ -263,42 +267,65 @@ export const invoiceRoutes = (HttpError, json) => {
     const args = [];
     if (brand) {
       if (!BRANDS.includes(brand)) throw new HttpError(400, 'Unknown brand.');
-      where.push('brand = ?');
+      where.push('i.brand = ?');
       args.push(brand);
     }
     if (q) {
-      where.push('(bill_no LIKE ? OR client LIKE ? OR title LIKE ?)');
-      args.push(`%${q}%`, `%${q}%`, `%${q}%`);
+      where.push('(i.bill_no LIKE ? OR i.client LIKE ? OR i.title LIKE ? OR p.name LIKE ?)');
+      args.push(`%${q}%`, `%${q}%`, `%${q}%`, `%${q}%`);
     }
     const { results } = await env.DB.prepare(
-      `SELECT id, brand, bill_no, client, title, grand_total, created_at, updated_at FROM invoices
-       ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY created_at DESC, id DESC LIMIT 500`,
+      `SELECT i.id, i.brand, i.bill_no, i.client, i.title, i.grand_total, i.project_id, p.name AS project_name,
+       i.created_at, i.updated_at FROM invoices i LEFT JOIN projects p ON p.id = i.project_id
+       ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY i.created_at DESC, i.id DESC LIMIT 500`,
     ).bind(...args).all();
     return json({ items: results.map((r) => toInvoice(r)) });
   }
 
   async function get(_request, env, id) {
-    const row = await env.DB.prepare('SELECT * FROM invoices WHERE id = ?').bind(id).first();
+    const row = await env.DB.prepare(
+      'SELECT i.*, p.name AS project_name FROM invoices i LEFT JOIN projects p ON p.id = i.project_id WHERE i.id = ?',
+    ).bind(id).first();
     if (!row) throw new HttpError(404, 'Invoice not found.');
     return json(toInvoice(row, true));
   }
 
+  // A new project is named after the invoice title (editable later on the Projects page)
+  // and filed under the invoice's year and month.
+  const newProjectFor = (env, inv, body) => () => createProject(env, {
+    name: String(body.projectName ?? '').trim() || inv.title || inv.client || inv.billNo,
+    client: inv.client,
+    date: inv.date,
+  });
+
   async function create(request, env) {
-    const inv = cleanInvoice(await request.json().catch(() => null), HttpError);
+    const body = await request.json().catch(() => null);
+    const inv = cleanInvoice(body, HttpError);
+    const projectId = await resolveProject(env, HttpError, body.projectId, null, newProjectFor(env, inv, body));
     const row = await env.DB.prepare(
-      `INSERT INTO invoices (brand, bill_no, client, title, grand_total, data) VALUES (?, ?, ?, ?, ?, ?) RETURNING *`,
-    ).bind(inv.brand, inv.billNo, inv.client, inv.title, inv.grandTotal, inv.raw).first();
-    return json(toInvoice(row, true), 201);
+      `INSERT INTO invoices (brand, bill_no, client, title, grand_total, data, project_id) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id`,
+    ).bind(inv.brand, inv.billNo, inv.client, inv.title, inv.grandTotal, inv.raw, projectId).first();
+    await env.DB.prepare('UPDATE projects SET source_invoice_id = COALESCE(source_invoice_id, ?) WHERE id = ?').bind(row.id, projectId).run();
+    const res = await get(request, env, row.id);
+    return new Response(res.body, { status: 201, headers: res.headers });
   }
 
   async function update(request, env, id) {
-    const inv = cleanInvoice(await request.json().catch(() => null), HttpError);
-    const row = await env.DB.prepare(
-      `UPDATE invoices SET brand = ?, bill_no = ?, client = ?, title = ?, grand_total = ?, data = ?,
-       updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? RETURNING *`,
-    ).bind(inv.brand, inv.billNo, inv.client, inv.title, inv.grandTotal, inv.raw, id).first();
-    if (!row) throw new HttpError(404, 'Invoice not found.');
-    return json(toInvoice(row, true));
+    const body = await request.json().catch(() => null);
+    const inv = cleanInvoice(body, HttpError);
+    const existing = await env.DB.prepare('SELECT project_id FROM invoices WHERE id = ?').bind(id).first();
+    if (!existing) throw new HttpError(404, 'Invoice not found.');
+    const projectId = await resolveProject(env, HttpError, body.projectId, existing.project_id, newProjectFor(env, inv, body));
+    await env.DB.prepare(
+      `UPDATE invoices SET brand = ?, bill_no = ?, client = ?, title = ?, grand_total = ?, data = ?, project_id = ?,
+       updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?`,
+    ).bind(inv.brand, inv.billNo, inv.client, inv.title, inv.grandTotal, inv.raw, projectId, id).run();
+    if (projectId !== existing.project_id) {
+      // Receipts paid against this invoice follow it to its new project.
+      await env.DB.prepare('UPDATE receipts SET project_id = ? WHERE invoice_id = ? AND project_id IS ?')
+        .bind(projectId, id, existing.project_id).run();
+    }
+    return get(request, env, id);
   }
 
   async function remove(_request, env, id) {

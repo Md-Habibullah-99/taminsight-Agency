@@ -13,6 +13,7 @@
  *   ALLOWED_ORIGINS     var    — comma-separated extra origins allowed by CORS
  */
 
+import { projectRoutes } from './projects.js';
 import { handleAdminPanel, hasSession, invoiceRoutes, safeEqual, sameOrigin, sha256 } from './admin.js';
 
 const PROGRAMS = ['affiliate', 'partnership'];
@@ -336,6 +337,7 @@ const routes = [
   ['PATCH', /^\/api\/admin\/applications\/(\d+)$/, updateApplication, true],
   ['DELETE', /^\/api\/admin\/applications\/(\d+)$/, deleteApplication, true],
   ...invoiceRoutes(HttpError, json),
+  ...projectRoutes(HttpError, json),
 ];
 
 async function handleApi(request, env, ctx) {

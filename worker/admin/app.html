@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Taminsight Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&family=Archivo:wdth,wght@125,900&family=Raleway:wght@300;400;500;600&display=swap">
 <style nonce="{{NONCE}}">
   :root { --ink:#111; --muted:#6b6b6b; --line:#e3e3e3; --bg:#f5f5f3; --accent:#111; --danger:#b00020; --ok:#1d7a3a; }
   * { box-sizing: border-box; }
@@ -132,6 +132,58 @@
   .sheet .sig img { max-height:16mm; max-width:50mm; display:block; margin:1mm 0; }
   .sheet .sig .space { height:1.4em; }
 
+  /* ---------- projects (year / month folders) ---------- */
+  .tree { padding:6px 0; }
+  .tree details { border-bottom:1px solid var(--line); }
+  .tree details details { border-bottom:0; border-top:1px solid #f0f0f0; }
+  .tree summary { list-style:none; display:flex; align-items:center; gap:10px; padding:10px 14px; cursor:pointer; user-select:none; }
+  .tree summary::-webkit-details-marker { display:none; }
+  .tree summary:hover { background:#fafafa; }
+  .tree .yr > summary { font-weight:800; font-size:16px; }
+  .tree .mo > summary { padding-left:38px; font-weight:700; }
+  .tree .chev { width:10px; transition:transform .15s; color:#999; }
+  .tree details[open] > summary .chev { transform:rotate(90deg); }
+  .tree .folder { width:18px; height:14px; border-radius:2px 3px 3px 3px; background:#e9c46a; position:relative; flex:none; }
+  .tree .folder::before { content:''; position:absolute; left:0; top:-3px; width:8px; height:4px; background:#e9c46a; border-radius:2px 2px 0 0; }
+  .tree .mo .folder { background:#f4d58d; } .tree .mo .folder::before { background:#f4d58d; }
+  .tree .meta { color:var(--muted); font-weight:400; font-size:12px; }
+  .tree .proj { display:grid; grid-template-columns:minmax(0,2.2fr) minmax(0,1.4fr) repeat(3,minmax(90px,.8fr)); gap:10px; align-items:center;
+                padding:9px 14px 9px 66px; border-top:1px solid #f3f3f3; cursor:pointer; }
+  .tree .proj:hover { background:#fafafa; }
+  .tree .proj .file { display:inline-block; width:11px; height:14px; border:1.5px solid #888; border-radius:2px; margin-right:8px; vertical-align:-2px; }
+  .tree .proj .num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .tree .proj .due { font-weight:700; } .tree .proj .due.zero { color:var(--ok); font-weight:600; } .tree .proj .due.neg { color:#8a5a00; }
+  .tree .head { cursor:default; font-size:11px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted); background:#fafafa; }
+  .tree .head:hover { background:#fafafa; }
+  .crumb { color:var(--muted); font-weight:600; }
+  .crumb b { color:var(--ink); }
+  .pgrid { display:grid; grid-template-columns:minmax(280px,1fr) minmax(0,2.2fr); gap:18px; align-items:start; }
+  .pgrid fieldset { position:sticky; top:72px; }
+  .pill.inv { background:#e3ecff; } .pill.rcpt { background:#d8f3e0; }
+  .menu { position:relative; display:inline-block; }
+  table.list td.neg { color:#8a5a00; }
+  table.list tfoot td { font-weight:800; background:#fafafa; }
+
+  /* ---------- money receipt sheet ---------- */
+  .sheet.rcpt { font-family:Raleway, "Noto Sans Bengali", Arial, sans-serif; }
+  .rcpt .r-title { position:absolute; left:20.4mm; top:22.6mm; font-family:Archivo, "Arial Black", sans-serif; font-weight:900;
+                   font-stretch:125%; font-variation-settings:"wdth" 125; font-size:9.3mm; letter-spacing:.1mm; line-height:1; }
+  .rcpt .r-fields { position:absolute; left:20.4mm; right:20mm; top:47.6mm; color:#444; }
+  .rcpt .r-row { display:flex; align-items:baseline; gap:1.6mm; font-size:3.7mm; font-weight:300; min-height:5mm; margin-bottom:8.95mm; }
+  .rcpt .r-row.first { margin-bottom:13.9mm; }
+  .rcpt .r-row .v { font-size:4.1mm; font-weight:300; color:#3a3a3a; text-decoration:underline; text-underline-offset:.9mm;
+                    text-decoration-thickness:.2mm; white-space:pre-wrap; word-break:break-word; min-width:0; }
+  .rcpt .r-row .date { margin-left:auto; display:flex; gap:1.6mm; align-items:baseline; width:58mm; }
+  .rcpt .r-row.rem .v { text-decoration:none; color:#333; line-height:1.5; }
+  .rcpt .r-sign { position:absolute; left:135.8mm; top:240.6mm; width:56mm; color:#111; font-family:"Segoe UI", "Open Sans", Raleway, Arial, sans-serif; }
+  .rcpt .r-sign .kr { font-size:3.7mm; margin:0; }
+  .rcpt .r-sign img { display:block; max-height:11mm; max-width:40mm; margin:.6mm 0 .4mm; }
+  .rcpt .r-sign .gap { height:9.6mm; }
+  .rcpt .r-sign p.s { font-size:3mm; line-height:1.3; margin:0; }
+  .sheet.rcpt.interspace .r-title { top:62mm; }
+  .sheet.rcpt.interspace .r-fields { top:86mm; }
+  .sheet.rcpt.interspace .r-sign { top:242mm; }
+
   #printRoot { display:none; }
   @media print {
     @page { size:A4; margin:0; }
@@ -142,6 +194,7 @@
   }
 
   @media (max-width: 1000px) {
+    .pgrid { grid-template-columns:1fr; } .pgrid fieldset { position:static; }
     .editor { grid-template-columns:1fr; }
     .preview { position:static; }
   }
@@ -153,6 +206,9 @@
     .top { gap:8px; padding:0 10px; } .top .brand { display:none; }
     .g2, .g3 { grid-template-columns:1fr; }
     table.list .hide-sm { display:none; }
+    .tree .proj { grid-template-columns:minmax(0,1fr) 90px; padding-left:24px; }
+    .tree .proj > :nth-child(2), .tree .proj > :nth-child(3), .tree .proj > :nth-child(4) { display:none; }
+    .tree .mo > summary { padding-left:20px; } .tree .meta { display:none; }
     .dlg dl { grid-template-columns:1fr; }
   }
 </style>
@@ -162,7 +218,9 @@
   <span class="brand">TAMINSIGHT · ADMIN</span>
   <nav>
     <button type="button" data-view="applications" class="active">Applications</button>
+    <button type="button" data-view="projects">Projects</button>
     <button type="button" data-view="invoices">Invoices</button>
+    <button type="button" data-view="receipts">Receipts</button>
   </nav>
   <form method="post" action="{{BASE}}/logout"><button type="submit">Sign out</button></form>
 </header>
@@ -201,7 +259,7 @@
         <input id="iSearch" type="search" placeholder="Search bill no, client, title">
       </div>
       <table class="list">
-        <thead><tr><th>Bill No</th><th>Client</th><th class="hide-sm">Company</th><th class="num">Total</th><th class="hide-sm">Saved</th><th></th></tr></thead>
+        <thead><tr><th>Bill No</th><th>Client</th><th class="hide-sm">Project</th><th class="hide-sm">Company</th><th class="num">Total</th><th class="hide-sm">Saved</th><th></th></tr></thead>
         <tbody id="invRows"></tbody>
       </table>
     </div>
@@ -223,6 +281,110 @@
         <div class="preview-box" id="previewBox"><div class="sheet-scale" id="sheetScale"></div></div>
         <p class="hint" style="margin:8px 4px">In the print window choose <b>Save as PDF</b>, paper <b>A4</b>, margins <b>None</b>.</p>
         <div class="warn" id="fitWarn" hidden>This invoice is too long for one page — the text has been shrunk to the minimum. Remove or shorten some items.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS (year / month folders) ============ -->
+  <section id="view-projects" hidden>
+    <div class="row" style="margin-bottom:16px">
+      <h2 style="margin:0">Projects</h2><span class="spacer"></span>
+      <button class="btn" type="button" id="pNew">+ New project</button>
+      <button class="btn" type="button" data-export="xlsx">Export Excel (all)</button>
+      <button class="btn" type="button" data-export="csv-projects">CSV · projects</button>
+      <button class="btn" type="button" data-export="csv-tx">CSV · transactions</button>
+    </div>
+    <div class="cards" id="pStats"></div>
+    <div class="panel">
+      <div class="filters row">
+        <input id="pSearch" type="search" placeholder="Search project or client">
+        <span class="spacer"></span>
+        <button class="btn small" type="button" id="pExpand">Expand all</button>
+        <button class="btn small" type="button" id="pCollapse">Collapse all</button>
+      </div>
+      <div class="tree" id="pTree"></div>
+    </div>
+    <p class="hint">Every new invoice creates a project named after its title, filed under the invoice's year and month. Rename it or move it to another folder from the project page. Excel files open in Excel and upload to Google Sheets.</p>
+  </section>
+
+  <!-- ============ PROJECT DETAIL ============ -->
+  <section id="view-project" hidden>
+    <div class="ed-bar">
+      <button class="btn" type="button" id="pdBack">← Projects</button>
+      <h2 id="pdCrumb" class="crumb"></h2>
+      <span class="spacer"></span>
+      <button class="btn" type="button" id="pdXlsx">Export Excel</button>
+      <button class="btn" type="button" id="pdCsv">Export CSV</button>
+    </div>
+    <div class="cards" id="pdStats"></div>
+    <div class="pgrid">
+      <fieldset><legend>Project details</legend><div class="gap" id="pdForm">
+        <div><label class="f">Project name</label><input type="text" id="pdName"></div>
+        <div><label class="f">Client</label><input type="text" id="pdClient"></div>
+        <div class="g2">
+          <div><label class="f">Year folder</label><input type="number" id="pdYear" min="2000" max="2100"></div>
+          <div><label class="f">Month folder</label><select id="pdMonth"></select></div>
+        </div>
+        <div><label class="f">Notes</label><textarea id="pdNotes" rows="3"></textarea></div>
+        <div class="row"><button class="btn danger small" type="button" id="pdDelete">Delete project</button><span class="spacer"></span>
+          <span class="status" id="pdMsg"></span><button class="btn primary" type="button" id="pdSave">Save</button></div>
+      </div></fieldset>
+      <div>
+        <div class="row" style="margin-bottom:10px">
+          <h3 style="margin:0">Transaction history</h3><span class="spacer"></span>
+          <button class="btn small" type="button" data-pnew="taminsight">+ Taminsight invoice</button>
+          <button class="btn small" type="button" data-pnew="interspace">+ Inter Space invoice</button>
+          <button class="btn small primary" type="button" id="pdReceipt">+ Money receipt</button>
+        </div>
+        <div class="panel">
+          <table class="list">
+            <thead><tr><th>Date</th><th>Type</th><th>No.</th><th class="hide-sm">Details</th><th class="num">Billed</th><th class="num">Received</th><th class="num">Balance</th><th></th></tr></thead>
+            <tbody id="pdRows"></tbody>
+            <tfoot id="pdFoot"></tfoot>
+          </table>
+        </div>
+        <p class="hint">Balance = invoices billed minus money received. Open any row to edit it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RECEIPTS ============ -->
+  <section id="view-receipts" hidden>
+    <h2>Money receipts</h2>
+    <div class="big-actions">
+      <button class="big t" type="button" data-rnew="taminsight"><span class="ic">T</span><span><b>New Taminsight money receipt</b><span class="sub">Black Taminsight letterhead</span></span></button>
+      <button class="big i" type="button" data-rnew="interspace"><span class="ic">I</span><span><b>New Inter Space money receipt</b><span class="sub">Inter Space letterhead</span></span></button>
+    </div>
+    <div class="panel">
+      <div class="filters row">
+        <select id="rBrand"><option value="">All companies</option><option value="taminsight">Taminsight</option><option value="interspace">Inter Space</option></select>
+        <input id="rSearch" type="search" placeholder="Search receipt no, client, invoice, project">
+        <span class="spacer"></span>
+        <button class="btn" type="button" id="rXlsx">Export Excel</button>
+        <button class="btn" type="button" id="rCsv">Export CSV</button>
+      </div>
+      <table class="list">
+        <thead><tr><th>Receipt No</th><th>Date</th><th>Received from</th><th class="hide-sm">Project</th><th class="num">Amount</th><th></th></tr></thead>
+        <tbody id="rRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ RECEIPT EDITOR ============ -->
+  <section id="view-receipt" hidden>
+    <div class="ed-bar">
+      <button class="btn" type="button" id="reBack">← Back</button>
+      <h2 id="reTitle">New money receipt</h2>
+      <span class="spacer"></span>
+      <span class="status" id="reStatus"></span>
+      <button class="btn" type="button" id="reSave">Save</button>
+      <button class="btn primary" type="button" id="rePrint">Download PDF / Print</button>
+    </div>
+    <div class="editor">
+      <div class="form" id="reForm"></div>
+      <div class="preview">
+        <div class="preview-box" id="rPreviewBox"><div class="sheet-scale" id="rSheetScale"></div></div>
+        <p class="hint" style="margin:8px 4px">In the print window choose <b>Save as PDF</b>, paper <b>A4</b>, margins <b>None</b>.</p>
       </div>
     </div>
   </section>
@@ -256,21 +418,26 @@ const fmtDate = (iso) => iso ? new Date(iso).toLocaleString('en-GB', { day: '2-d
 const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 
 // ================================================================ navigation
-const views = ['applications', 'invoices', 'editor'];
+const views = ['applications', 'projects', 'project', 'invoices', 'editor', 'receipts', 'receipt'];
+const EDITORS = ['editor', 'receipt'];
+const NAV_OF = { editor: 'invoices', receipt: 'receipts', project: 'projects' };
 let dirty = false;
 function show(view) {
-  if (state.view === 'editor' && view !== 'editor' && dirty && !confirm('You have unsaved changes. Leave without saving?')) return false;
+  if (EDITORS.includes(state.view) && view !== state.view && dirty && !confirm('You have unsaved changes. Leave without saving?')) return false;
   state.view = view;
   for (const v of views) $(`#view-${v}`).hidden = v !== view;
-  document.querySelectorAll('.top nav button').forEach((b) => b.classList.toggle('active', b.dataset.view === view || (view === 'editor' && b.dataset.view === 'invoices')));
+  document.querySelectorAll('.top nav button').forEach((b) => b.classList.toggle('active', b.dataset.view === (NAV_OF[view] || view)));
   if (view === 'applications') loadApplications();
   if (view === 'invoices') loadInvoices();
+  if (view === 'projects') loadProjects();
+  if (view === 'project') loadProject();
+  if (view === 'receipts') loadReceipts();
   window.scrollTo(0, 0);
   return true;
 }
-const state = { view: 'applications', appOffset: 0 };
-document.querySelectorAll('.top nav button').forEach((b) => b.addEventListener('click', () => show(b.dataset.view)));
-window.addEventListener('beforeunload', (e) => { if (state.view === 'editor' && dirty) e.preventDefault(); });
+const state = { view: 'applications', appOffset: 0, projectId: null, back: null };
+document.querySelectorAll('.top nav button').forEach((b) => b.addEventListener('click', () => { state.back = null; show(b.dataset.view); }));
+window.addEventListener('beforeunload', (e) => { if (EDITORS.includes(state.view) && dirty) e.preventDefault(); });
 
 // ================================================================ applications
 const PAGE = 50;
@@ -321,6 +488,9 @@ function liveRefresh() {
   if (document.hidden || $('#appDlg').open) return;
   if (state.view === 'applications') loadApplications();
   else if (state.view === 'invoices') loadInvoices();
+  else if (state.view === 'projects') loadProjects();
+  else if (state.view === 'receipts') loadReceipts();
+  else if (state.view === 'project' && !projectFormDirty) loadProject();
 }
 setInterval(liveRefresh, LIVE_MS);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) liveRefresh(); });
@@ -397,6 +567,7 @@ async function loadInvoices() {
       <tr>
         <td><b>${esc(v.billNo)}</b><div class="sub">${esc(v.title)}</div></td>
         <td>${esc(v.client)}</td>
+        <td class="hide-sm">${v.projectId ? `<button class="btn link" data-proj="${v.projectId}">${esc(v.projectName || 'Project')}</button>` : '—'}</td>
         <td class="hide-sm"><span class="pill ${esc(v.brand)}">${esc(BRANDS[v.brand]?.name || v.brand)}</span></td>
         <td class="num">${esc(money(v.grandTotal))}</td>
         <td class="hide-sm">${esc(fmtDate(v.updatedAt))}</td>
@@ -405,21 +576,24 @@ async function loadInvoices() {
           <button class="btn small" data-dup="${v.id}">Duplicate</button>
           <button class="btn small danger" data-delinv="${v.id}">Delete</button>
         </td>
-      </tr>`).join('') : '<tr><td colspan="6" class="empty">No saved invoices yet. Create one above.</td></tr>';
+      </tr>`).join('') : '<tr><td colspan="7" class="empty">No saved invoices yet. Create one above.</td></tr>';
   } catch (e) {
-    $('#invRows').innerHTML = `<tr><td colspan="6" class="empty">${esc(e.message)}</td></tr>`;
+    $('#invRows').innerHTML = `<tr><td colspan="7" class="empty">${esc(e.message)}</td></tr>`;
   }
 }
 $('#iBrand').addEventListener('change', loadInvoices);
 $('#iSearch').addEventListener('input', debounce(loadInvoices, 300));
-document.querySelectorAll('[data-new]').forEach((b) => b.addEventListener('click', () => openEditor(newInvoice(b.dataset.new), null)));
+document.querySelectorAll('[data-new]').forEach((b) => b.addEventListener('click', () => { state.back = null; openEditor(newInvoice(b.dataset.new), null, 'new'); }));
 $('#invRows').addEventListener('click', async (e) => {
   const open = e.target.closest('[data-open]'); const dup = e.target.closest('[data-dup]'); const del = e.target.closest('[data-delinv]');
-  if (open) { const v = await api(`/api/admin/invoices/${open.dataset.open}`); openEditor(v.data, v.id); }
+  const proj = e.target.closest('[data-proj]');
+  if (proj) { openProject(Number(proj.dataset.proj)); return; }
+  state.back = null;
+  if (open) { const v = await api(`/api/admin/invoices/${open.dataset.open}`); openEditor(v.data, v.id, v.projectId || 'new'); }
   if (dup) {
     const v = await api(`/api/admin/invoices/${dup.dataset.dup}`);
     const d = v.data; d.date = today(); d.billNo = autoBillNo(d); d.dueDate = '';
-    openEditor(d, null);
+    openEditor(d, null, 'new');
   }
   if (del) {
     const v = invItems.find((x) => String(x.id) === del.dataset.delinv);
@@ -596,12 +770,13 @@ function fitSheet(sheet, brand) {
 }
 
 // ================================================================ editor
-let cur = null; let curId = null;
-function openEditor(data, id) {
+let cur = null; let curId = null; let curProject = 'new';
+function openEditor(data, id, projectId = 'new') {
   dirty = false;
   if (!show('editor')) return;
   dirty = false;
-  cur = data; curId = id;
+  cur = data; curId = id; curProject = projectId || 'new';
+  if (!projectsCache) refreshProjectsCache().then(() => { if (state.view === 'editor') renderForm(); });
   $('#edTitle').textContent = `${curId ? 'Edit' : 'New'} ${BRANDS[cur.brand].name} invoice`;
   setStatus(curId ? 'Saved' : 'Not saved yet', curId ? 'ok' : '');
   renderForm(); renderPreview();
@@ -620,6 +795,13 @@ function renderForm() {
   const d = cur;
   const hasSig = !!localStorage.getItem(`sig:${d.brand}`);
   $('#edForm').innerHTML = `
+    <fieldset><legend>Project</legend><div class="gap">
+      <select data-act="project">${projectOptions(curProject, 'New project (named after the invoice title)')}</select>
+      <p class="hint" style="margin:0">${curProject === 'new'
+        ? 'Saving creates a project named after the invoice title, in the folder of the invoice date. You can rename it later.'
+        : 'This invoice is part of the project above. Choose another project to move it there.'}</p>
+    </div></fieldset>
+
     <fieldset><legend>Bill</legend><div class="gap">
       <div class="g3">
         ${field('Date', 'date', d.date, { type: 'date' })}
@@ -750,6 +932,10 @@ $('#edForm').addEventListener('click', (e) => {
   renderForm(); renderPreview();
 });
 $('#edForm').addEventListener('change', (e) => {
+  if (e.target.dataset.act === 'project') {
+    curProject = e.target.value === 'new' ? 'new' : Number(e.target.value);
+    dirty = true; setStatus('Unsaved changes'); renderForm(); return;
+  }
   if (e.target.dataset.act !== 'sig') return;
   const file = e.target.files[0]; if (!file) return;
   if (file.size > 1_500_000) { alert('Please use an image smaller than 1.5 MB.'); return; }
@@ -771,16 +957,17 @@ $('#edForm').addEventListener('change', (e) => {
   reader.readAsDataURL(file);
 });
 
-$('#edBack').addEventListener('click', () => show('invoices'));
+$('#edBack').addEventListener('click', () => show(state.back || 'invoices'));
 $('#edSave').addEventListener('click', saveInvoice);
 async function saveInvoice() {
   setStatus('Saving…');
   try {
-    const body = { data: cur, grandTotal: totals(cur).grand };
+    const body = { data: cur, grandTotal: totals(cur).grand, projectId: curProject };
     const v = curId
       ? await api(`/api/admin/invoices/${curId}`, { method: 'PUT', body })
       : await api('/api/admin/invoices', { method: 'POST', body });
-    curId = v.id; dirty = false;
+    curId = v.id; curProject = v.projectId || 'new'; dirty = false; projectsCache = null;
+    refreshProjectsCache().then(() => { if (state.view === 'editor') renderForm(); });
     $('#edTitle').textContent = `Edit ${BRANDS[cur.brand].name} invoice`;
     setStatus(`Saved ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`, 'ok');
     return true;
@@ -802,6 +989,656 @@ $('#edPrint').addEventListener('click', async () => {
   const go = () => { window.print(); document.title = old; };
   if (img.complete) go(); else { img.onload = go; img.onerror = go; }
 });
+
+// ================================================================ projects (year / month folders)
+let projectsCache = null;
+async function refreshProjectsCache() {
+  projectsCache = (await api('/api/admin/projects')).items;
+  return projectsCache;
+}
+const folderOf = (p) => `${p.year} / ${MON[p.month - 1]}`;
+/** <option>s for a project picker, grouped by year / month folder. */
+function projectOptions(selected, newLabel) {
+  const groups = new Map();
+  for (const p of projectsCache || []) {
+    const k = folderOf(p);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(p);
+  }
+  let html = newLabel ? `<option value="new" ${selected === 'new' ? 'selected' : ''}>+ ${esc(newLabel)}</option>` : '';
+  for (const [k, list] of groups) {
+    html += `<optgroup label="${esc(k)}">${list.map((p) => `<option value="${p.id}" ${Number(selected) === p.id ? 'selected' : ''}>${esc(p.name)}${p.client ? ` — ${esc(p.client)}` : ''}</option>`).join('')}</optgroup>`;
+  }
+  if (selected !== 'new' && selected && !(projectsCache || []).some((p) => p.id === Number(selected))) {
+    html += `<option value="${Number(selected)}" selected>Project #${Number(selected)}</option>`;
+  }
+  return html;
+}
+
+const collapsed = new Set(); // folder keys the admin closed (kept across live refreshes)
+async function loadProjects() {
+  try {
+    const items = await refreshProjectsCache();
+    const q = $('#pSearch').value.trim().toLowerCase();
+    const shown = q ? items.filter((p) => `${p.name} ${p.client}`.toLowerCase().includes(q)) : items;
+    const sum = (list, k) => list.reduce((a, p) => a + p[k], 0);
+    const card = (n, l) => `<div class="card"><div class="n">${n}</div><div class="l">${l}</div></div>`;
+    $('#pStats').innerHTML = card(items.length, 'Projects') + card(esc(moneyShort(sum(items, 'billed'))), 'Billed (all invoices)')
+      + card(esc(moneyShort(sum(items, 'received'))), 'Received (all receipts)') + card(esc(moneyShort(sum(items, 'due'))), 'Outstanding');
+    if (!shown.length) { $('#pTree').innerHTML = `<div class="empty">${q ? 'No project matches your search.' : 'No projects yet. Save an invoice or a money receipt and its project appears here.'}</div>`; return; }
+
+    const years = new Map();
+    for (const p of shown) {
+      if (!years.has(p.year)) years.set(p.year, new Map());
+      const months = years.get(p.year);
+      if (!months.has(p.month)) months.set(p.month, []);
+      months.get(p.month).push(p);
+    }
+    const dueCls = (d) => (Math.abs(d) < 0.005 ? 'zero' : d < 0 ? 'neg' : '');
+    const meta = (list) => `${list.length} project${list.length === 1 ? '' : 's'} · billed ${moneyShort(sum(list, 'billed'))} · due ${moneyShort(sum(list, 'due'))}`;
+    let html = '';
+    for (const [y, months] of years) {
+      const all = [...months.values()].flat();
+      html += `<details class="yr" data-key="${y}" ${collapsed.has(String(y)) && !q ? '' : 'open'}>
+        <summary><span class="chev">▶</span><span class="folder"></span>${y}<span class="meta">${esc(meta(all))}</span><span class="spacer"></span>
+          <button class="btn small" type="button" data-fexport="${y}">Export ${y}</button></summary>`;
+      for (const [m, list] of months) {
+        const key = `${y}-${m}`;
+        html += `<details class="mo" data-key="${key}" ${collapsed.has(key) && !q ? '' : 'open'}>
+          <summary><span class="chev">▶</span><span class="folder"></span>${MON[m - 1]}<span class="meta">${esc(meta(list))}</span><span class="spacer"></span>
+            <button class="btn small" type="button" data-fexport="${key}">Export ${MON[m - 1]}</button></summary>
+          <div class="proj head"><span>Project</span><span>Client</span><span class="num">Billed</span><span class="num">Received</span><span class="num">Due</span></div>
+          ${list.map((p) => `<div class="proj" data-pid="${p.id}">
+            <span><span class="file"></span><b>${esc(p.name)}</b> <span class="sub">${p.invoiceCount} inv · ${p.receiptCount} rcpt</span></span>
+            <span class="sub">${esc(p.client)}</span>
+            <span class="num">${esc(moneyShort(p.billed))}</span><span class="num">${esc(moneyShort(p.received))}</span>
+            <span class="num due ${dueCls(p.due)}">${esc(moneyShort(p.due))}</span></div>`).join('')}
+        </details>`;
+      }
+      html += '</details>';
+    }
+    $('#pTree').innerHTML = html;
+  } catch (e) {
+    $('#pTree').innerHTML = `<div class="empty">${esc(e.message)}</div>`;
+  }
+}
+$('#pSearch').addEventListener('input', debounce(loadProjects, 250));
+$('#pTree').addEventListener('toggle', (e) => {
+  const d = e.target; if (!d.dataset?.key || $('#pSearch').value.trim()) return;
+  if (d.open) collapsed.delete(d.dataset.key); else collapsed.add(d.dataset.key);
+}, true);
+$('#pTree').addEventListener('click', (e) => {
+  const ex = e.target.closest('[data-fexport]');
+  if (ex) {
+    e.preventDefault();
+    const [y, m] = ex.dataset.fexport.split('-').map(Number);
+    exportWorkbook((p) => p.year === y && (!m || p.month === m), `Projects_${y}${m ? `_${MON[m - 1]}` : ''}`);
+    return;
+  }
+  const row = e.target.closest('[data-pid]'); if (row) openProject(Number(row.dataset.pid));
+});
+$('#pExpand').addEventListener('click', () => { collapsed.clear(); document.querySelectorAll('#pTree details').forEach((d) => { d.open = true; }); });
+$('#pCollapse').addEventListener('click', () => { document.querySelectorAll('#pTree details').forEach((d) => { d.open = false; collapsed.add(d.dataset.key); }); });
+$('#pNew').addEventListener('click', async () => {
+  const name = prompt('Project name'); if (!name || !name.trim()) return;
+  const t = parseD(today());
+  try {
+    const p = await api('/api/admin/projects', { method: 'POST', body: { name: name.trim(), client: '', year: t.y, month: t.m + 1, notes: '' } });
+    openProject(p.id);
+  } catch (err) { alert(err.message); }
+});
+document.querySelectorAll('[data-export]').forEach((b) => b.addEventListener('click', () => {
+  const k = b.dataset.export;
+  if (k === 'xlsx') exportWorkbook(() => true, 'Taminsight_Projects');
+  else exportCsv(k === 'csv-projects' ? 'projects' : 'transactions');
+}));
+
+// ================================================================ project page
+let project = null; let projectFormDirty = false;
+$('#pdMonth').innerHTML = MONTH.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
+function openProject(id) { state.projectId = id; state.back = null; project = null; projectFormDirty = false; show('project'); }
+
+/** Invoices (billed) and receipts (received) in date order, with a running balance. */
+function transactions(p) {
+  const rows = [
+    ...p.invoices.map((v) => ({ kind: 'invoice', id: v.id, date: v.date, no: v.billNo, details: v.title || v.client, brand: v.brand, billed: v.grandTotal, received: 0 })),
+    ...p.receipts.map((r) => ({ kind: 'receipt', id: r.id, date: r.date, no: r.receiptNo, details: [r.method, r.invoiceNo && `against ${r.invoiceNo}`].filter(Boolean).join(' · '), brand: r.brand, billed: 0, received: r.amount })),
+  ].sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.kind === 'invoice' ? -1 : 1) - (b.kind === 'invoice' ? -1 : 1));
+  let bal = 0;
+  for (const r of rows) { bal = round2(bal + r.billed - r.received); r.balance = bal; }
+  return rows;
+}
+const dmy = (s) => { const p = parseD(s); return p ? `${String(p.d).padStart(2, '0')} ${MON[p.m]} ${p.y}` : '—'; };
+
+async function loadProject() {
+  if (!state.projectId) { show('projects'); return; }
+  try {
+    project = await api(`/api/admin/projects/${state.projectId}`);
+  } catch (e) { $('#pdRows').innerHTML = `<tr><td colspan="8" class="empty">${esc(e.message)}</td></tr>`; return; }
+  const p = project;
+  $('#pdCrumb').innerHTML = `${p.year} / ${MON[p.month - 1]} / <b>${esc(p.name)}</b>`;
+  if (!projectFormDirty) {
+    $('#pdName').value = p.name; $('#pdClient').value = p.client; $('#pdYear').value = p.year;
+    $('#pdMonth').value = String(p.month); $('#pdNotes').value = p.notes;
+    $('#pdMsg').textContent = '';
+  }
+  const card = (n, l) => `<div class="card"><div class="n">${n}</div><div class="l">${l}</div></div>`;
+  $('#pdStats').innerHTML = card(esc(moneyShort(p.billed)), `Billed · ${p.invoiceCount} invoice${p.invoiceCount === 1 ? '' : 's'}`)
+    + card(esc(moneyShort(p.received)), `Received · ${p.receiptCount} receipt${p.receiptCount === 1 ? '' : 's'}`)
+    + card(esc(moneyShort(p.due)), p.due < 0 ? 'Overpaid' : 'Due');
+  const tx = transactions(p);
+  $('#pdRows').innerHTML = tx.length ? tx.map((t) => `<tr>
+      <td style="white-space:nowrap">${esc(dmy(t.date))}</td>
+      <td><span class="pill ${t.kind === 'invoice' ? 'inv' : 'rcpt'}">${t.kind === 'invoice' ? 'Invoice' : 'Receipt'}</span></td>
+      <td><b>${esc(t.no)}</b><div class="sub">${esc(BRANDS[t.brand]?.name || '')}</div></td>
+      <td class="hide-sm">${esc(t.details)}</td>
+      <td class="num">${t.billed ? esc(money(t.billed)) : ''}</td>
+      <td class="num">${t.received ? esc(money(t.received)) : ''}</td>
+      <td class="num ${t.balance < 0 ? 'neg' : ''}">${esc(money(t.balance))}</td>
+      <td class="num"><button class="btn small" data-tx="${t.kind}:${t.id}">Open</button></td></tr>`).join('')
+    : '<tr><td colspan="8" class="empty">No invoices or receipts in this project yet.</td></tr>';
+  $('#pdFoot').innerHTML = tx.length ? `<tr><td colspan="4">Total</td><td class="num">${esc(money(p.billed))}</td><td class="num">${esc(money(p.received))}</td><td class="num">${esc(money(p.due))}</td><td></td></tr>` : '';
+}
+['#pdName', '#pdClient', '#pdYear', '#pdMonth', '#pdNotes'].forEach((id) => $(id).addEventListener('input', () => { projectFormDirty = true; $('#pdMsg').textContent = 'Unsaved changes'; $('#pdMsg').className = 'status'; }));
+$('#pdMonth').addEventListener('change', () => { projectFormDirty = true; });
+$('#pdBack').addEventListener('click', () => {
+  if (projectFormDirty && !confirm('Leave without saving the project details?')) return;
+  projectFormDirty = false; show('projects');
+});
+$('#pdSave').addEventListener('click', async () => {
+  try {
+    await api(`/api/admin/projects/${state.projectId}`, { method: 'PUT', body: {
+      name: $('#pdName').value, client: $('#pdClient').value, year: Number($('#pdYear').value), month: Number($('#pdMonth').value), notes: $('#pdNotes').value,
+    } });
+    projectFormDirty = false; projectsCache = null;
+    await loadProject();
+    $('#pdMsg').textContent = 'Saved'; $('#pdMsg').className = 'status ok';
+  } catch (e) { $('#pdMsg').textContent = e.message; $('#pdMsg').className = 'status err'; }
+});
+$('#pdDelete').addEventListener('click', async () => {
+  if (!project) return;
+  if (project.invoiceCount + project.receiptCount) { alert('This project still has invoices or receipts. Delete them, or move them to another project from their editor, first.'); return; }
+  if (!confirm(`Delete the project "${project.name}"?`)) return;
+  try { await api(`/api/admin/projects/${state.projectId}`, { method: 'DELETE' }); projectFormDirty = false; projectsCache = null; show('projects'); } catch (e) { alert(e.message); }
+});
+$('#pdRows').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-tx]'); if (!b) return;
+  const [kind, id] = b.dataset.tx.split(':');
+  if (kind === 'invoice') {
+    const v = await api(`/api/admin/invoices/${id}`);
+    openEditor(v.data, v.id, v.projectId || 'new');
+  } else {
+    openReceipt(await api(`/api/admin/receipts/${id}`));
+  }
+  state.back = 'project';
+});
+document.querySelectorAll('[data-pnew]').forEach((b) => b.addEventListener('click', () => {
+  const d = newInvoice(b.dataset.pnew);
+  if (project) { d.title = project.name; d.to.name = project.client || ''; }
+  openEditor(d, null, state.projectId);
+  state.back = 'project';
+}));
+$('#pdReceipt').addEventListener('click', () => {
+  openReceipt({ data: newReceipt('taminsight', project?.client || ''), projectId: state.projectId, id: null, invoiceId: null });
+  state.back = 'project';
+});
+$('#pdXlsx').addEventListener('click', () => project && exportWorkbook((p) => p.id === project.id, `Project_${fileSafe(project.name)}`));
+$('#pdCsv').addEventListener('click', () => project && exportCsv('transactions', (p) => p.id === project.id, `Project_${fileSafe(project.name)}_transactions`));
+
+// ================================================================ money receipts
+const RBRANDS = {
+  taminsight: { name: 'Taminsight', signer: 'Shanjida ferdous Suchi', title: 'Manager, Accounts & Finance', company: 'Taminsight', img: BRANDS.taminsight.img },
+  interspace: { name: 'Inter Space', signer: BRANDS.interspace.signer, title: BRANDS.interspace.signerTitle, company: 'Inter Space', img: BRANDS.interspace.img },
+};
+const METHODS = ['Bkash (MFS), AC: 01879959783', 'Nagad (MFS)', 'Cash', 'Bank transfer', 'Cheque'];
+let receiptsCache = [];
+
+async function loadReceipts() {
+  const p = new URLSearchParams();
+  if ($('#rBrand').value) p.set('brand', $('#rBrand').value);
+  if ($('#rSearch').value.trim()) p.set('q', $('#rSearch').value.trim());
+  try {
+    const items = (await api(`/api/admin/receipts?${p}`)).items;
+    if (!p.toString()) receiptsCache = items;
+    $('#rRows').innerHTML = items.length ? items.map((r) => `<tr>
+        <td><b>${esc(r.receiptNo)}</b><div class="sub">${esc(RBRANDS[r.brand]?.name || r.brand)}</div></td>
+        <td style="white-space:nowrap">${esc(dmy(r.date))}</td>
+        <td>${esc(r.client)}<div class="sub">${esc(r.method)}</div></td>
+        <td class="hide-sm">${r.projectId ? `<button class="btn link" data-proj="${r.projectId}">${esc(r.projectName || 'Project')}</button>` : '—'}</td>
+        <td class="num">${esc(money(r.amount))}</td>
+        <td class="num"><button class="btn small" data-ropen="${r.id}">Open</button>
+          <button class="btn small" data-rdup="${r.id}">Duplicate</button>
+          <button class="btn small danger" data-rdel="${r.id}">Delete</button></td></tr>`).join('')
+      : '<tr><td colspan="6" class="empty">No money receipts yet. Create one above.</td></tr>';
+  } catch (e) { $('#rRows').innerHTML = `<tr><td colspan="6" class="empty">${esc(e.message)}</td></tr>`; }
+}
+$('#rBrand').addEventListener('change', loadReceipts);
+$('#rSearch').addEventListener('input', debounce(loadReceipts, 300));
+document.querySelectorAll('[data-rnew]').forEach((b) => b.addEventListener('click', () => {
+  state.back = null;
+  openReceipt({ data: newReceipt(b.dataset.rnew, ''), projectId: 'new', id: null, invoiceId: null });
+}));
+$('#rRows').addEventListener('click', async (e) => {
+  const proj = e.target.closest('[data-proj]'); if (proj) { openProject(Number(proj.dataset.proj)); return; }
+  const open = e.target.closest('[data-ropen]'); const dup = e.target.closest('[data-rdup]'); const del = e.target.closest('[data-rdel]');
+  state.back = null;
+  if (open) openReceipt(await api(`/api/admin/receipts/${open.dataset.ropen}`));
+  if (dup) {
+    const r = await api(`/api/admin/receipts/${dup.dataset.rdup}`);
+    const d = r.data; d.date = today(); d.receiptNo = ''; d.amount = ''; d.remarks = '';
+    openReceipt({ data: d, projectId: r.projectId || 'new', id: null, invoiceId: null });
+    rcur.receiptNo = autoReceiptNo(rcur); renderReceiptForm(); renderReceiptPreview();
+  }
+  if (del) {
+    const r = receiptsCache.find((x) => String(x.id) === del.dataset.rdel) || {};
+    if (confirm(`Delete money receipt ${r.receiptNo || ''}? This cannot be undone.`)) { await api(`/api/admin/receipts/${del.dataset.rdel}`, { method: 'DELETE' }); loadReceipts(); }
+  }
+});
+
+// ---- receipt maths & words: "seven thousand, nine hundred seventy-five Only"
+const W1 = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const W10 = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const w2 = (n) => (n < 20 ? W1[n] : W10[Math.floor(n / 10)] + (n % 10 ? `-${W1[n % 10]}` : ''));
+const w3 = (n) => [Math.floor(n / 100) ? `${W1[Math.floor(n / 100)]} hundred` : '', n % 100 ? w2(n % 100) : ''].filter(Boolean).join(' ');
+function intlWords(n) {
+  if (!n) return 'zero';
+  const scales = ['', ' thousand', ' million', ' billion'];
+  const parts = [];
+  for (let i = 0; n > 0 && i < scales.length; i++, n = Math.floor(n / 1000)) {
+    if (n % 1000) parts.unshift(w3(n % 1000) + scales[i]);
+  }
+  return parts.join(', ');
+}
+function receiptWords(x) {
+  x = round2(Math.abs(num(x)));
+  const taka = Math.floor(x); const paisa = Math.round((x - taka) * 100);
+  return `${intlWords(taka)}${paisa ? ` and ${w2(paisa)} paisa` : ''} Only`;
+}
+const bdt = (x) => `BDT ${num(x).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+const dotDate = (s) => { const p = parseD(s); return p ? `${String(p.d).padStart(2, '0')}.${MON[p.m]}.${p.y}` : ''; };
+const prefixFor = (client) => { const w = String(client || '').trim().split(/\s+/)[0].replace(/[^\p{L}\p{N}]/gu, ''); return w ? w[0].toUpperCase() + w.slice(1, 4) : 'TS'; };
+const AUTO_RNO = /^[^/]+\/[A-Z][a-z]{2}_\d{2}\/\d{4}$/;
+function autoReceiptNo(d) {
+  const p = parseD(d.date) || parseD(today());
+  const pre = (d.prefix || prefixFor(d.from)).trim();
+  const head = `${pre}/${MON[p.m]}_`; const tail = `/${p.y}`;
+  const n = receiptsCache.filter((r) => r.id !== rcurId && r.receiptNo.startsWith(head) && r.receiptNo.endsWith(tail)).length + 1;
+  return `${head}${String(n).padStart(2, '0')}${tail}`;
+}
+function newReceipt(brand, client) {
+  const b = RBRANDS[brand];
+  const d = {
+    brand, date: today(), prefix: '', receiptNo: '', from: client, amount: '', autoWords: true, words: '',
+    invoiceNo: '', method: METHODS[0], remarks: '',
+    signer: { name: b.signer, title: b.title, company: b.company }, showSignature: !!localStorage.getItem(`rsig:${brand}`),
+  };
+  d.receiptNo = autoReceiptNo(d);
+  return d;
+}
+
+function receiptHtml(d) {
+  const b = RBRANDS[d.brand];
+  const sig = d.showSignature && localStorage.getItem(`rsig:${d.brand}`);
+  const row = (label, value, cls = '') => `<div class="r-row ${cls}"><span>${label}</span><span class="v">${esc(value)}</span></div>`;
+  return `<div class="sheet rcpt ${d.brand}">
+    <img class="lh" src="${esc(b.img)}" alt="">
+    <div class="r-title">MONEY RECEIPT</div>
+    <div class="r-fields">
+      <div class="r-row first"><span>Receipt No.:</span><span class="v">${esc(d.receiptNo)}</span>
+        <span class="date"><span>Date:</span><span class="v">${esc(dotDate(d.date))}</span></span></div>
+      ${row('Received From:', d.from)}
+      ${row('Amount (BDT):', String(d.amount ?? '').trim() ? bdt(d.amount) : '')}
+      ${row('Amount in Words:', d.autoWords ? (String(d.amount ?? '').trim() ? receiptWords(d.amount) : '') : d.words)}
+      ${row('Payment For / Against Invoice No.:', d.invoiceNo)}
+      ${row('Payment Method:', d.method)}
+      ${row('Remarks:', d.remarks, 'rem')}
+    </div>
+    <div class="r-sign"><p class="kr">Kind regards,</p>
+      ${sig ? `<img src="${esc(sig)}" alt="">` : '<div class="gap"></div>'}
+      <p class="s">${esc(d.signer.name)}</p><p class="s">${esc(d.signer.title)}</p><p class="s">${esc(d.signer.company)}</p>
+    </div>
+  </div>`;
+}
+
+let rcur = null; let rcurId = null; let rProject = 'new'; let rProjectName = ''; let rInvoiceId = null; let rProjectData = null;
+async function openReceipt({ data, projectId, id, invoiceId }) {
+  dirty = false;
+  if (!show('receipt')) return;
+  dirty = false;
+  const base = newReceipt(RBRANDS[data?.brand] ? data.brand : 'taminsight', '');
+  rcur = { ...base, ...data, signer: { ...base.signer, ...(data?.signer || {}) } }; rcurId = id; rProject = projectId || 'new'; rProjectName = ''; rInvoiceId = invoiceId || null; rProjectData = null;
+  $('#reTitle').textContent = `${rcurId ? 'Edit' : 'New'} ${RBRANDS[rcur.brand].name} money receipt`;
+  setRStatus(rcurId ? 'Saved' : 'Not saved yet', rcurId ? 'ok' : '');
+  renderReceiptForm(); renderReceiptPreview();
+  const jobs = [refreshProjectsCache()];
+  if (!receiptsCache.length) jobs.push(api('/api/admin/receipts').then((r) => { receiptsCache = r.items; }));
+  await Promise.all(jobs).catch(() => {});
+  if (rProject !== 'new') rProjectData = await api(`/api/admin/projects/${rProject}`).catch(() => null);
+  if (!rcurId && AUTO_RNO.test(rcur.receiptNo)) rcur.receiptNo = autoReceiptNo(rcur);
+  if (state.view === 'receipt') { renderReceiptForm(); renderReceiptPreview(); }
+}
+function setRStatus(text, cls = '') { const s = $('#reStatus'); s.textContent = text; s.className = `status ${cls}`; }
+
+/** What is still unpaid on an invoice, counting the receipts already made against it. */
+function invoiceDue(inv) {
+  const paid = (rProjectData?.receipts || []).filter((r) => r.invoiceId === inv.id && r.id !== rcurId).reduce((a, r) => a + r.amount, 0);
+  return round2(inv.grandTotal - paid);
+}
+
+function renderReceiptForm() {
+  const d = rcur;
+  const hasSig = !!localStorage.getItem(`rsig:${d.brand}`);
+  const invs = rProjectData?.invoices || [];
+  $('#reForm').innerHTML = `
+    <fieldset><legend>Project</legend><div class="gap">
+      <select data-ract="project">${projectOptions(rProject, 'New project')}</select>
+      ${rProject === 'new' ? field('New project name', '__projectName', rProjectName, { placeholder: d.from || 'Wristband Print' }) : ''}
+      <div><label class="f">Against invoice (optional)</label>
+        <select data-ract="invoice" ${rProject === 'new' ? 'disabled' : ''}>
+          <option value="">${rProject === 'new' ? 'Choose a project to pick one of its invoices' : (invs.length ? 'Not linked — type the invoice no. below' : 'This project has no invoices')}</option>
+          ${invs.map((v) => `<option value="${v.id}" ${rInvoiceId === v.id ? 'selected' : ''}>${esc(v.billNo)} · ${esc(moneyShort(v.grandTotal))} · due ${esc(moneyShort(invoiceDue(v)))}</option>`).join('')}
+        </select></div>
+      <p class="hint" style="margin:0">Picking an invoice fills in the invoice no., client and the amount still due.</p>
+    </div></fieldset>
+
+    <fieldset><legend>Receipt</legend><div class="gap">
+      <div class="g3">
+        ${field('Date', 'date', d.date, { type: 'date' })}
+        ${field('Receipt no. prefix', 'prefix', d.prefix, { placeholder: prefixFor(d.from) })}
+        <div><label class="f">&nbsp;</label><button class="btn" type="button" data-ract="autono" style="width:100%">Auto receipt no.</button></div>
+      </div>
+      ${field('Receipt No.', 'receiptNo', d.receiptNo)}
+    </div></fieldset>
+
+    <fieldset><legend>Payment</legend><div class="gap">
+      ${field('Received from', 'from', d.from, { placeholder: 'Fujisan Properties Ltd.' })}
+      ${field('Amount (BDT)', 'amount', d.amount, { type: 'number', placeholder: '7975' })}
+      <label class="check"><input type="checkbox" data-p="autoWords" ${d.autoWords ? 'checked' : ''}> Write the amount in words automatically</label>
+      ${d.autoWords ? `<p class="hint" style="margin:0" id="rWordsHint">${esc(String(d.amount ?? '').trim() ? receiptWords(d.amount) : '')}</p>` : field('Amount in words', 'words', d.words, { textarea: true })}
+      ${field('Payment for / against invoice no.', 'invoiceNo', d.invoiceNo, { placeholder: 'Fuji/July_01/2026' })}
+      <div><label class="f">Payment method</label><input type="text" data-p="method" value="${esc(d.method)}" list="rMethods">
+        <datalist id="rMethods">${METHODS.map((m) => `<option value="${esc(m)}">`).join('')}</datalist></div>
+      ${field('Remarks', 'remarks', d.remarks, { textarea: true, rows: 3 })}
+    </div></fieldset>
+
+    <fieldset><legend>Signature</legend><div class="gap">
+      <div class="g3">
+        ${field('Signed by', 'signer.name', d.signer.name)}
+        ${field('Designation', 'signer.title', d.signer.title)}
+        ${field('Company', 'signer.company', d.signer.company)}
+      </div>
+      <label class="check"><input type="checkbox" data-p="showSignature" ${d.showSignature ? 'checked' : ''} ${hasSig ? '' : 'disabled'}> Show signature image</label>
+      <div class="row">
+        <label class="btn small" style="cursor:pointer">${hasSig ? 'Replace' : 'Upload'} signature image<input type="file" accept="image/png,image/jpeg" data-ract="sig" hidden></label>
+        ${hasSig ? '<button class="btn small danger" type="button" data-ract="delsig">Remove signature image</button>' : ''}
+      </div>
+      <p class="hint" style="margin:0">Kept only in this browser, separately for ${esc(RBRANDS[d.brand].name)} receipts. A PNG with a transparent background looks best.</p>
+    </div></fieldset>`;
+}
+
+let rRaf = 0;
+function renderReceiptPreview() {
+  cancelAnimationFrame(rRaf);
+  rRaf = requestAnimationFrame(() => {
+    $('#rSheetScale').innerHTML = receiptHtml(rcur);
+    scaleBox($('#rPreviewBox'), $('#rSheetScale'));
+    const h = $('#rWordsHint'); if (h) h.textContent = String(rcur.amount ?? '').trim() ? receiptWords(rcur.amount) : '';
+  });
+}
+function scaleBox(box, host) {
+  const w = box.clientWidth - 28; const sheetW = 210 * 96 / 25.4; const sheetH = 297 * 96 / 25.4;
+  const s = Math.min(1, w / sheetW);
+  host.style.transform = `scale(${s})`; host.style.height = `${sheetH * s}px`; host.style.width = `${sheetW}px`;
+}
+window.addEventListener('resize', () => { if (state.view === 'receipt') scaleBox($('#rPreviewBox'), $('#rSheetScale')); });
+const rChanged = () => { dirty = true; setRStatus('Unsaved changes'); };
+
+$('#reForm').addEventListener('input', (e) => {
+  const el = e.target.closest('[data-p]'); if (!el) return;
+  const path = el.dataset.p;
+  if (path === '__projectName') { rProjectName = el.value; rChanged(); return; }
+  setPath(rcur, path, el.type === 'checkbox' ? el.checked : el.value);
+  if (['date', 'prefix', 'from'].includes(path) && AUTO_RNO.test(rcur.receiptNo)) {
+    rcur.receiptNo = autoReceiptNo(rcur); $('[data-p="receiptNo"]', $('#reForm')).value = rcur.receiptNo;
+  }
+  if (path === 'autoWords') { if (!el.checked && !rcur.words) rcur.words = receiptWords(rcur.amount); renderReceiptForm(); }
+  rChanged(); renderReceiptPreview();
+});
+$('#reForm').addEventListener('change', async (e) => {
+  const act = e.target.dataset.ract;
+  if (act === 'project') {
+    rProject = e.target.value === 'new' ? 'new' : Number(e.target.value);
+    rInvoiceId = null; rProjectData = null;
+    if (rProject !== 'new') {
+      rProjectData = await api(`/api/admin/projects/${rProject}`).catch(() => null);
+      if (rProjectData && !String(rcur.from).trim()) { rcur.from = rProjectData.client; if (AUTO_RNO.test(rcur.receiptNo)) rcur.receiptNo = autoReceiptNo(rcur); }
+    }
+    rChanged(); renderReceiptForm(); renderReceiptPreview();
+  } else if (act === 'invoice') {
+    rInvoiceId = e.target.value ? Number(e.target.value) : null;
+    const inv = (rProjectData?.invoices || []).find((v) => v.id === rInvoiceId);
+    if (inv) {
+      rcur.invoiceNo = inv.billNo;
+      if (!String(rcur.from).trim()) rcur.from = inv.client;
+      rcur.amount = String(Math.max(0, invoiceDue(inv)));
+      if (AUTO_RNO.test(rcur.receiptNo)) rcur.receiptNo = autoReceiptNo(rcur);
+    }
+    rChanged(); renderReceiptForm(); renderReceiptPreview();
+  } else if (act === 'sig') {
+    const file = e.target.files[0]; if (!file) return;
+    if (file.size > 1_500_000) { alert('Please use an image smaller than 1.5 MB.'); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 600 / img.width);
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        localStorage.setItem(`rsig:${rcur.brand}`, c.toDataURL('image/png'));
+        rcur.showSignature = true; rChanged(); renderReceiptForm(); renderReceiptPreview();
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+});
+$('#reForm').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-ract]'); if (!b) return;
+  if (b.dataset.ract === 'autono') { rcur.receiptNo = autoReceiptNo(rcur); }
+  else if (b.dataset.ract === 'delsig') { localStorage.removeItem(`rsig:${rcur.brand}`); rcur.showSignature = false; }
+  else return;
+  rChanged(); renderReceiptForm(); renderReceiptPreview();
+});
+$('#reBack').addEventListener('click', () => show(state.back || 'receipts'));
+$('#reSave').addEventListener('click', saveReceipt);
+async function saveReceipt() {
+  setRStatus('Saving…');
+  try {
+    const body = { data: rcur, projectId: rProject, projectName: rProjectName, invoiceId: rInvoiceId };
+    const r = rcurId
+      ? await api(`/api/admin/receipts/${rcurId}`, { method: 'PUT', body })
+      : await api('/api/admin/receipts', { method: 'POST', body });
+    const isNew = !rcurId;
+    rcurId = r.id; rProject = r.projectId || 'new'; rProjectName = ''; dirty = false;
+    if (isNew) receiptsCache = [r, ...receiptsCache];
+    $('#reTitle').textContent = `Edit ${RBRANDS[rcur.brand].name} money receipt`;
+    await refreshProjectsCache().catch(() => {});
+    if (rProject !== 'new') rProjectData = await api(`/api/admin/projects/${rProject}`).catch(() => null);
+    if (state.back === 'project' && rProject !== 'new') state.projectId = rProject;
+    renderReceiptForm();
+    setRStatus(`Saved ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`, 'ok');
+    return true;
+  } catch (e) { setRStatus(e.message, 'err'); return false; }
+}
+$('#rePrint').addEventListener('click', async () => {
+  if (dirty || !rcurId) await saveReceipt();
+  const root = $('#printRoot');
+  root.innerHTML = receiptHtml(rcur);
+  const name = (rProjectData?.name || rcur.from || 'Money').trim();
+  const old = document.title;
+  document.title = `${fileSafe(name)}_money_receipt`; // becomes the PDF file name
+  await document.fonts.ready;
+  const img = $('img', root);
+  const go = () => { window.print(); document.title = old; };
+  if (img.complete) go(); else { img.onload = go; img.onerror = go; }
+});
+
+// ================================================================ exports (Excel .xlsx and CSV)
+const fileSafe = (s) => String(s || '').trim().replace(/[^\p{L}\p{N}\- ]+/gu, '').replace(/\s+/g, '_').slice(0, 80) || 'export';
+
+async function exportData(filter = () => true) {
+  const data = await api('/api/admin/export');
+  const projects = data.projects.filter(filter);
+  const ids = new Set(projects.map((p) => p.id));
+  return {
+    projects,
+    invoices: data.invoices.filter((v) => ids.has(v.projectId)),
+    receipts: data.receipts.filter((r) => ids.has(r.projectId)),
+  };
+}
+const brandName = (b) => RBRANDS[b]?.name || b;
+function sheetsFor({ projects, invoices, receipts }) {
+  const byId = new Map(projects.map((p) => [p.id, p]));
+  const projRows = projects.map((p) => [p.year, MONTH[p.month - 1], p.name, p.client, p.invoiceCount, p.billed, p.receiptCount, p.received, p.due, p.notes]);
+  const tot = (i) => round2(projects.reduce((a, p) => a + p[i], 0));
+  const txRows = [];
+  for (const p of projects) {
+    const tx = transactions({ invoices: invoices.filter((v) => v.projectId === p.id), receipts: receipts.filter((r) => r.projectId === p.id) });
+    for (const t of tx) txRows.push([p.year, MONTH[p.month - 1], p.name, t.date, t.kind === 'invoice' ? 'Invoice' : 'Receipt', t.no, brandName(t.brand), t.details, t.billed || null, t.received || null, t.balance]);
+  }
+  return [
+    { name: 'Projects', head: ['Year', 'Month', 'Project', 'Client', 'Invoices', 'Billed (BDT)', 'Receipts', 'Received (BDT)', 'Due (BDT)', 'Notes'],
+      rows: projRows, money: [5, 7, 8], widths: [7, 11, 34, 26, 9, 14, 9, 14, 14, 30],
+      total: ['Total', '', '', '', '', tot('billed'), '', tot('received'), tot('due'), ''] },
+    { name: 'Transactions', head: ['Year', 'Month', 'Project', 'Date', 'Type', 'Document No.', 'Company', 'Details', 'Billed (BDT)', 'Received (BDT)', 'Project balance (BDT)'],
+      rows: txRows, money: [8, 9, 10], widths: [7, 11, 30, 12, 10, 22, 12, 40, 14, 14, 16] },
+    { name: 'Invoices', head: ['Date', 'Bill No.', 'Company', 'Client', 'Title', 'Project', 'Folder', 'Grand total (BDT)', 'Advance (BDT)'],
+      rows: invoices.map((v) => { const p = byId.get(v.projectId); return [v.date, v.billNo, brandName(v.brand), v.client, v.title, p?.name || '', p ? folderOf(p) : '', v.grandTotal, v.advance || null]; }),
+      money: [7, 8], widths: [12, 22, 12, 26, 36, 30, 12, 16, 14] },
+    { name: 'Receipts', head: ['Date', 'Receipt No.', 'Company', 'Received from', 'Amount (BDT)', 'Against invoice', 'Payment method', 'Project', 'Folder'],
+      rows: receipts.map((r) => { const p = byId.get(r.projectId); return [r.date, r.receiptNo, brandName(r.brand), r.client, r.amount, r.invoiceNo, r.method, p?.name || '', p ? folderOf(p) : '']; }),
+      money: [4], widths: [12, 22, 12, 26, 14, 22, 30, 30, 12] },
+  ];
+}
+async function exportWorkbook(filter, name) {
+  try {
+    const data = await exportData(filter);
+    if (!data.projects.length) { alert('Nothing to export.'); return; }
+    download(xlsx(sheetsFor(data)), `${name}_${today()}.xlsx`);
+  } catch (e) { alert(e.message); }
+}
+async function exportCsv(which, filter = () => true, name) {
+  try {
+    const data = await exportData(filter);
+    const sh = sheetsFor(data).find((x) => x.name === (which === 'projects' ? 'Projects' : 'Transactions'));
+    download(csvBlob(sh), `${name || `Taminsight_${sh.name}`}_${today()}.csv`);
+  } catch (e) { alert(e.message); }
+}
+async function exportReceipts(kind) {
+  try {
+    const { projects, invoices, receipts } = await api('/api/admin/export');
+    const sh = sheetsFor({ projects, invoices, receipts: receipts.slice().reverse() }).find((x) => x.name === 'Receipts');
+    if (kind === 'xlsx') download(xlsx([sh]), `Money_Receipts_${today()}.xlsx`);
+    else download(csvBlob(sh), `Money_Receipts_${today()}.csv`);
+  } catch (e) { alert(e.message); }
+}
+$('#rXlsx').addEventListener('click', () => exportReceipts('xlsx'));
+$('#rCsv').addEventListener('click', () => exportReceipts('csv'));
+
+function download(blob, filename) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function csvBlob(sh) {
+  const cell = (v) => {
+    let s = v == null ? '' : String(v);
+    if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`; // no formula injection in Sheets / Excel
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const lines = [sh.head, ...sh.rows, ...(sh.total ? [sh.total] : [])].map((r) => r.map(cell).join(','));
+  return new Blob([`\uFEFF${lines.join('\r\n')}\r\n`], { type: 'text/csv;charset=utf-8' });
+}
+
+/** A small .xlsx writer: one sheet per entry, bold frozen header, money columns as numbers. */
+function xlsx(sheets) {
+  const x = (s) => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const col = (i) => { let s = ''; for (i += 1; i > 0; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + ((i - 1) % 26)) + s; return s; };
+  const ns = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  const rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const sheetXml = (sh) => {
+    const rowXml = (cells, r, style) => `<row r="${r}">${cells.map((v, i) => {
+      const ref = `${col(i)}${r}`;
+      if (v == null || v === '') return '';
+      if (typeof v === 'number' && Number.isFinite(v)) {
+        const st = style === 1 ? 3 : sh.money.includes(i) ? 2 : 0;
+        return `<c r="${ref}"${st ? ` s="${st}"` : ''}><v>${v}</v></c>`;
+      }
+      return `<c r="${ref}" t="inlineStr"${style ? ` s="${style}"` : ''}><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+    }).join('')}</row>`;
+    const body = [rowXml(sh.head, 1, 1), ...sh.rows.map((r, i) => rowXml(r, i + 2, 0))];
+    if (sh.total) body.push(rowXml(sh.total, sh.rows.length + 2, 1));
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="${ns}" xmlns:r="${rel}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>
+<cols>${sh.widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols>
+<sheetData>${body.join('')}</sheetData></worksheet>`;
+  };
+  const files = [
+    ['[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+    ['_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="${ns}" xmlns:r="${rel}"><sheets>${sheets.map((sh, i) => `<sheet name="${x(sh.name.replace(/[[\]:*?/\\]/g, ' ').slice(0, 31))}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${rel}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="${rel}/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="${ns}"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts>
+<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>
+<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEDEDED"/><bgColor indexed="64"/></patternFill></fill></fills>
+<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="164" fontId="1" fillId="2" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/></cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ...sheets.map((sh, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheetXml(sh)]),
+  ];
+  return new Blob([zipStore(files.map(([n, t]) => [n, new TextEncoder().encode(t)]))], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+let CRC_TABLE = null;
+function crc32(buf) {
+  if (!CRC_TABLE) { CRC_TABLE = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC_TABLE[n] = c >>> 0; } }
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+/** Uncompressed ("stored") zip, which is all an .xlsx needs. */
+function zipStore(files) {
+  const enc = new TextEncoder(); const parts = []; const central = []; let offset = 0;
+  for (const [name, data] of files) {
+    const nb = enc.encode(name); const crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, 0, true); h.setUint16(12, 0x21, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true);
+    h.setUint32(22, data.length, true); h.setUint16(26, nb.length, true); h.setUint16(28, 0, true);
+    parts.push(new Uint8Array(h.buffer), nb, data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint16(10, 0, true); c.setUint16(12, 0, true); c.setUint16(14, 0x21, true); c.setUint32(16, crc, true);
+    c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, nb.length, true);
+    c.setUint32(42, offset, true);
+    central.push(new Uint8Array(c.buffer), nb);
+    offset += 30 + nb.length + data.length;
+  }
+  const cdSize = central.reduce((a, b) => a + b.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+  end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, new Uint8Array(end.buffer)]);
+}
 
 loadApplications();
 })();
