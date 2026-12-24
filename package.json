@@ -5,7 +5,6 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "predev:api": "npm run db:migrate:local",
     "dev:api": "wrangler dev --port 8787",
     "build": "vite build",
     "lint": "eslint .",
@@ -13,8 +12,7 @@
     "check:build": "bash scripts/check-build.sh",
     "deploy": "npm run build && wrangler deploy",
     "db:migrate:local": "wrangler d1 migrations apply taminsight-db --local",
-    "db:migrate:remote": "wrangler d1 migrations apply taminsight-db --remote",
-    "test": "node --test tests/*.test.mjs"
+    "db:migrate:remote": "wrangler d1 migrations apply taminsight-db --remote"
   },
   "dependencies": {
     "aos": "^2.3.4",

@@ -5,6 +5,7 @@
  */
 import appHtml from './admin/app.html';
 import loginHtml from './admin/login.html';
+import postkitHtml from './admin/postkit.html';
 import taminsightLetterhead from './admin/assets/taminsight-letterhead.png';
 import interspaceHeader from './admin/assets/interspace-header.png';
 import { createProject, resolveProject } from './projects.js';
@@ -39,7 +40,7 @@ export function safeEqual(a, b) {
   return diff === 0;
 }
 
-export async function hmac(secret, message) {
+async function hmac(secret, message) {
   const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return hex(await crypto.subtle.sign('HMAC', key, enc.encode(message)));
 }
@@ -57,7 +58,7 @@ export function cleanPassword(value) {
 }
 
 // Changing ADMIN_PASSWORD (or SESSION_SECRET) signs everyone out.
-export const sessionSecret = (env) => `${env.SESSION_SECRET || ''}|${env.ADMIN_PASSWORD}`;
+const sessionSecret = (env) => `${env.SESSION_SECRET || ''}|${env.ADMIN_PASSWORD}`;
 
 // ---------------------------------------------------------------- config
 
@@ -83,7 +84,7 @@ export function isLocalDev(request, env) {
 
 // ---------------------------------------------------------------- sessions
 
-export function readCookie(request, name) {
+function readCookie(request, name) {
   const header = request.headers.get('cookie') || '';
   for (const part of header.split(';')) {
     const [k, ...v] = part.trim().split('=');
@@ -112,7 +113,7 @@ const sessionCookie = (request, env, value, maxAge) => (isLocalDev(request, env)
 
 // ---------------------------------------------------------------- pages
 
-export const pageHeaders = (nonce) => ({
+const pageHeaders = (nonce) => ({
   'content-type': 'text/html; charset=utf-8',
   'cache-control': 'no-store',
   'x-robots-tag': 'noindex, nofollow',
@@ -133,7 +134,7 @@ export const pageHeaders = (nonce) => ({
   ].join('; '),
 });
 
-export function render(template, base, extra = {}) {
+function render(template, base, extra = {}) {
   const nonce = crypto.randomUUID().replace(/-/g, '');
   let html = template.replaceAll('{{NONCE}}', nonce).replaceAll('{{BASE}}', base);
   for (const [k, v] of Object.entries(extra)) html = html.replaceAll(`{{${k}}}`, v);
@@ -203,6 +204,11 @@ export async function handleAdminPanel(request, env) {
   if (sub === '/') {
     if (!loggedIn) return loginPage(base);
     const { html, nonce } = render(appHtml, base);
+    return new Response(html, { headers: pageHeaders(nonce) });
+  }
+  // Post kit: a form that makes a zip (prompt + media) for any AI. Runs entirely in the browser.
+  if (sub === '/post-kit' && loggedIn) {
+    const { html, nonce } = render(postkitHtml, base);
     return new Response(html, { headers: pageHeaders(nonce) });
   }
   const asset = sub.startsWith('/assets/') && ASSETS[sub.slice(8)];

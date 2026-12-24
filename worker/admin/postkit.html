@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Post kit · Taminsight Admin</title>
+<style nonce="{{NONCE}}">
+  :root { --ink:#111; --muted:#666; --line:#e3e3e3; --bg:#f5f5f3; --danger:#b00020; --ok:#1d7a3a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif; }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  button { cursor:pointer; }
+  [hidden] { display:none !important; }
+  .top { position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:18px; padding:0 20px; height:56px; background:#0f0f0f; color:#fff; }
+  .top b { letter-spacing:1px; } .top a { margin-left:auto; color:#ddd; text-decoration:none; font-weight:600; }
+  main { max-width:1280px; margin:0 auto; padding:24px 20px 60px; }
+  h1 { margin:0; font-size:22px; } .lead { margin:4px 0 18px; color:var(--muted); }
+  .cols { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:20px; align-items:start; }
+  form { display:flex; flex-direction:column; gap:14px; min-width:0; }
+  fieldset, .box { border:1px solid var(--line); background:#fff; border-radius:12px; padding:14px 16px 16px; margin:0; min-width:0; }
+  legend { font-weight:700; padding:0 6px; }
+  .side { position:sticky; top:72px; display:flex; flex-direction:column; gap:14px; min-width:0; }
+  .gap { display:flex; flex-direction:column; gap:12px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .g2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .g2 > * { min-width:0; }
+  .f { display:block; font-size:12px; font-weight:600; color:#444; }
+  .f > input, .f > select, .f > textarea { margin-top:4px; font-weight:400; font-size:14px; }
+  input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea { border:1px solid #d4d4d4; background:#fff; border-radius:8px; padding:8px 10px; width:100%; }
+  textarea { resize:vertical; min-height:64px; }
+  :focus-visible { outline:2px solid #1b5fd0; outline-offset:1px; }
+  .chip { position:relative; display:inline-flex; align-items:center; border:1px solid #d4d4d4; border-radius:99px; padding:7px 14px; font-weight:600; cursor:pointer; background:#fff; }
+  .chip input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+  .chip:has(:checked) { background:#111; border-color:#111; color:#fff; }
+  .chip:has(:focus-visible) { outline:2px solid #1b5fd0; outline-offset:2px; }
+  .acct { display:grid; grid-template-columns:90px 1fr 1fr; gap:8px; align-items:center; }
+  .check { display:flex; gap:8px; align-items:flex-start; } .check input { margin-top:3px; }
+  .hint { font-size:12px; color:var(--muted); margin:0; }
+  .btn { border:1px solid #d4d4d4; background:#fff; padding:8px 14px; border-radius:8px; font-weight:600; }
+  .btn:hover { border-color:#888; } .btn.primary { background:#111; border-color:#111; color:#fff; }
+  .btn.big { width:100%; padding:13px; font-size:16px; } .btn.small { padding:4px 9px; font-size:13px; } .btn.danger { color:var(--danger); }
+  .drop { display:block; position:relative; border:2px dashed #c9c9c9; border-radius:10px; padding:22px; text-align:center; font-weight:600; cursor:pointer; }
+  .drop.over { border-color:#111; background:#f7f7f7; } .drop input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; }
+  .media { display:grid; grid-template-columns:64px minmax(0,1fr) auto; gap:10px; align-items:center; border-top:1px solid var(--line); padding-top:10px; }
+  .media img, .media .ph { width:64px; height:64px; border-radius:8px; object-fit:cover; background:#eee; display:grid; place-items:center; font-size:11px; font-weight:700; }
+  .media .name { font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-bottom:4px; }
+  #warn { margin:0; padding:10px 12px 10px 28px; background:#fff3cd; border:1px solid #f0d78a; border-radius:8px; }
+  #out { max-height:46vh; min-height:180px; overflow:auto; margin:10px 0 0; padding:12px; background:#f7f7f7; border-radius:8px; white-space:pre-wrap; overflow-wrap:anywhere; font:12.5px/1.5 ui-monospace,Menlo,Consolas,"Noto Sans Bengali",monospace; }
+  .say { background:#f1f1ee; border-radius:8px; padding:10px 12px; }
+  ol { margin:8px 0 0; padding-left:20px; } li { margin:4px 0; }
+  #msg { min-height:20px; font-weight:600; color:var(--ok); margin:0; } #msg.err { color:var(--danger); }
+  @media (max-width:900px) { .cols { grid-template-columns:1fr; } .side { position:static; } main { padding:16px 12px 40px; } }
+  @media (max-width:520px) { .g2 { grid-template-columns:1fr; } .acct { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header class="top"><b>TAMINSIGHT · POST KIT</b><a href="{{BASE}}">← Admin</a></header>
+<main>
+  <h1>Post kit</h1>
+  <p class="lead">Fill in the form, download one zip, give it to any AI and say “do that”.</p>
+  <div class="cols">
+    <form id="form" autocomplete="off">
+      <div class="box row">
+        <label class="f" for="preset">Preset</label>
+        <select id="preset" style="width:auto;min-width:170px;flex:1"></select>
+        <button class="btn" type="button" id="savePreset">Save as preset</button>
+        <button class="btn danger" type="button" id="delPreset" hidden>Delete</button>
+        <button class="btn" type="button" id="clear">Clear form</button>
+      </div>
+
+      <fieldset class="gap"><legend>1. Where to post</legend>
+        <div class="row" id="platforms"></div>
+        <div class="gap" id="accounts"></div>
+      </fieldset>
+
+      <fieldset class="gap"><legend>2. Text</legend>
+        <div class="row">
+          <label class="chip"><input type="radio" name="mode" value="exact" checked>Use my text exactly</label>
+          <label class="chip"><input type="radio" name="mode" value="polish">Improve my text</label>
+          <label class="chip"><input type="radio" name="mode" value="write">Write it from my notes</label>
+        </div>
+        <label class="f"><span id="textLabel">Post text</span><textarea name="text" rows="7"></textarea></label>
+        <p class="hint" id="count"></p>
+        <div class="gap" id="aiText">
+          <div class="g2">
+            <label class="f">Language<select name="language"><option>Same as my text</option><option>English</option><option>Bangla</option><option>Bangla and English mixed</option><option>Banglish (Bangla in English letters)</option></select></label>
+            <label class="f">Tone<select name="tone"><option>Friendly</option><option>Professional</option><option>Bold and confident</option><option>Fun</option><option>Emotional</option><option>Simple and informative</option></select></label>
+            <label class="f">Goal<select name="goal"><option>Get attention and engagement</option><option>Get messages and leads</option><option>Sell a product or service</option><option>Show our work</option><option>Announce something</option><option>Greet people for a festival or special day</option><option>Teach something useful</option></select></label>
+            <label class="f">Who is it for? (optional)<input name="audience" placeholder="Small business owners in Dhaka"></label>
+          </div>
+          <label class="check"><input type="checkbox" name="tailor" checked><span>Write a separate version for each platform</span></label>
+        </div>
+        <div class="g2">
+          <label class="f">Hashtags<select name="tagMode"><option value="none">No extra hashtags</option><option value="mine">Use mine</option><option value="ai">Let the AI choose</option></select></label>
+          <label class="f" id="tagsBox">My hashtags<input name="tags" placeholder="#design #branding"></label>
+          <label class="f">Link to include (optional)<input name="link" type="url" placeholder="https://"></label>
+          <label class="f">First comment (optional)<input name="comment"></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="gap"><legend>3. Photos and videos</legend>
+        <label class="drop" id="drop">Drop files here or click to choose<input type="file" id="files" multiple accept="image/*,video/*" aria-label="Choose photos and videos"></label>
+        <div class="gap" id="media"></div>
+        <label class="check" id="fitBox" hidden><input type="checkbox" name="fit"><span>The AI may crop or resize them to fit each platform</span></label>
+      </fieldset>
+
+      <fieldset class="gap"><legend>4. Collaborate</legend>
+        <div class="row">
+          <label class="chip"><input type="radio" name="collab" value="no" checked>No</label>
+          <label class="chip"><input type="radio" name="collab" value="collab">Joint post with another account</label>
+          <label class="chip"><input type="radio" name="collab" value="tag">Tag people</label>
+        </div>
+        <label class="f" id="peopleBox">Accounts, separated by commas<input name="people" placeholder="@interspace, @client"></label>
+        <label class="f">Location (optional)<input name="location" placeholder="Dhaka, Bangladesh"></label>
+      </fieldset>
+
+      <fieldset class="gap"><legend>5. When</legend>
+        <div class="row">
+          <label class="chip"><input type="radio" name="when" value="now" checked>Now</label>
+          <label class="chip"><input type="radio" name="when" value="later">Schedule</label>
+          <label class="chip"><input type="radio" name="when" value="draft">Only save a draft</label>
+        </div>
+        <label class="f" id="timeBox">Date and time (<span id="tz"></span>)<input type="datetime-local" name="time"></label>
+        <label class="check"><input type="checkbox" name="confirm" checked><span>Show me the final post and wait for my OK before posting</span></label>
+        <label class="f">Anything else the AI should know (optional)<textarea name="extra" rows="2"></textarea></label>
+      </fieldset>
+    </form>
+
+    <div class="side">
+      <div class="box gap">
+        <ul id="warn" hidden></ul>
+        <button class="btn primary big" type="button" id="download">Download zip</button>
+        <p id="msg" role="status"></p>
+        <div class="say"><b>Then, in your AI:</b>
+          <ol><li>Upload the zip.</li><li>Send this: “<span id="say">Open the zip, read PROMPT.md and do that.</span>”</li></ol>
+          <div class="row" style="margin-top:8px"><button class="btn small" type="button" id="copySay">Copy message</button></div>
+        </div>
+        <p class="hint">An AI that can use a browser or your apps can post it for you. Any other AI gives you the finished text and steps, and you post it yourself. If your AI can't open zip files, copy the prompt and attach the photos.</p>
+      </div>
+      <div class="box">
+        <div class="row"><b style="flex:1">Your prompt</b><button class="btn small" type="button" id="copy">Copy prompt</button></div>
+        <pre id="out" tabindex="0" aria-label="Prompt preview"></pre>
+      </div>
+    </div>
+  </div>
+</main>
+<script nonce="{{NONCE}}">
+'use strict';
+// Everything on this page happens in the browser: files are never uploaded to the server.
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/* ---------- platforms ---------- */
+// limit: longest text; media: what a post needs; collab: how a joint post works there ('' = tag instead).
+const PLATFORMS = {
+  facebook: { name: 'Facebook', url: 'https://www.facebook.com/', formats: ['Post', 'Reel', 'Story'], limit: 63206, collab: 'use "Invite collaborator" in the post composer if this account has it' },
+  instagram: { name: 'Instagram', url: 'https://www.instagram.com/', formats: ['Post', 'Carousel', 'Reel', 'Story'], limit: 2200, media: 'any', collab: 'use Tag people > Invite collaborator' },
+  linkedin: { name: 'LinkedIn', url: 'https://www.linkedin.com/feed/', formats: ['Post', 'Document carousel', 'Article'], limit: 3000, collab: '' },
+  x: { name: 'X', url: 'https://x.com/compose/post', formats: ['Post', 'Thread'], limit: 280, collab: '' },
+  tiktok: { name: 'TikTok', url: 'https://www.tiktok.com/tiktokstudio/upload', formats: ['Video', 'Photo post'], limit: 2200, media: 'any', collab: '' },
+  youtube: { name: 'YouTube', url: 'https://studio.youtube.com/', formats: ['Short', 'Video'], limit: 5000, media: 'video', collab: '', note: 'Also needs a title of at most 100 characters. Write one from the text if I did not give one.' },
+  threads: { name: 'Threads', url: 'https://www.threads.com/', formats: ['Post'], limit: 500, collab: '' },
+  pinterest: { name: 'Pinterest', url: 'https://www.pinterest.com/pin-creation-tool/', formats: ['Pin'], limit: 500, media: 'any', collab: '', note: 'Also needs a title of at most 100 characters. Write one from the text if I did not give one.' },
+};
+
+/* ---------- form state ---------- */
+const form = $('form');
+const KEEP = ['mode', 'language', 'tone', 'goal', 'audience', 'tailor', 'tagMode', 'tags', 'link', 'comment', 'fit', 'collab', 'people', 'location', 'when', 'confirm', 'extra'];
+const ONCE = ['text', 'time']; // not part of a preset
+let targets = {};              // { facebook: { on, format, account } }
+let media = [];                // [{ file, note, url }]
+const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+const get = (name) => {
+  const el = form.elements[name];
+  return el.type === 'checkbox' ? el.checked : el.value.trim();
+};
+const set = (name, value) => {
+  const el = form.elements[name];
+  if (el.type === 'checkbox') el.checked = Boolean(value); else el.value = value;
+};
+const read = (names) => Object.fromEntries(names.map((n) => [n, get(n)]));
+const store = {
+  get(key, fallback) { try { return JSON.parse(localStorage.getItem(`postkit.${key}`)) ?? fallback; } catch { return fallback; } },
+  set(key, value) { try { localStorage.setItem(`postkit.${key}`, JSON.stringify(value)); return true; } catch { return false; } },
+};
+const chosen = () => Object.keys(PLATFORMS).filter((id) => targets[id]?.on);
+
+function drawTargets() {
+  $('platforms').innerHTML = Object.entries(PLATFORMS).map(([id, p]) => `<label class="chip"><input type="checkbox" data-on="${id}" ${targets[id]?.on ? 'checked' : ''}>${p.name}</label>`).join('');
+  drawAccounts();
+}
+function drawAccounts() {
+  $('accounts').innerHTML = chosen().map((id) => {
+    const t = targets[id];
+    return `<div class="acct"><b>${PLATFORMS[id].name}</b>
+      <select data-format="${id}" aria-label="${PLATFORMS[id].name} post type">${PLATFORMS[id].formats.map((f) => `<option ${f === t.format ? 'selected' : ''}>${f}</option>`).join('')}</select>
+      <input data-account="${id}" value="${esc(t.account || '')}" placeholder="Page or account name" aria-label="${PLATFORMS[id].name} account"></div>`;
+  }).join('');
+}
+
+/* ---------- media ---------- */
+const isVideo = (f) => f.type.startsWith('video/');
+const size = (n) => (n < 1048576 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1048576).toFixed(1)} MB`);
+/** Plain names that every AI and unzip tool can read: media/01-photo.jpg */
+function zipName(item, i) {
+  const dot = item.file.name.lastIndexOf('.');
+  const clean = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const stem = clean(dot > 0 ? item.file.name.slice(0, dot) : item.file.name).slice(0, 40) || (isVideo(item.file) ? 'video' : 'photo');
+  const ext = clean(dot > 0 ? item.file.name.slice(dot + 1) : '') || clean(item.file.type.split('/')[1] || 'bin');
+  return `media/${String(i + 1).padStart(2, '0')}-${stem}.${ext}`;
+}
+function drawMedia() {
+  $('media').innerHTML = media.map((m, i) => `<div class="media">
+    ${isVideo(m.file) ? '<div class="ph">VIDEO</div>' : `<img src="${m.url}" alt="">`}
+    <div><div class="name">${i + 1}. ${esc(m.file.name)} · ${size(m.file.size)}</div>
+      <input data-note="${i}" value="${esc(m.note)}" placeholder="What is in it? (optional)" aria-label="Note for file ${i + 1}"></div>
+    <div class="row"><button class="btn small" type="button" data-up="${i}" ${i ? '' : 'disabled'} aria-label="Move file ${i + 1} up">↑</button>
+      <button class="btn small danger" type="button" data-rm="${i}" aria-label="Remove file ${i + 1}">×</button></div></div>`).join('');
+}
+function addFiles(list) {
+  const good = [...list].filter((f) => /^(image|video)\//.test(f.type));
+  const skipped = list.length - good.length;
+  media.push(...good.map((file) => ({ file, note: '', url: isVideo(file) ? '' : URL.createObjectURL(file) })));
+  drawMedia(); update();
+  if (skipped) say('Only photos and videos can be added.', true);
+}
+
+/* ---------- the prompt ---------- */
+const list = (items) => items.map((s) => `- ${s}`).join('\n');
+const people = () => get('people').split(',').map((s) => s.trim()).filter(Boolean);
+/** The text as it will be posted when it's used exactly. */
+function finalText() {
+  return [get('text'), get('link') && !get('text').includes(get('link')) ? get('link') : '', get('tagMode') === 'mine' ? get('tags') : ''].filter(Boolean).join('\n\n');
+}
+function quoted(text) {
+  // A fence longer than any run of backticks inside the text, so the text can't end the block early.
+  const fence = '`'.repeat(Math.max(3, ...(text.match(/`+/g) || []).map((r) => r.length + 1)));
+  return `${fence}text\n${text}\n${fence}`;
+}
+function whenText() {
+  if (get('when') === 'draft') return 'Only save it as a draft. Do not publish it. If a platform has no drafts, give me the finished post instead.';
+  if (get('when') === 'now') return 'Post it now.';
+  const t = get('time');
+  const nice = t ? new Date(t).toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '(time not set: ask me)';
+  return `Schedule it for **${nice}** (time zone: ${tz}${t ? `, in UTC: ${new Date(t).toISOString().slice(0, 16).replace('T', ' ')}` : ''}). Use the platform's own scheduling. If a platform can't schedule, tell me. Never post early.`;
+}
+function buildPrompt() {
+  const mode = get('mode');
+  const ids = chosen();
+  const names = media.map(zipName);
+  const out = [];
+  const add = (title, ...body) => out.push(`## ${title}\n\n${body.filter(Boolean).join('\n\n')}`);
+
+  out.push(`# Post this on social media\n\nI made this package for you. It describes one post${names.length ? ' and holds its files' : ''}. Do what it says, from start to finish.`);
+
+  add('Where', list(ids.length ? ids.map((id) => {
+    const p = PLATFORMS[id]; const t = targets[id];
+    return `**${p.name}**: ${t.format}${t.account ? `, from the account "${t.account}"` : ''}. Text limit: ${p.limit} characters. ${p.note ? `${p.note} ` : ''}Open: ${p.url}`;
+  }) : ['(no platform chosen: ask me)']));
+
+  if (mode === 'exact') {
+    const text = finalText();
+    add('Text', text ? 'Use this text exactly as it is. Do not correct, translate, shorten or add anything.' : 'No text. Post only the media.', text && quoted(text),
+      text && 'If it is too long for a platform, stop and ask me about that platform.');
+  } else {
+    add('Text', mode === 'polish' ? 'Improve the text below. Keep its meaning and all facts.' : 'Write the post from the notes below.',
+      quoted(get('text') || '(nothing written: use the media, and ask me if you are unsure)'),
+      list([`Language: ${get('language')}`, `Tone: ${get('tone')}`, `Goal: ${get('goal')}`, get('audience') && `Audience: ${get('audience')}`,
+        get('link') && `Include this link: ${get('link')}`,
+        get('tailor') && ids.length > 1 ? 'Write a separate version for each platform, in the style and length that work there.' : 'Use one text for every platform. It must fit the shortest limit.',
+        'Start with a strong first line. Sound like a real person, not an advertisement.',
+        'Do not invent facts, prices, dates, results or quotes.'].filter(Boolean)));
+  }
+  if (get('tagMode') === 'ai') add('Hashtags', `Choose 3 to 5 relevant hashtags (at most 2 on X).${mode === 'exact' ? ' Put them after my text. This is the only thing you may add.' : ''}`);
+  else if (mode !== 'exact') add('Hashtags', get('tagMode') === 'mine' && get('tags') ? `Use these: ${get('tags')}` : 'Do not add hashtags.');
+
+  if (names.length) {
+    add('Photos and videos', 'Attach these files in this order:', names.map((n, i) => `${i + 1}. \`${n}\`${media[i].note.trim() ? `: ${media[i].note.trim()}` : ''}`).join('\n'),
+      `${get('fit') ? 'You may crop or resize them to fit a platform, but keep faces, logos and text whole.' : 'Do not edit, crop or recreate them.'} Write alt text for photos where the platform allows it.`);
+  } else add('Photos and videos', 'None. Do not create or search for images unless I ask.');
+
+  if (get('collab') !== 'no') {
+    const who = people().join(', ') || '(no accounts given: ask me)';
+    if (get('collab') === 'tag') add('Tag these accounts', who, 'Check that each account is the right one before tagging it.');
+    else add('Joint post', `Collaborate with: ${who}`, list(ids.map((id) => `${PLATFORMS[id].name}: ${PLATFORMS[id].collab || 'if there is no joint-post option, tag the accounts instead'}.`)),
+      'Check that each account is the right one before inviting it.');
+  }
+  const more = [get('location') && `Location: ${get('location')}`, get('comment') && `First comment, right after posting: ${get('comment')}`].filter(Boolean);
+  if (more.length) add('Also', list(more));
+  add('When', whenText());
+  if (get('extra')) add('My extra instructions', get('extra'));
+
+  const draft = get('when') === 'draft';
+  const steps = [
+    names.length ? 'Open every file and look at it. Tell me if one is broken or does not match the text.' : '',
+    'Prepare the final post for each platform and check it against the limits above.',
+    get('confirm') ? `Show me the final version for each platform and **wait for my OK** before you ${draft ? 'save' : 'post'} anything.` : `You do not need to ask me again before ${draft ? 'saving' : 'posting'}, unless something is missing or unclear.`,
+    `**If you can use a browser, my computer or a connected app:** ${draft ? 'save the draft' : 'post it'} yourself. Use the account that is already signed in and check that it is the one named above. If I'm not signed in, ask me to sign in myself. Never ask for my password or a code. If you can't attach a file, ask me to attach it.`,
+    '**If you can\'t do that:** say so in one line. Then, for each platform, give me the final text in a block I can copy, the files to attach in order, the link to open and short steps.',
+    `At the end, list each platform with its result and the post's link. Say "${draft ? 'saved' : 'posted'}" only if you saw it happen. If one platform fails, go on with the others. If you're not sure whether a post went out, check the account first and never post it twice.`,
+  ].filter(Boolean);
+  add('How to do it', steps.map((s, i) => `${i + 1}. ${s}`).join('\n'));
+  return `${out.join('\n\n')}\n`;
+}
+
+/* ---------- checks ---------- */
+function problems() {
+  const ids = chosen(); const out = [];
+  const text = get('mode') === 'exact' ? finalText() : '';
+  if (!ids.length) out.push('Choose at least one platform.');
+  if (!get('text') && !media.length) out.push('Add some text or a photo or video.');
+  for (const id of ids) {
+    const p = PLATFORMS[id];
+    if (p.media === 'any' && !media.length) out.push(`${p.name} needs a photo or video.`);
+    if (p.media === 'video' && !media.some((m) => isVideo(m.file))) out.push(`${p.name} needs a video.`);
+    if (/reel|short|^video$/i.test(targets[id].format) && p.media !== 'video' && media.length && !media.some((m) => isVideo(m.file))) out.push(`A ${p.name} ${targets[id].format.toLowerCase()} needs a video.`);
+    if ([...text].length > p.limit && targets[id].format !== 'Thread') out.push(`The text is too long for ${p.name}: ${[...text].length} of ${p.limit} characters.`);
+  }
+  if (get('collab') !== 'no' && !people().length) out.push('Add the accounts to collaborate with or tag.');
+  if (get('when') === 'later' && !(new Date(get('time')) > new Date())) out.push('Choose a time in the future.');
+  if (media.reduce((n, m) => n + m.file.size, 0) > 25 * 1048576) out.push('The files are over 25 MB together. Some AI apps refuse big uploads.');
+  return out;
+}
+
+function update() {
+  say('');
+  const mode = get('mode');
+  $('aiText').hidden = mode === 'exact';
+  $('textLabel').textContent = mode === 'write' ? 'Your notes' : 'Post text';
+  $('tagsBox').hidden = get('tagMode') !== 'mine';
+  $('peopleBox').hidden = get('collab') === 'no';
+  $('timeBox').hidden = get('when') !== 'later';
+  $('fitBox').hidden = !media.length;
+  $('count').textContent = mode === 'exact' ? `${[...finalText()].length} characters` : '';
+  const p = problems();
+  $('warn').hidden = !p.length;
+  $('warn').innerHTML = p.map((s) => `<li>${esc(s)}</li>`).join('');
+  $('out').textContent = buildPrompt();
+  store.set('draft', { targets, ...read([...KEEP, ...ONCE]) });
+}
+function apply(data) {
+  targets = JSON.parse(JSON.stringify(data.targets || {}));
+  for (const n of [...KEEP, ...ONCE]) if (data[n] !== undefined) set(n, data[n]);
+  drawTargets(); update();
+}
+
+/* ---------- zip (stored, not compressed: photos and videos already are) ---------- */
+const CRC = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+async function crc32(blob) {
+  let c = 0xFFFFFFFF;
+  for (let at = 0; at < blob.size; at += 4194304) { // in parts, so a big video doesn't fill the memory
+    const bytes = new Uint8Array(await blob.slice(at, at + 4194304).arrayBuffer());
+    for (let i = 0; i < bytes.length; i++) c = CRC[(c ^ bytes[i]) & 255] ^ (c >>> 8);
+  }
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+async function makeZip(files) {
+  const d = new Date();
+  const time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  const date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  const body = []; const index = []; let at = 0;
+  const pack = (fields) => { // [bytes, value]...
+    const v = new DataView(new ArrayBuffer(fields.reduce((n, [b]) => n + b, 0))); let o = 0;
+    for (const [b, x] of fields) { if (b === 2) v.setUint16(o, x, true); else v.setUint32(o, x, true); o += b; }
+    return v.buffer;
+  };
+  for (const { name, blob } of files) {
+    const bytes = new TextEncoder().encode(name);
+    const common = [[2, 20], [2, 0x0800], [2, 0], [2, time], [2, date], [4, await crc32(blob)], [4, blob.size], [4, blob.size], [2, bytes.length], [2, 0]];
+    body.push(pack([[4, 0x04034b50], ...common]), bytes, blob);
+    index.push(pack([[4, 0x02014b50], [2, 20], ...common, [2, 0], [2, 0], [2, 0], [4, 0], [4, at]]), bytes);
+    at += 30 + bytes.length + blob.size;
+  }
+  const indexSize = index.reduce((n, b) => n + b.byteLength, 0);
+  return new Blob([...body, ...index, pack([[4, 0x06054b50], [2, 0], [2, 0], [2, files.length], [2, files.length], [4, indexSize], [4, at], [2, 0]])], { type: 'application/zip' });
+}
+
+/* ---------- actions ---------- */
+function say(text, bad = false) { $('msg').textContent = text; $('msg').className = bad ? 'err' : ''; }
+async function copy(text, done) {
+  try { await navigator.clipboard.writeText(text); } catch { // http://192.168.x.x has no clipboard API
+    const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select();
+    const ok = document.execCommand('copy'); t.remove();
+    if (!ok) { say('Copying was blocked. Select the text and copy it by hand.', true); return; }
+  }
+  say(done);
+}
+$('download').onclick = async () => {
+  if (!chosen().length || (!get('text') && !media.length)) { say('Choose a platform and add text or media first.', true); return; }
+  if (media.reduce((n, m) => n + m.file.size, 0) > 2e9) { say('The files are too big for one zip (2 GB at most).', true); return; }
+  $('download').disabled = true; say('Making the zip…');
+  try {
+    const files = [{ name: 'PROMPT.md', blob: new Blob([buildPrompt()]) }];
+    if (get('mode') === 'exact' && finalText()) files.push({ name: 'post-text.txt', blob: new Blob([finalText()]) });
+    files.push(...media.map((m, i) => ({ name: zipName(m, i), blob: m.file })));
+    const url = URL.createObjectURL(await makeZip(files));
+    const a = document.createElement('a');
+    const d = new Date(); const two = (n) => String(n).padStart(2, '0');
+    a.href = url; a.download = `post-${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}-${two(d.getHours())}${two(d.getMinutes())}.zip`;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    say('Zip downloaded. Upload it to your AI.');
+  } catch (err) { console.error(err); say('The zip could not be made. Remove the files and add them again.', true); }
+  $('download').disabled = false;
+};
+$('copy').onclick = () => copy(buildPrompt(), 'Prompt copied.');
+$('copySay').onclick = () => copy($('say').textContent, 'Message copied.');
+
+function drawPresets(selected = '') {
+  const names = Object.keys(store.get('presets', {})).sort();
+  $('preset').innerHTML = `<option value="">${names.length ? 'Choose a preset' : 'No presets yet'}</option>${names.map((n) => `<option ${n === selected ? 'selected' : ''}>${esc(n)}</option>`).join('')}`;
+  $('delPreset').hidden = !selected;
+}
+$('preset').onchange = () => {
+  const name = $('preset').value; $('delPreset').hidden = !name;
+  if (name) { apply(store.get('presets', {})[name]); say(`Preset “${name}” loaded.`); }
+};
+$('savePreset').onclick = () => {
+  const name = prompt('Name of this preset. It keeps everything except the text, files and time.', $('preset').value)?.trim();
+  if (!name) return;
+  const all = store.get('presets', {});
+  if (Object.hasOwn(all, name) && name !== $('preset').value && !confirm(`Replace the preset “${name}”?`)) return;
+  const ok = store.set('presets', { ...all, [name]: { targets, ...read(KEEP) } });
+  drawPresets(name); say(ok ? `Preset “${name}” saved in this browser.` : 'This browser blocked saving.', !ok);
+};
+$('delPreset').onclick = () => {
+  const name = $('preset').value;
+  if (!confirm(`Delete the preset “${name}”?`)) return;
+  const all = store.get('presets', {}); delete all[name]; store.set('presets', all);
+  drawPresets(); say('Preset deleted.');
+};
+$('clear').onclick = () => {
+  if (!confirm('Clear the whole form, including the files?')) return;
+  media.forEach((m) => m.url && URL.revokeObjectURL(m.url)); media = []; targets = {};
+  form.reset(); drawPresets(); drawTargets(); drawMedia(); update(); say('');
+};
+
+form.addEventListener('submit', (e) => e.preventDefault());
+form.addEventListener('input', (e) => {
+  const d = e.target.dataset;
+  if (d.on) { targets[d.on] = { format: PLATFORMS[d.on].formats[0], account: '', ...targets[d.on], on: e.target.checked }; drawAccounts(); }
+  if (d.format) targets[d.format].format = e.target.value;
+  if (d.account) targets[d.account].account = e.target.value.trim();
+  if (d.note) media[d.note].note = e.target.value;
+  if (e.target.id !== 'preset' && e.target.id !== 'files') update();
+});
+$('files').onchange = (e) => { addFiles(e.target.files); e.target.value = ''; };
+$('media').onclick = (e) => {
+  const { up, rm } = e.target.dataset;
+  if (up) media.splice(up - 1, 0, ...media.splice(up, 1));
+  if (rm) { const [m] = media.splice(rm, 1); if (m.url) URL.revokeObjectURL(m.url); }
+  if (up || rm) { drawMedia(); update(); }
+};
+for (const type of ['dragover', 'dragleave', 'drop']) $('drop').addEventListener(type, (e) => {
+  e.preventDefault(); $('drop').classList.toggle('over', type === 'dragover');
+  if (type === 'drop') addFiles(e.dataTransfer.files);
+});
+
+$('tz').textContent = tz;
+drawPresets();
+apply(store.get('draft', {}));
+</script>
+</body>
+</html>
