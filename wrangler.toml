@@ -6,6 +6,7 @@ compatibility_date = "2025-10-06"
 [[rules]]
 type = "Data"
 globs = ["**/*.png"]
+fallthrough = true
 
 [assets]
 directory = "./dist"
@@ -17,15 +18,46 @@ run_worker_first = ["/api/*"]
 binding = "DB"
 database_name = "taminsight-db"
 # Replace with the id printed by: npx wrangler d1 create taminsight-db
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "ece4f03f-6fa0-4900-99b8-6c064abb056d"
 migrations_dir = "migrations"
 
+# Social media module: uploaded images and videos. Free, no payment card needed.
+[[kv_namespaces]]
+binding = "SOCIAL_MEDIA_KV"
+# Replace with the id printed by: npx wrangler kv namespace create SOCIAL_MEDIA_KV
+id = "62bbcda5a0bd426a95c92996955c6c9b"
+
+# Alternative with more space (10 GB free), but Cloudflare asks for a payment card to enable R2.
+# [[r2_buckets]]
+# binding = "SOCIAL_MEDIA"
+# bucket_name = "taminsight-media"
+
+# Social media module: one message per channel to publish (npx wrangler queues create taminsight-social)
+[[queues.producers]]
+binding = "SOCIAL_QUEUE"
+queue = "taminsight-social"
+
+[[queues.consumers]]
+queue = "taminsight-social"
+max_batch_size = 1
+max_batch_timeout = 1
+max_retries = 5
+
+# Every minute: publish due posts. Hourly: analytics and clean-up. (UTC)
+[triggers]
+crons = ["* * * * *", "17 * * * *"]
+
 [vars]
+# Public address of the site, e.g. "https://taminsight.com". Needed for sign-in redirects and so
+# Facebook and Instagram can download media.
+SOCIAL_PUBLIC_URL = ""
 # Extra origins allowed to call the API (comma-separated), e.g. a preview domain.
 ALLOWED_ORIGINS = ""
 
 # Secrets (never commit): set with `npx wrangler secret put <NAME>`
 #   ADMIN_PASSWORD, ADMIN_PATH, IP_SALT, OPENWEATHER_API_KEY, ADMIN_TOKEN (optional)
+#   Social module: SOCIAL_TOKEN_KEY, LINKEDIN_CLIENT_ID/_SECRET, META_APP_ID/_SECRET
+#   (all variables: SOCIAL_MODULE_README.md)
 # For local dev put them in .dev.vars (see .dev.vars.example).
 
 [observability]

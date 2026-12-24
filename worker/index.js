@@ -11,9 +11,12 @@
  *   OPENWEATHER_API_KEY secret — used by /api/weather
  *   IP_SALT             secret — salt for hashing client IPs (rate limiting)
  *   ALLOWED_ORIGINS     var    — comma-separated extra origins allowed by CORS
+ *   SOCIAL_*            the social media module — see SOCIAL_MODULE_README.md
  */
 
+import { HttpError, json } from './http.js';
 import { projectRoutes } from './projects.js';
+import { consumeSocialQueue, handleSocial, runSocialCron } from './social/index.js';
 import { handleAdminPanel, hasSession, invoiceRoutes, safeEqual, sameOrigin, sha256 } from './admin.js';
 
 const PROGRAMS = ['affiliate', 'partnership'];
@@ -26,20 +29,6 @@ const LIMITS = { fullName: 120, email: 254, category: 120, companyLink: 300, job
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // ---------------------------------------------------------------- helpers
-
-class HttpError extends Error {
-  constructor(status, message, details) {
-    super(message);
-    this.status = status;
-    this.details = details;
-  }
-}
-
-const json = (data, status = 200, headers = {}) =>
-  new Response(JSON.stringify(data), {
-    status,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers },
-  });
 
 async function readJson(request) {
   const type = request.headers.get('content-type') || '';
@@ -373,6 +362,9 @@ export default {
       return json({ error: 'Internal server error.' }, 500);
     }
 
+    // Social media module: its own pages, team sign-in and API (same-origin only, no CORS).
+    if (pathname === '/api/social' || pathname.startsWith('/api/social/')) return handleSocial(request, env, ctx);
+
     const cors = corsHeaders(request, env);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
 
@@ -391,5 +383,15 @@ export default {
     const headers = new Headers(response.headers);
     for (const [k, v] of Object.entries(cors)) headers.set(k, v);
     return new Response(response.body, { status: response.status, headers });
+  },
+
+  /** Cron Triggers: publish due posts every minute, sync analytics every hour. */
+  async scheduled(controller, env, ctx) {
+    await runSocialCron(controller.cron, env, ctx);
+  },
+
+  /** Cloudflare Queue consumer: each message is one post target to publish. */
+  async queue(batch, env, ctx) {
+    await consumeSocialQueue(batch, env, ctx);
   },
 };

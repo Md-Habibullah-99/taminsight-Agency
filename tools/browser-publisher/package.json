@@ -1,0 +1,7 @@
+{
+  "name": "taminsight-browser-publisher",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node publish.mjs" },
+  "dependencies": { "playwright": "^1.56.0" }
+}

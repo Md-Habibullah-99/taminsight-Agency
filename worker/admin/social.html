@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Taminsight Social</title>
+<style nonce="{{NONCE}}">
+  :root { --ink:#111; --muted:#6b6b6b; --line:#e3e3e3; --bg:#f5f5f3; --accent:#111; --danger:#b00020; --ok:#1d7a3a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif; }
+  button, input, select, textarea { font:inherit; color:inherit; } button { cursor:pointer; } button:disabled { opacity:.5; cursor:default; }
+  [hidden] { display:none !important; }
+
+  .top { position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:14px; padding:0 20px; height:56px; background:#0f0f0f; color:#fff; }
+  .top .brand { font-weight:800; letter-spacing:1px; white-space:nowrap; }
+  .top nav { display:flex; gap:2px; overflow-x:auto; }
+  .top nav button, .top a { background:none; border:0; color:#bbb; padding:8px 12px; border-radius:8px; font-weight:600; text-decoration:none; white-space:nowrap; }
+  .top nav button.active, .top nav button:hover, .top a:hover { background:#262626; color:#fff; }
+  .top select { width:auto; max-width:190px; background:#262626; border-color:#444; color:#fff; }
+  .top .out { background:none; border:1px solid #444; color:#ddd; padding:6px 12px; border-radius:8px; white-space:nowrap; }
+  .bell { position:relative; background:none; border:1px solid #444; color:#fff; border-radius:8px; padding:6px 10px; white-space:nowrap; }
+  .bell b { background:#e0342b; border-radius:99px; padding:0 6px; font-size:12px; margin-left:4px; }
+
+  main { max-width:1320px; margin:0 auto; padding:24px 20px 60px; }
+  h2 { margin:0; font-size:22px; } h3 { margin:0 0 8px; font-size:15px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; } .spacer { flex:1; } .bar { margin-bottom:16px; }
+  .btn { border:1px solid var(--line); background:#fff; padding:8px 14px; border-radius:8px; font-weight:600; text-decoration:none; color:inherit; display:inline-block; }
+  .btn:hover:not(:disabled) { border-color:#999; } .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn.ok { background:var(--ok); border-color:var(--ok); color:#fff; } .btn.danger { color:var(--danger); } .btn.small { padding:4px 10px; font-size:13px; }
+  .btn.link { border:0; background:none; padding:2px 4px; text-decoration:underline; font-weight:500; } .btn.on { background:#111; color:#fff; }
+  input:not([type=checkbox]):not([type=file]), select, textarea { border:1px solid #d4d4d4; background:#fff; border-radius:8px; padding:8px 10px; width:100%; }
+  .row > input:not([type=checkbox]):not([type=file]), .row > select { width:auto; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline:2px solid #3b6fd6; outline-offset:1px; }
+  textarea { resize:vertical; } label.f { display:block; font-size:12px; font-weight:600; color:#444; margin-bottom:4px; }
+  .check { display:flex; gap:8px; align-items:center; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; } .panel + .panel { margin-top:14px; } .panel.flush { padding:0; overflow:auto; }
+  .gap { display:flex; flex-direction:column; gap:12px; } .g2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .sub { color:var(--muted); font-size:12px; } .hint { color:var(--muted); font-size:13px; } .empty { padding:36px; text-align:center; color:var(--muted); }
+  .err { color:var(--danger); } .okc { color:var(--ok); }
+  .warn { background:#fff3cd; border:1px solid #f0d78a; border-radius:8px; padding:10px 12px; font-size:13px; } .warn ul { margin:4px 0 0; padding-left:18px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; } .card .n { font-size:26px; font-weight:800; } .card .l { color:var(--muted); font-size:13px; }
+  table.list { width:100%; border-collapse:collapse; } table.list th, table.list td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.list th { font-size:12px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted); background:#fafafa; } table.list .num { text-align:right; font-variant-numeric:tabular-nums; }
+
+  .pill { display:inline-block; padding:2px 9px; border-radius:99px; font-size:12px; font-weight:600; background:#eee; white-space:nowrap; }
+  .IDEA { background:#ece6f7; } .DRAFT { background:#eee; } .IN_REVIEW { background:#fff3cd; } .CHANGES_REQUESTED { background:#ffe3cc; } .APPROVED { background:#d8f3e0; }
+  .SCHEDULED { background:#dbe7ff; } .PUBLISHING { background:#cfe8ee; } .PUBLISHED { background:#1d7a3a; color:#fff; } .FAILED { background:#b00020; color:#fff; }
+  .plat { display:inline-grid; place-items:center; min-width:20px; height:20px; padding:0 4px; border-radius:5px; color:#fff; font-size:10px; font-weight:800; background:#555; }
+  .plat.facebook { background:#1769d2; } .plat.instagram { background:#b8326e; } .plat.linkedin { background:#0a5fae; } .plat.x { background:#000; }
+
+  .cal { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--line); gap:1px; }
+  .cal .dow { background:#fafafa; padding:6px 8px; font-size:12px; font-weight:700; color:var(--muted); }
+  .cal .day { background:#fff; min-height:112px; padding:6px; display:flex; flex-direction:column; gap:4px; } .cal.week .day { min-height:420px; }
+  .cal .day.off { background:#fafaf8; color:#8a8a8a; } .cal .day.today .d { background:#111; color:#fff; border-radius:99px; } .cal .day.over { outline:2px dashed #3b6fd6; outline-offset:-3px; }
+  .cal .dh { display:flex; justify-content:space-between; } .cal .d { font-size:12px; font-weight:700; padding:1px 6px; }
+  .cal .add { border:0; background:none; color:#777; padding:0 6px; font-weight:700; opacity:0; } .cal .day:hover .add, .cal .add:focus-visible { opacity:1; }
+  .ev { border:0; text-align:left; width:100%; padding:4px 6px; border-radius:6px; font-size:12px; line-height:1.3; overflow:hidden; } .ev[draggable=true] { cursor:grab; }
+  .ev span.t { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; }
+
+  .board { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(230px,1fr); gap:12px; overflow-x:auto; padding-bottom:10px; align-items:start; }
+  .col { background:#ecece8; border-radius:12px; padding:10px; min-height:200px; } .col.over { outline:2px dashed #3b6fd6; } .col h3 { display:flex; justify-content:space-between; padding:0 2px; }
+  .pc { display:block; width:100%; text-align:left; border:1px solid var(--line); background:#fff; border-radius:10px; padding:10px; margin-bottom:8px; } .pc:hover { border-color:#999; }
+  .pc img { width:100%; height:110px; object-fit:cover; border-radius:6px; margin-bottom:8px; display:block; } .pc .t { font-weight:700; word-break:break-word; }
+  .tag { display:inline-block; background:#eef1f6; border-radius:5px; padding:1px 6px; font-size:12px; margin:4px 4px 0 0; }
+
+  .composer { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr); gap:18px; align-items:start; }
+  .thumbs { display:flex; flex-wrap:wrap; gap:8px; } .th { position:relative; width:92px; height:92px; border-radius:8px; overflow:hidden; background:#ddd; border:1px solid var(--line); padding:0; }
+  .th img, .th video { width:100%; height:100%; object-fit:cover; display:block; } .th .rm { position:absolute; top:3px; right:3px; border:0; border-radius:99px; width:24px; height:24px; background:rgba(0,0,0,.7); color:#fff; }
+  .th.sel { outline:3px solid #3b6fd6; } .th .n { position:absolute; left:4px; bottom:4px; background:rgba(0,0,0,.65); color:#fff; font-size:11px; padding:0 5px; border-radius:4px; }
+  details.var { border:1px solid var(--line); border-radius:10px; padding:10px 12px; } details.var + details.var { margin-top:8px; } details.var summary { cursor:pointer; font-weight:600; }
+  .tabs { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+  .cm { padding:10px 0; border-top:1px solid var(--line); } .cm.reply { margin-left:20px; } .cm.internal { background:#fff8e1; margin:0 -8px; padding:10px 8px; } .cm.done { opacity:.6; }
+  .cm p { margin:3px 0; white-space:pre-wrap; word-break:break-word; } .mention { color:#0a5fae; font-weight:600; }
+  .chip { display:inline-flex; align-items:center; gap:4px; background:#eef1f6; border-radius:7px; padding:3px 4px 3px 9px; font-size:13px; } .chip button { border:0; background:none; color:var(--danger); font-size:16px; line-height:1; padding:2px 5px; }
+
+  dialog { border:0; border-radius:14px; padding:22px; width:min(560px,94vw); max-height:88vh; overflow:auto; } dialog::backdrop { background:rgba(0,0,0,.45); } dialog h2 { margin-bottom:12px; }
+  #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#111; color:#fff; padding:10px 18px; border-radius:10px; z-index:60; max-width:92vw; } #toast.bad { background:var(--danger); }
+  .key { font:14px ui-monospace,Menlo,Consolas,monospace; background:#f1f1ee; padding:10px; border-radius:8px; word-break:break-all; user-select:all; }
+
+  @media (max-width:900px) { .composer { grid-template-columns:1fr; } }
+  @media (max-width:640px) {
+    main { padding:16px 12px 40px; } .top { flex-wrap:wrap; height:auto; padding:8px 10px; gap:8px; } .top .brand { display:none; } .top nav { order:9; width:100%; } .top nav button { padding:8px 10px; }
+    .g2 { grid-template-columns:1fr; } .hide-sm { display:none; }
+    .cal { grid-template-columns:1fr; } .cal .dow, .cal .day.off { display:none; } .cal .day, .cal.week .day { min-height:0; } .cal .add { opacity:1; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand">TAMINSIGHT · SOCIAL</span>
+  <select id="ws" aria-label="Workspace"></select>
+  <nav id="nav"></nav>
+  <span class="spacer"></span>
+  <button type="button" class="bell" id="bell" aria-label="Notifications">Alerts</button>
+  <a id="adminLink" hidden>← Admin</a>
+  <form method="post" action="{{BASE}}/logout" id="outForm" hidden><button class="out" type="submit">Sign out</button></form>
+</header>
+<main id="app"><div class="empty">Loading…</div></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script nonce="{{NONCE}}">
+(() => {
+'use strict';
+const BASE = '{{BASE}}';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const app = $('#app');
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const NAMES = { IDEA: 'Idea', DRAFT: 'Draft', IN_REVIEW: 'In review', CHANGES_REQUESTED: 'Changes requested', APPROVED: 'Approved', SCHEDULED: 'Scheduled', PUBLISHING: 'Publishing', PUBLISHED: 'Published', FAILED: 'Failed' };
+const TNAMES = { PENDING: 'Not posted yet', QUEUED: 'In queue', PUBLISHING: 'Posting…', AWAITING_MANUAL: 'Waiting to be posted', PUBLISHED: 'Published', FAILED: 'Failed' };
+const SHORT = { facebook: 'f', instagram: 'IG', linkedin: 'in', x: 'X', mock: 'M' };
+const VIEWS = [['calendar', 'Calendar'], ['board', 'Board'], ['todo', 'To do'], ['channels', 'Channels'], ['library', 'Templates', 'edit'], ['analytics', 'Analytics'], ['team', 'Team']];
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const S = { me: null, ws: null, accounts: [], members: [], cal: { mode: 'month', date: new Date() }, post: null, dirty: false, timer: null, seq: 0 };
+
+// ================================================================ helpers
+async function api(path, { method, body, raw, headers } = {}) {
+  const res = await fetch(BASE + path, {
+    method: method || (body || raw ? 'POST' : 'GET'),
+    headers: { Accept: 'application/json', ...(body && { 'Content-Type': 'application/json' }), ...headers },
+    body: raw || (body ? JSON.stringify(body) : undefined),
+  });
+  if (res.status === 401) { S.dirty = false; location.reload(); throw new Error('Signed out'); }
+  if (res.status === 204) return null;
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const e = new Error([data.error || `Request failed (${res.status})`, ...Object.entries(data.fields || {}).map(([k, v]) => `${k}: ${v}`)].join(' '));
+    e.status = res.status;
+    throw e;
+  }
+  return data;
+}
+const w = (path) => `/workspaces/${S.ws.id}${path}`;
+const role = () => S.ws?.role;
+const can = { edit: () => ['OWNER', 'ADMIN', 'EDITOR'].includes(role()), approve: () => ['OWNER', 'ADMIN', 'REVIEWER'].includes(role()), manage: () => ['OWNER', 'ADMIN'].includes(role()), comment: () => role() !== 'VIEWER' };
+let toastTimer;
+function toast(text, bad) { const t = $('#toast'); t.textContent = text; t.className = bad ? 'bad' : ''; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, bad ? 7000 : 2800); }
+/** Runs an action with its button disabled and shows any error. */
+async function run(fn, btn) {
+  if (btn) btn.disabled = true;
+  try { return await fn(); } catch (e) { toast(e.message, true); return undefined; } finally { if (btn) btn.disabled = false; }
+}
+const fmt = (iso) => (iso ? new Date(iso).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '');
+const hhmm = (iso) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+const two = (n) => String(n).padStart(2, '0');
+const localInput = (iso) => { if (!iso) return ''; const d = new Date(iso); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}T${two(d.getHours())}:${two(d.getMinutes())}`; };
+const toIso = (v) => (v ? new Date(v).toISOString() : null);
+const plat = (p) => `<span class="plat ${esc(p)}" title="${esc(p)}">${esc(SHORT[p] || p)}</span>`;
+const pill = (s, names = NAMES) => `<span class="pill ${esc(s)}">${esc(names[s] || s)}</span>`;
+const nameOf = (p) => p.title || p.caption.split('\n')[0].slice(0, 80) || 'Untitled';
+const file = (m) => (m.mime.startsWith('video/') ? `<video src="${m.url}" muted preload="metadata"></video>` : `<img src="${m.url}" alt="${esc(m.fileName)}" loading="lazy">`);
+const badLink = (u) => !/^https:\/\//.test(u || '');
+
+/** Small form dialog. Resolves with the form's values, or null when cancelled. */
+function ask(title, html, okText = 'Save') {
+  const d = $('#dlg');
+  d.innerHTML = `<form method="dialog"><h2>${esc(title)}</h2><div class="gap">${html}</div><div class="row" style="margin-top:18px"><span class="spacer"></span>
+    <button class="btn" type="button" data-close>Cancel</button>${okText ? `<button class="btn primary" type="submit" value="ok">${esc(okText)}</button>` : ''}</div></form>`;
+  d.returnValue = '';
+  d.showModal();
+  return new Promise((resolve) => { d.onclose = () => resolve(d.returnValue === 'ok' ? Object.fromEntries(new FormData($('form', d))) : null); });
+}
+$('#dlg').addEventListener('click', (e) => { if (e.target.closest('[data-close]')) $('#dlg').close(''); });
+const input = (label, name, value = '', attrs = '') => `<div><label class="f" for="d_${name}">${esc(label)}</label><input id="d_${name}" name="${name}" value="${esc(value)}" ${attrs}></div>`;
+const select = (label, name, options, value) => `<div><label class="f" for="d_${name}">${esc(label)}</label><select id="d_${name}" name="${name}">${options.map(([v, t]) => `<option value="${esc(v)}" ${v === value ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`;
+async function copy(text) { try { await navigator.clipboard.writeText(text); toast('Copied.'); } catch { toast('Copying is blocked in this browser. Select the text and copy it.', true); } }
+
+// ================================================================ navigation (#view or #post/12)
+const leaveOk = () => !S.dirty || confirm('You have unsaved changes. Leave without saving?');
+let current = '';
+async function go() {
+  const hash = location.hash.slice(1) || 'calendar';
+  if (hash !== current && !leaveOk()) { history.replaceState(null, '', `#${current}`); return; }
+  current = hash;
+  S.dirty = false;
+  clearTimeout(S.timer);
+  const [view, id] = hash.split('/');
+  const seq = ++S.seq;
+  const nav = view === 'post' ? '' : view;
+  $('#nav').innerHTML = S.ws ? VIEWS.filter((v) => !v[2] || can[v[2]]()).map(([k, t]) => `<button type="button" data-go="${k}" class="${k === nav ? 'active' : ''}">${t}</button>`).join('') : '';
+  if (!S.ws) return noWorkspace();
+  try {
+    if (view === 'post') await showPost(Number(id), seq);
+    else await (({ calendar, board, todo, channels, library, analytics, team })[view] || calendar)(seq);
+  } catch (e) { if (seq === S.seq) app.innerHTML = `<div class="empty err">${esc(e.message)}</div>`; }
+  return undefined;
+}
+/** Draws a view unless the user has already moved on. */
+function draw(seq, html) { if (seq !== S.seq) return false; app.innerHTML = html; return true; }
+window.addEventListener('hashchange', go);
+window.addEventListener('beforeunload', (e) => { if (S.dirty) e.preventDefault(); });
+document.addEventListener('click', (e) => {
+  const g = e.target.closest('[data-go]');
+  if (g) { if (location.hash === `#${g.dataset.go}`) go(); else location.hash = g.dataset.go; }
+});
+
+async function boot() {
+  S.me = await api('/me');
+  const saved = Number(localStorage.getItem('social:ws'));
+  S.ws = S.me.workspaces.find((x) => x.id === saved) || S.me.workspaces[0] || null;
+  $('#ws').innerHTML = S.me.workspaces.map((x) => `<option value="${x.id}" ${x.id === S.ws?.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('') + (S.me.user.isOwner ? '<option value="new">+ New workspace…</option>' : '');
+  $('#adminLink').hidden = !S.me.adminUrl;
+  if (S.me.adminUrl) $('#adminLink').href = S.me.adminUrl;
+  $('#outForm').hidden = !!S.me.adminUrl;
+  await loadWorkspace();
+  refreshBell();
+  await go();
+}
+async function loadWorkspace() {
+  if (!S.ws) return;
+  localStorage.setItem('social:ws', S.ws.id);
+  [S.accounts, S.members] = await Promise.all([api(w('/accounts')).then((r) => r.items), api(w('/members')).then((r) => r.items)]);
+}
+async function newWorkspace() {
+  const v = await ask('New workspace', input('Name', 'name', '', 'required maxlength="120" placeholder="One per client or brand"') + input('Client (optional)', 'client'), 'Create');
+  if (!v) { $('#ws').value = S.ws?.id ?? 'new'; return; }
+  await run(async () => { const x = await api('/workspaces', { body: v }); localStorage.setItem('social:ws', x.id); location.hash = 'channels'; await boot(); });
+}
+function noWorkspace() {
+  app.innerHTML = S.me.user.isOwner
+    ? '<div class="panel empty"><h2>Create your first workspace</h2><p>A workspace holds the channels, posts and team of one client or brand.</p><button class="btn primary" type="button" id="firstWs">Create workspace</button></div>'
+    : '<div class="panel empty">You are not in a workspace yet. Ask the owner to add you.</div>';
+  $('#firstWs')?.addEventListener('click', newWorkspace);
+}
+$('#ws').addEventListener('change', async (e) => {
+  if (e.target.value === 'new') return newWorkspace();
+  if (!leaveOk()) { e.target.value = S.ws.id; return undefined; }
+  S.dirty = false;
+  S.ws = S.me.workspaces.find((x) => x.id === Number(e.target.value));
+  await run(loadWorkspace);
+  if (location.hash.startsWith('#post/')) location.hash = 'calendar'; else go();
+  return undefined;
+});
+
+// ================================================================ notifications
+async function refreshBell() {
+  try { const n = await api('/notifications'); $('#bell').innerHTML = `Alerts${n.unread ? `<b>${n.unread}</b>` : ''}`; return n; } catch { return null; }
+}
+setInterval(() => { if (!document.hidden) refreshBell(); }, 60000);
+$('#bell').addEventListener('click', async () => {
+  const n = await refreshBell(); if (!n) return;
+  ask('Alerts', n.items.length ? n.items.map((i) => `<div class="cm" style="${i.isRead ? '' : 'font-weight:600'}">${esc(i.message)}<div class="row sub">${esc(fmt(i.createdAt))}
+    ${i.postId ? `<button class="btn link" type="button" data-open="${i.postId}" data-ws="${i.workspaceId}">Open post</button>` : ''}</div></div>`).join('') : '<p class="hint">Nothing yet.</p>', '');
+  if (n.unread) { await api('/notifications/read', { body: {} }); refreshBell(); }
+});
+$('#dlg').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-open]'); if (!b) return;
+  $('#dlg').close('');
+  const other = Number(b.dataset.ws);
+  if (other !== S.ws.id) {
+    if (!leaveOk()) return;
+    S.dirty = false; S.ws = S.me.workspaces.find((x) => x.id === other); if (!S.ws) return;
+    $('#ws').value = other; await run(loadWorkspace);
+  }
+  location.hash = `post/${b.dataset.open}`;
+});
+
+async function newPost(body) {
+  await run(async () => { const p = await api(w('/posts'), { body }); location.hash = `post/${p.id}`; });
+}
+
+// ================================================================ calendar
+async function calendar(seq) {
+  const { mode, date } = S.cal;
+  const start = mode === 'month' ? new Date(date.getFullYear(), date.getMonth(), 1) : new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  start.setDate(start.getDate() - start.getDay());
+  const endOfMonth = new Date(date.getFullYear(), date.getMonth() + 1, 0);
+  const count = mode === 'week' ? 7 : Math.ceil((Math.round((endOfMonth - start) / 86400000) + 1) / 7) * 7;
+  const day = (i) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+  const { items } = await api(w(`/posts?from=${day(0).toISOString()}&to=${day(count).toISOString()}&limit=500`));
+  items.sort((a, b) => a.scheduledAt.localeCompare(b.scheduledAt));
+  const today = new Date().toDateString();
+  const title = mode === 'month' ? date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : `${day(0).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} – ${day(6).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+  let html = `<div class="row bar"><h2>${esc(title)}</h2><button class="btn small" data-cal="-1" aria-label="Previous">‹</button><button class="btn small" data-cal="0">Today</button><button class="btn small" data-cal="1" aria-label="Next">›</button>
+    <span class="spacer"></span><button class="btn small ${mode === 'month' ? 'on' : ''}" data-mode="month">Month</button><button class="btn small ${mode === 'week' ? 'on' : ''}" data-mode="week">Week</button>
+    ${can.edit() ? '<button class="btn primary" id="newPost">+ New post</button>' : ''}</div><div class="cal ${mode}">${DAYS.map((d) => `<div class="dow">${d}</div>`).join('')}`;
+  for (let i = 0; i < count; i++) {
+    const d = day(i);
+    const mine = items.filter((p) => new Date(p.scheduledAt).toDateString() === d.toDateString());
+    html += `<div class="day ${mode === 'month' && d.getMonth() !== date.getMonth() ? 'off' : ''} ${d.toDateString() === today ? 'today' : ''}" data-day="${localInput(d).slice(0, 10)}">
+      <div class="dh"><span class="d">${d.getDate()}</span>${can.edit() ? `<button class="add" type="button" data-add="${localInput(d).slice(0, 10)}" aria-label="New post on ${d.toDateString()}">+</button>` : ''}</div>
+      ${mine.map((p) => `<button type="button" class="ev ${p.status}" data-id="${p.id}" draggable="${can.edit() && !['PUBLISHING', 'PUBLISHED'].includes(p.status)}" title="${esc(NAMES[p.status])}">
+        ${hhmm(p.scheduledAt)} ${p.targets.map((t) => plat(t.platform)).join('')}<span class="t">${esc(nameOf(p))}</span><span class="sub" style="color:inherit">${esc(NAMES[p.status])}</span></button>`).join('')}</div>`;
+  }
+  if (!draw(seq, `${html}</div><p class="hint">Times are shown in your local time (${esc(Intl.DateTimeFormat().resolvedOptions().timeZone)}). Drag a post to another day to move it. Posts that aren't approved yet show their planned time and won't be published.</p>`)) return;
+  $$('[data-cal]').forEach((b) => b.addEventListener('click', () => {
+    const n = Number(b.dataset.cal);
+    S.cal.date = !n ? new Date() : mode === 'month' ? new Date(date.getFullYear(), date.getMonth() + n, 1) : new Date(date.getFullYear(), date.getMonth(), date.getDate() + 7 * n);
+    go();
+  }));
+  $$('[data-mode]').forEach((b) => b.addEventListener('click', () => { S.cal.mode = b.dataset.mode; go(); }));
+  $('#newPost')?.addEventListener('click', () => newPost({}));
+  $$('[data-add]').forEach((b) => b.addEventListener('click', () => newPost({ scheduledAt: toIso(`${b.dataset.add}T09:00`) })));
+  $$('.ev').forEach((b) => {
+    b.addEventListener('click', () => { location.hash = `post/${b.dataset.id}`; });
+    b.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', b.dataset.id));
+  });
+  dropZones('.day', async (el, id) => {
+    const p = items.find((x) => x.id === id); if (!p) return;
+    const at = toIso(`${el.dataset.day}T${localInput(p.scheduledAt).slice(11)}`);
+    if (at === p.scheduledAt) return;
+    await run(async () => { await api(`/posts/${id}`, { method: 'PATCH', body: { version: p.version, scheduledAt: at } }); toast(`Moved to ${fmt(at)}.`); });
+    go();
+  });
+}
+function dropZones(selector, onDrop) {
+  $$(selector).forEach((el) => {
+    el.addEventListener('dragover', (e) => { e.preventDefault(); el.classList.add('over'); });
+    el.addEventListener('dragleave', () => el.classList.remove('over'));
+    el.addEventListener('drop', (e) => { e.preventDefault(); el.classList.remove('over'); onDrop(el, Number(e.dataTransfer.getData('text/plain'))); });
+  });
+}
+
+// ================================================================ board
+const MOVES = { IDEA: { DRAFT: 'edit' }, DRAFT: { IDEA: 'edit', IN_REVIEW: 'edit' }, IN_REVIEW: { DRAFT: 'edit', APPROVED: 'approve', CHANGES_REQUESTED: 'approve' }, CHANGES_REQUESTED: { DRAFT: 'edit', IN_REVIEW: 'edit' }, APPROVED: { DRAFT: 'edit', IN_REVIEW: 'edit' }, SCHEDULED: { APPROVED: 'edit' } };
+let boardTag = '';
+let boardQ = '';
+function postCard(p) {
+  return `<button type="button" class="pc" data-id="${p.id}" draggable="${!!MOVES[p.status]}">${p.coverUrl ? `<img src="${p.coverUrl}" alt="" loading="lazy">` : ''}<span class="t">${esc(nameOf(p))}</span>
+    <div class="sub">${p.targets.map((t) => plat(t.platform)).join(' ')} ${p.scheduledAt ? esc(fmt(p.scheduledAt)) : ''}</div>${p.category ? `<span class="tag"><b>${esc(p.category)}</b></span>` : ''}${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}
+    <div class="sub">${esc(p.authorName || '')}${p.openComments ? ` · ${p.openComments} open comment${p.openComments > 1 ? 's' : ''}` : ''}</div></button>`;
+}
+async function board(seq) {
+  const { items } = await api(w('/posts?limit=500'));
+  const tags = [...new Set(items.flatMap((p) => [...p.tags, p.category]).filter(Boolean))].sort();
+  if (boardTag && !tags.includes(boardTag)) boardTag = '';
+  const q = boardQ.toLowerCase();
+  const shown = items.filter((p) => (!boardTag || p.tags.includes(boardTag) || p.category === boardTag) && (!q || `${p.title} ${p.caption}`.toLowerCase().includes(q)));
+  const cols = Object.keys(NAMES);
+  if (!draw(seq, `<div class="row bar"><h2>Board</h2><span class="spacer"></span><input type="search" id="bq" placeholder="Search posts" aria-label="Search posts" value="${esc(boardQ)}">
+    <select id="btag" aria-label="Filter by tag"><option value="">All tags</option>${tags.map((t) => `<option ${t === boardTag ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+    ${can.edit() ? '<button class="btn" id="newIdea">+ Idea</button><button class="btn primary" id="newPost">+ New post</button>' : ''}</div>
+    <div class="board">${cols.map((c) => { const list = shown.filter((p) => p.status === c); return `<section class="col" data-col="${c}"><h3><span>${NAMES[c]}</span><span class="sub">${list.length}</span></h3>${list.map(postCard).join('')}</section>`; }).join('')}</div>`)) return;
+  $('#btag').addEventListener('change', (e) => { boardTag = e.target.value; go(); });
+  $('#bq').addEventListener('change', (e) => { boardQ = e.target.value; go(); });
+  $('#newPost')?.addEventListener('click', () => newPost({}));
+  $('#newIdea')?.addEventListener('click', async () => {
+    const v = await ask('New idea', `${input('Idea', 'title', '', 'required maxlength="200"')}<div><label class="f" for="d_cap">Notes</label><textarea id="d_cap" name="caption" rows="4"></textarea></div>${input('Category', 'category')}${input('Tags, separated by commas', 'tags')}`, 'Add idea');
+    if (v) await run(async () => { await api(w('/posts'), { body: { ...v, status: 'IDEA', tags: v.tags.split(',') } }); go(); });
+  });
+  $$('.pc').forEach((b) => {
+    b.addEventListener('click', () => { location.hash = `post/${b.dataset.id}`; });
+    b.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', b.dataset.id));
+  });
+  dropZones('.col', async (el, id) => {
+    const p = items.find((x) => x.id === id);
+    const to = el.dataset.col;
+    if (!p || p.status === to) return;
+    if (to === 'SCHEDULED' && p.status === 'APPROVED') { location.hash = `post/${id}`; toast('Pick a time, then press Schedule.'); return; }
+    if (!can[MOVES[p.status]?.[to]]?.()) { toast(`A post can't go from ${NAMES[p.status]} to ${NAMES[to]}.`, true); return; }
+    let note = '';
+    if (to === 'CHANGES_REQUESTED') { const v = await askChanges(); if (!v) return; note = v.note; }
+    await run(() => api(`/posts/${id}/status`, { body: { to, version: p.version, note } }));
+    go();
+  });
+}
+const askChanges = () => ask('Request changes', '<div><label class="f" for="d_note">What should change?</label><textarea id="d_note" name="note" rows="4" required maxlength="3000"></textarea></div>', 'Request changes');
+
+// ================================================================ to do
+async function todo(seq) {
+  const { items } = await api(w('/posts?status=IN_REVIEW,CHANGES_REQUESTED,PUBLISHING,FAILED&limit=300'));
+  const line = (p, extra = '') => `<div class="row" style="padding:10px 0;border-top:1px solid var(--line)"><div style="flex:1;min-width:200px"><b>${esc(nameOf(p))}</b><div class="sub">${p.targets.map((t) => plat(t.platform)).join(' ')} ${esc(fmt(p.scheduledAt))}</div>${extra}</div><button class="btn small" data-go="post/${p.id}">Open</button></div>`;
+  const part = (title, list, empty) => `<section class="panel"><h3>${title} (${list.length})</h3>${list.join('') || `<p class="hint">${empty}</p>`}</section>`;
+  const manual = items.flatMap((p) => p.targets.filter((t) => t.publishStatus === 'AWAITING_MANUAL').map((t) => line(p, `<div>${esc(t.accountName)}: ${t.publishMode === 'browser' ? 'waiting for the browser helper on your PC' : 'post this by hand now'}</div>`)));
+  draw(seq, `<div class="row bar"><h2>To do</h2></div>${part('Post now', manual, 'No post is waiting to be posted by hand.')}
+    ${part('Waiting for review', items.filter((p) => p.status === 'IN_REVIEW').map((p) => line(p)), 'Nothing to review.')}
+    ${part('Changes requested', items.filter((p) => p.status === 'CHANGES_REQUESTED').map((p) => line(p)), 'No changes requested.')}
+    ${part('Failed', items.filter((p) => p.targets.some((t) => t.publishStatus === 'FAILED')).map((p) => line(p, p.targets.filter((t) => t.publishStatus === 'FAILED').map((t) => `<div class="err">${esc(t.accountName)}: ${esc(t.errorMessage)}</div>`).join(''))), 'Nothing failed.')}`);
+}
+
+// ================================================================ composer
+let ed = null; // the edited copy of the post
+let side = 'comments';
+let snippets = [];
+async function showPost(id, seq) {
+  const [p, sn] = await Promise.all([api(`/posts/${id}`), can.edit() ? api(w('/snippets')).then((r) => r.items) : []]);
+  if (seq !== S.seq) return;
+  if (p.workspaceId !== S.ws.id) {
+    const other = S.me.workspaces.find((x) => x.id === p.workspaceId);
+    if (other) { S.ws = other; $('#ws').value = other.id; await loadWorkspace(); }
+  }
+  snippets = sn;
+  setPost(p);
+}
+function setPost(p) {
+  S.post = p;
+  S.dirty = false;
+  ed = { title: p.title, caption: p.caption, media: [...p.media], tags: p.tags.join(', '), category: p.category, scheduledAt: p.scheduledAt, targets: p.targets.map((t) => ({ accountId: t.accountId, customCaption: t.customCaption, media: t.media })), files: new Map(p.files.map((f) => [f.id, f])) };
+  drawPost();
+  watch();
+}
+/** While a post is being published, look again every few seconds. */
+function watch() {
+  clearTimeout(S.timer);
+  if (S.post.status !== 'PUBLISHING') return;
+  const id = S.post.id;
+  S.timer = setTimeout(async () => {
+    if (current !== `post/${id}`) return;
+    try { const p = await api(`/posts/${id}`); if (current === `post/${id}`) { if (JSON.stringify([p.status, p.targets]) !== JSON.stringify([S.post.status, S.post.targets])) setPost(p); else watch(); } } catch { watch(); }
+  }, 5000);
+}
+const editable = () => can.edit() && !['PUBLISHING', 'PUBLISHED'].includes(S.post.status);
+const accountName = (id) => S.accounts.find((a) => a.id === id)?.accountName || S.post.targets.find((t) => t.accountId === id)?.accountName || 'Channel';
+const accountPlat = (id) => S.accounts.find((a) => a.id === id)?.platform || S.post.targets.find((t) => t.accountId === id)?.platform || '';
+const maxFor = (platform) => S.me.platforms.find((x) => x.id === platform)?.captionMax;
+
+function actions() {
+  const s = S.post.status;
+  const out = [];
+  const b = (act, text, cls = '') => out.push(`<button class="btn ${cls}" type="button" data-act="${act}">${text}</button>`);
+  if (editable()) b('save', 'Save');
+  if (can.edit()) {
+    if (s === 'IDEA') b('to:DRAFT', 'Move to Draft', 'primary');
+    if (['DRAFT', 'CHANGES_REQUESTED'].includes(s)) b('to:IN_REVIEW', 'Send for review', can.approve() ? '' : 'primary');
+    if (['DRAFT', 'CHANGES_REQUESTED'].includes(s) && can.approve()) b('selfApprove', 'Approve', 'ok');
+  }
+  if (s === 'IN_REVIEW' && can.approve()) { b('changes', 'Request changes'); b('to:APPROVED', 'Approve', 'ok'); }
+  if (can.edit() && ['APPROVED', 'SCHEDULED'].includes(s)) {
+    if (s === 'SCHEDULED') b('to:APPROVED', 'Unschedule');
+    if (s === 'APPROVED') { b('now', 'Publish now'); b('slot', 'Next free slot'); b('schedule', 'Schedule', 'primary'); }
+  }
+  if (can.edit()) b('duplicate', 'Duplicate');
+  if (can.edit() && s !== 'PUBLISHING' && (s !== 'PUBLISHED' || can.manage())) b('delete', 'Delete', 'danger');
+  return out.join('');
+}
+function mediaBox(list, key) {
+  return `<div class="thumbs">${list.map((id, i) => { const m = ed.files.get(id); return m ? `<div class="th">${file(m)}<span class="n">${i + 1}</span>${editable() ? `<button class="rm" type="button" data-rm="${key}:${id}" aria-label="Remove ${esc(m.fileName)}">×</button>` : ''}</div>` : ''; }).join('')}
+    ${editable() ? `<button class="btn" type="button" data-pick="${key}">+ Media</button>` : ''}</div>`;
+}
+function drawPost() {
+  const p = S.post;
+  const lock = editable() ? '' : 'disabled';
+  const chosen = new Set(ed.targets.map((t) => t.accountId));
+  const live = new Set(p.targets.filter((t) => t.publishStatus === 'PUBLISHED').map((t) => t.accountId));
+  const showResults = ['PUBLISHING', 'PUBLISHED', 'FAILED'].includes(p.status);
+  app.innerHTML = `<div class="row bar"><button class="btn" type="button" data-go="calendar">← Back</button><h2>${esc(nameOf(p))}</h2>${pill(p.status)}<span class="sub" id="dirty"></span><span class="spacer"></span>${actions()}</div>
+  ${p.approvedBy ? `<p class="hint">Approved by ${esc(p.approvedBy)} on ${esc(fmt(p.approvedAt))}.${['APPROVED', 'SCHEDULED'].includes(p.status) && can.edit() ? ' Editing the caption, media or channels sends it back to review.' : ''}</p>` : ''}
+  ${p.problems.length && !['PUBLISHING', 'PUBLISHED'].includes(p.status) ? `<div class="warn" style="margin-bottom:14px"><b>Fix before scheduling</b><ul>${p.problems.map((x) => `<li>${esc(x.accountName)}: ${x.errors.map(esc).join(' ')}</li>`).join('')}</ul></div>` : ''}
+  <div class="composer"><div>
+    ${showResults ? `<section class="panel"><h3>Publishing</h3>${p.targets.map(resultRow).join('')}</section>` : ''}
+    <section class="panel gap">
+      <div><label class="f" for="pTitle">Title (only your team sees it)</label><input id="pTitle" data-f="title" value="${esc(ed.title)}" maxlength="200" ${lock}></div>
+      <div><span class="f sub"><b>Channels</b></span><div class="row" style="margin-top:4px">${S.accounts.map((a) => `<label class="check btn small"><input type="checkbox" data-acc="${a.id}" ${chosen.has(a.id) ? 'checked' : ''} ${lock || (live.has(a.id) ? 'disabled' : '')}> ${plat(a.platform)} ${esc(a.accountName)}${a.status === 'reauth' ? ' <span class="err">(reconnect)</span>' : ''}</label>`).join('') || '<span class="hint">No channels yet. Add them on the Channels page.</span>'}</div></div>
+      <div><label class="f" for="pCaption">Caption</label><textarea id="pCaption" data-f="caption" rows="8" ${lock}>${esc(ed.caption)}</textarea>
+        <div class="row"><span class="sub" id="count"></span><span class="spacer"></span>${editable() ? `<select id="snip" aria-label="Insert a template or hashtags"><option value="">Insert template or hashtags…</option>${snippets.map((x) => `<option value="${x.id}">${x.kind === 'hashtags' ? '# ' : ''}${esc(x.name)}</option>`).join('')}</select>` : ''}</div></div>
+      <div><span class="f sub"><b>Media</b></span><div style="margin-top:4px">${mediaBox(ed.media, 'main')}</div></div>
+      <div class="g2"><div><label class="f" for="pTime">Planned time (your local time)</label><input id="pTime" type="datetime-local" data-f="time" value="${localInput(ed.scheduledAt)}" ${lock}></div>
+        <div class="g2"><div><label class="f" for="pCat">Category</label><input id="pCat" data-f="category" value="${esc(ed.category)}" maxlength="60" ${lock}></div><div><label class="f" for="pTags">Tags, separated by commas</label><input id="pTags" data-f="tags" value="${esc(ed.tags)}" ${lock}></div></div></div>
+    </section>
+    ${ed.targets.length ? `<section class="panel"><h3>Versions per channel</h3><p class="hint" style="margin-top:0">Change the caption or media for one channel only.</p>${ed.targets.map((t) => `<details class="var" ${t.customCaption != null || t.media ? 'open' : ''}><summary>${plat(accountPlat(t.accountId))} ${esc(accountName(t.accountId))} <span class="sub">${t.customCaption != null || t.media ? 'own version' : 'same as main post'}</span></summary><div class="gap" style="margin-top:10px">
+      <label class="check"><input type="checkbox" data-vc="${t.accountId}" ${t.customCaption != null ? 'checked' : ''} ${lock || (live.has(t.accountId) ? 'disabled' : '')}> Own caption</label>
+      ${t.customCaption != null ? `<div><textarea rows="5" data-vcap="${t.accountId}" aria-label="Caption for ${esc(accountName(t.accountId))}" ${lock || (live.has(t.accountId) ? 'disabled' : '')}>${esc(t.customCaption)}</textarea><span class="sub" data-vcount="${t.accountId}"></span></div>` : ''}
+      <label class="check"><input type="checkbox" data-vm="${t.accountId}" ${t.media ? 'checked' : ''} ${lock || (live.has(t.accountId) ? 'disabled' : '')}> Own media</label>
+      ${t.media ? mediaBox(t.media, t.accountId) : ''}</div></details>`).join('')}</section>` : ''}
+  </div><aside class="panel"><div class="tabs">${[['comments', 'Comments'], ['history', 'History'], ...(can.edit() ? [['links', 'Client link']] : [])].map(([k, t]) => `<button class="btn small ${side === k ? 'on' : ''}" type="button" data-side="${k}">${t}</button>`).join('')}</div><div id="side"></div></aside></div>`;
+  counts();
+  drawSide();
+}
+function resultRow(t) {
+  const edit = can.edit();
+  return `<div class="row" style="padding:10px 0;border-top:1px solid var(--line)"><div style="flex:1;min-width:180px">${plat(t.platform)} <b>${esc(t.accountName)}</b> <span class="pill ${t.publishStatus === 'PUBLISHED' ? 'PUBLISHED' : t.publishStatus === 'FAILED' ? 'FAILED' : 'IN_REVIEW'}">${esc(TNAMES[t.publishStatus])}</span>
+    ${t.errorMessage ? `<div class="err">${esc(t.errorMessage)}</div>` : ''}${t.nextAttemptAt && t.publishStatus === 'PENDING' ? `<div class="sub">Trying again at ${esc(hhmm(t.nextAttemptAt))} (attempt ${t.attempts + 1} of 3)</div>` : ''}
+    ${t.publishStatus === 'AWAITING_MANUAL' && t.publishMode === 'browser' ? '<div class="sub">The browser helper on your PC will post this. You can also post it by hand.</div>' : ''}</div>
+    ${t.platformUrl && !badLink(t.platformUrl) ? `<a class="btn small" href="${esc(t.platformUrl)}" target="_blank" rel="noopener noreferrer">View post</a>` : ''}
+    ${edit && t.publishStatus === 'AWAITING_MANUAL' ? `<button class="btn small primary" type="button" data-manual="${t.id}">Post now</button>` : ''}
+    ${edit && t.publishStatus === 'FAILED' ? `<button class="btn small" type="button" data-donehand="${t.id}">It's already posted</button><button class="btn small primary" type="button" data-retry="${t.id}">Try again</button>` : ''}</div>`;
+}
+function counts() {
+  const n = [...ed.caption].length;
+  const c = $('#count');
+  if (c) c.textContent = `${n} characters${ed.targets.map((t) => maxFor(accountPlat(t.accountId))).filter((m) => m && n > m).length ? ' · too long for one of the channels' : ''}`;
+  $$('[data-vcount]').forEach((el) => { const t = ed.targets.find((x) => x.accountId === Number(el.dataset.vcount)); el.textContent = `${[...t.customCaption].length} of ${maxFor(accountPlat(t.accountId)) || '?'} characters`; });
+}
+function touch() { S.dirty = true; const d = $('#dirty'); if (d) d.textContent = 'Unsaved changes'; }
+const edBody = () => ({ version: S.post.version, title: ed.title, caption: ed.caption, media: ed.media, tags: ed.tags.split(','), category: ed.category, scheduledAt: ed.scheduledAt, targets: ed.targets });
+async function savePost() { const p = await api(`/posts/${S.post.id}`, { method: 'PATCH', body: edBody() }); S.dirty = false; S.post = p; return p; }
+
+app.addEventListener('input', (e) => {
+  if (!ed || !current.startsWith('post/')) return;
+  const f = e.target.dataset.f;
+  if (f === 'time') ed.scheduledAt = toIso(e.target.value);
+  else if (f) ed[f] = e.target.value;
+  else if (e.target.dataset.vcap) ed.targets.find((t) => t.accountId === Number(e.target.dataset.vcap)).customCaption = e.target.value;
+  else return;
+  touch(); counts();
+});
+app.addEventListener('change', (e) => {
+  if (!ed || !current.startsWith('post/')) return;
+  const d = e.target.dataset;
+  const target = (id) => ed.targets.find((t) => t.accountId === Number(id));
+  if (d.acc) { const id = Number(d.acc); ed.targets = e.target.checked ? [...ed.targets, { accountId: id, customCaption: null, media: null }] : ed.targets.filter((t) => t.accountId !== id); }
+  else if (d.vc) target(d.vc).customCaption = e.target.checked ? ed.caption : null;
+  else if (d.vm) target(d.vm).media = e.target.checked ? [...ed.media] : null;
+  else if (e.target.id === 'snip') {
+    const x = snippets.find((v) => v.id === Number(e.target.value)); if (!x) return;
+    const box = $('#pCaption'); const at = box.selectionStart ?? ed.caption.length;
+    ed.caption = x.kind === 'hashtags' ? `${ed.caption.trimEnd()}${ed.caption.trim() ? '\n\n' : ''}${x.content}` : ed.caption.slice(0, at) + x.content + ed.caption.slice(at);
+  } else return;
+  const y = window.scrollY;
+  drawPost(); touch(); window.scrollTo(0, y);
+});
+app.addEventListener('click', async (e) => {
+  if (!ed || !current.startsWith('post/')) return;
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  const p = S.post;
+  if (d.side) { side = d.side; $$('[data-side]').forEach((x) => x.classList.toggle('on', x === b)); drawSide(); }
+  if (d.rm) { const [key, id] = d.rm.split(':'); const strip = (l) => l.filter((x) => x !== Number(id)); if (key === 'main') ed.media = strip(ed.media); else { const t = ed.targets.find((x) => x.accountId === Number(key)); t.media = strip(t.media); } drawPost(); touch(); }
+  if (d.pick) pickMedia(d.pick);
+  if (d.retry) { if (/may or may not be live|Check the channel/.test(p.targets.find((t) => t.id === Number(d.retry)).errorMessage) && !confirm('This post might already be live. Check the channel first, or it could be posted twice.\n\nPost it again?')) return; await run(async () => { await api(`/targets/${d.retry}/retry`, { method: 'POST' }); setPost(await api(`/posts/${p.id}`)); }, b); }
+  if (d.manual) postByHand(d.manual);
+  if (d.donehand) { const v = await ask('Already posted', input('Link to the post (optional)', 'url', '', 'type="url" placeholder="https://"'), 'Mark as published'); if (v) await run(async () => { await api(`/targets/${d.donehand}/manual`, { body: { url: v.url } }); setPost(await api(`/posts/${p.id}`)); }); }
+  if (d.act) await run(() => act(d.act), b);
+});
+async function act(name) {
+  const p = S.post;
+  if (name === 'delete') { if (confirm('Delete this post with its comments and history?')) { await api(`/posts/${p.id}`, { method: 'DELETE' }); S.dirty = false; location.hash = 'board'; } return; }
+  if (name === 'duplicate') { if (S.dirty) await savePost(); const copy2 = await api(`/posts/${p.id}/duplicate`, { method: 'POST' }); location.hash = `post/${copy2.id}`; return; }
+  let note = '';
+  if (name === 'changes') { const v = await askChanges(); if (!v) return; note = v.note; }
+  if (name === 'now' && !confirm(`Publish this post now to ${ed.targets.length} channel${ed.targets.length === 1 ? '' : 's'}?`)) return;
+  if (S.dirty && editable()) {
+    const saved = await savePost();
+    if (name === 'save') { setPost(saved); toast(saved.status !== p.status ? 'Saved. The post went back to review.' : 'Saved.'); return; }
+    if (saved.status !== p.status) { setPost(saved); toast('Saved. Because the content changed, the post needs approval again.'); return; }
+  }
+  if (name === 'save') { toast('Nothing to save.'); return; }
+  const status = (to, version) => api(`/posts/${p.id}/status`, { body: { to, version, note } });
+  let next;
+  if (name === 'selfApprove') { next = await status('IN_REVIEW', S.post.version); next = await status('APPROVED', next.version); }
+  else if (name === 'changes') next = await status('CHANGES_REQUESTED', S.post.version);
+  else if (name.startsWith('to:')) next = await status(name.slice(3), S.post.version);
+  else if (name === 'slot') next = await api(`/posts/${p.id}/schedule`, { body: { nextSlot: true } });
+  else if (name === 'now') next = await api(`/posts/${p.id}/schedule`, { body: { now: true } });
+  else if (name === 'schedule') {
+    if (!ed.scheduledAt) { $('#pTime').focus(); throw new Error('Pick a planned time first, or use Next free slot.'); }
+    next = await api(`/posts/${p.id}/schedule`, { body: { scheduledAt: ed.scheduledAt } });
+  }
+  setPost(name === 'now' ? await new Promise((r) => { setTimeout(r, 1200); }).then(() => api(`/posts/${p.id}`)) : next);
+  toast(name === 'now' ? 'Publishing.' : ['slot', 'schedule'].includes(name) ? `Scheduled for ${fmt(next.scheduledAt)}.` : `Now: ${NAMES[next.status]}.`);
+  refreshBell();
+}
+async function postByHand(id) {
+  const m = await run(() => api(`/targets/${id}/manual`)); if (!m) return;
+  const v = ask(`Post to ${m.accountName}`, `<ol style="margin:0;padding-left:20px" class="gap">
+    <li><b>Copy the caption</b><textarea readonly rows="4" aria-label="Caption">${esc(m.caption)}</textarea><button class="btn small" type="button" id="hCopy">Copy caption</button></li>
+    ${m.media.length ? `<li><b>Download the media</b><div class="row">${m.media.map((f, i) => `<a class="btn small" href="${f.url}?download" download>File ${i + 1}</a>`).join('')}</div></li>` : ''}
+    <li><b>Post it</b><br><a class="btn small primary" href="${esc(m.openUrl)}" target="_blank" rel="noopener noreferrer">Open ${esc(S.me.platforms.find((x) => x.id === m.platform)?.label || m.platform)}</a>${m.platform === 'x' ? ' <span class="sub">The caption is filled in for you.</span>' : ''}</li>
+    <li>${input('Paste the link to the post (optional)', 'url', '', 'type="url" placeholder="https://"')}</li></ol><button class="btn link danger" type="button" id="hSkip">Don't post this one</button>`, 'Mark as published');
+  $('#hCopy').addEventListener('click', () => copy(m.caption));
+  $('#hSkip').addEventListener('click', async () => { $('#dlg').close(''); await run(async () => { await api(`/targets/${id}/manual`, { body: { failed: true } }); setPost(await api(`/posts/${S.post.id}`)); }); });
+  const done = await v;
+  if (done) await run(async () => { await api(`/targets/${id}/manual`, { body: { url: done.url } }); setPost(await api(`/posts/${S.post.id}`)); toast('Marked as published.'); });
+}
+async function pickMedia(key) {
+  const list = key === 'main' ? ed.media : ed.targets.find((t) => t.accountId === Number(key)).media;
+  const lib = await run(() => api(w('/media'))); if (!lib) return;
+  const chosen = [...list];
+  const items = lib.items;
+  const grid = () => { $('#mGrid').innerHTML = items.map((m) => `<button type="button" class="th ${chosen.includes(m.id) ? 'sel' : ''}" data-m="${m.id}" title="${esc(m.fileName)} · ${m.width}×${m.height}">${file(m)}${chosen.includes(m.id) ? `<span class="n">${chosen.indexOf(m.id) + 1}</span>` : ''}</button>`).join('') || '<p class="hint">No files yet. Upload some above.</p>'; };
+  const done = ask('Media', `<div class="row"><input type="file" id="mFile" multiple accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/quicktime" aria-label="Upload files"><span class="sub" id="mMsg">JPG, PNG, GIF, WebP, MP4 or MOV, up to ${S.me.maxUploadMB} MB</span></div><div class="thumbs" id="mGrid"></div><button class="btn link danger" type="button" id="mDel">Delete the selected files that no post uses</button>`, 'Use selected');
+  grid();
+  $('#mGrid').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; const id = Number(b.dataset.m); const i = chosen.indexOf(id); if (i < 0) chosen.push(id); else chosen.splice(i, 1); grid(); });
+  $('#mFile').addEventListener('change', async (e) => {
+    const msg = $('#mMsg');
+    for (const f of [...e.target.files]) {
+      msg.textContent = `Uploading ${f.name}…`; msg.className = 'sub';
+      try { const m = await api(w('/media'), { raw: f, headers: { 'Content-Type': 'application/octet-stream', 'X-File-Name': encodeURIComponent(f.name) } }); items.unshift(m); chosen.push(m.id); grid(); msg.textContent = 'Uploaded.'; } catch (err) { msg.textContent = `${f.name}: ${err.message}`; msg.className = 'sub err'; break; }
+    }
+    e.target.value = '';
+  });
+  $('#mDel').addEventListener('click', async () => {
+    if (!chosen.length || !confirm(`Delete ${chosen.length} selected file${chosen.length === 1 ? '' : 's'}?`)) return;
+    for (const id of [...chosen]) { try { await api(`/media/${id}`, { method: 'DELETE' }); items.splice(items.findIndex((m) => m.id === id), 1); chosen.splice(chosen.indexOf(id), 1); } catch (err) { $('#mMsg').textContent = err.message; $('#mMsg').className = 'sub err'; } }
+    grid();
+  });
+  if (!(await done)) return;
+  items.forEach((m) => ed.files.set(m.id, m));
+  if (key === 'main') ed.media = chosen; else ed.targets.find((t) => t.accountId === Number(key)).media = chosen;
+  drawPost(); touch();
+}
+
+// ---------------------------------------------------------------- side panel: comments, history, client links
+async function drawSide() {
+  const box = $('#side'); const id = S.post.id; const tab = side;
+  const fresh = () => side === tab && S.post?.id === id && box.isConnected;
+  try {
+    if (tab === 'comments') { const { items } = await api(`/posts/${id}/comments`); if (fresh()) drawComments(box, items); }
+    if (tab === 'history') { const { items } = await api(`/posts/${id}/revisions`); if (fresh()) drawHistory(box, items); }
+    if (tab === 'links') { const { items } = await api(`/posts/${id}/review-links`); if (fresh()) drawLinks(box, items); }
+  } catch (e) { if (fresh()) box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+function drawComments(box, items) {
+  const handles = new Set(S.members.map((m) => m.handle.toLowerCase()));
+  const text = (v) => esc(v).replace(/@([a-z0-9][a-z0-9_-]*)/gi, (all, h) => (handles.has(h.toLowerCase()) ? `<span class="mention">${all}</span>` : all));
+  const pin = (c) => { const t = S.post.targets.find((x) => x.id === c.targetId); return `${t ? ` · on ${esc(t.accountName)}` : ''}${c.mediaSeconds != null ? ` · at ${Math.floor(c.mediaSeconds / 60)}:${two(Math.floor(c.mediaSeconds % 60))}` : ''}`; };
+  const one = (c, reply) => `<div class="cm ${reply ? 'reply' : ''} ${c.isInternal ? 'internal' : ''} ${c.isResolved ? 'done' : ''}"><b>${esc(c.authorName)}</b> <span class="sub">${esc(fmt(c.createdAt))}${pin(c)}${c.isInternal ? ' · <b>internal</b>' : ''}${c.isResolved ? ' · resolved' : ''}</span><p>${text(c.body)}</p><div class="row">
+    ${!reply && can.comment() ? `<button class="btn link" type="button" data-reply="${c.id}">Reply</button>` : ''}${!reply && (can.edit() || c.authorId === S.me.user.id) && can.comment() ? `<button class="btn link" type="button" data-resolve="${c.id}" data-to="${!c.isResolved}">${c.isResolved ? 'Reopen' : 'Resolve'}</button>` : ''}
+    ${c.authorId === S.me.user.id || can.manage() ? `<button class="btn link" type="button" data-delc="${c.id}">Delete</button>` : ''}</div></div>`;
+  const video = [...ed.files.values()].some((m) => m.mime.startsWith('video/'));
+  box.innerHTML = `${can.comment() ? `<form id="cForm" class="gap"><div id="cReply" class="sub" hidden></div><textarea id="cBody" rows="3" maxlength="3000" required aria-label="Comment" placeholder="Write a comment. Mention someone with @name"></textarea>
+    <div class="row">${S.members.map((m) => `<button class="btn small" type="button" data-at="${esc(m.handle)}">@${esc(m.handle)}</button>`).join('')}</div>
+    <div class="row">${S.post.targets.length ? `<select id="cTarget" aria-label="About"><option value="">Whole post</option>${S.post.targets.map((t) => `<option value="${t.id}">${esc(t.accountName)}</option>`).join('')}</select>` : ''}${video ? '<input id="cSec" type="number" min="0" step="1" placeholder="Video second" aria-label="Video second" style="width:130px">' : ''}
+    ${can.edit() ? '<label class="check"><input type="checkbox" id="cInt"> Internal (hidden from clients)</label>' : ''}<span class="spacer"></span><button class="btn primary small" type="submit">Comment</button></div></form>` : ''}
+    <div style="margin-top:12px">${items.filter((c) => !c.parentId).map((c) => one(c) + items.filter((r) => r.parentId === c.id).map((r) => one(r, true)).join('')).join('') || '<p class="hint">No comments yet.</p>'}</div>`;
+  let parentId = null;
+  $('#cForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    run(async () => {
+      await api(`/posts/${S.post.id}/comments`, { body: { body: $('#cBody').value, parentId, isInternal: $('#cInt')?.checked, targetId: $('#cTarget')?.value || null, mediaSeconds: $('#cSec')?.value ? Number($('#cSec').value) : null } });
+      drawSide();
+    }, $('[type=submit]', e.target));
+  });
+  box.onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.dataset;
+    if (d.at) { const t = $('#cBody'); t.value += `${t.value && !/\s$/.test(t.value) ? ' ' : ''}@${d.at} `; t.focus(); }
+    if (d.reply) { parentId = Number(d.reply); const r = $('#cReply'); r.hidden = false; r.textContent = `Replying to ${items.find((c) => c.id === parentId).authorName}`; $('#cBody').focus(); }
+    if (d.resolve) run(async () => { await api(`/comments/${d.resolve}`, { method: 'PATCH', body: { isResolved: d.to === 'true' } }); drawSide(); });
+    if (d.delc && confirm('Delete this comment and its replies?')) run(async () => { await api(`/comments/${d.delc}`, { method: 'DELETE' }); drawSide(); });
+  };
+}
+function drawHistory(box, items) {
+  box.innerHTML = items.map((r, i) => `<div class="cm"><b>${esc(r.editorName)}</b> <span class="sub">${esc(fmt(r.createdAt))}</span><p>${esc(r.changeSummary)}</p><details><summary class="sub">Show this version</summary><p>${esc(r.snapshot.caption) || '<i>No caption</i>'}</p>
+    ${r.snapshot.targets.filter((t) => t.customCaption != null).map((t) => `<p><b>${esc(t.accountName || accountName(t.accountId))}:</b> ${esc(t.customCaption)}</p>`).join('')}<p class="sub">${r.snapshot.media.length} file(s) · ${r.snapshot.targets.length} channel(s)${r.snapshot.scheduledAt ? ` · ${esc(fmt(r.snapshot.scheduledAt))}` : ''}</p></details>
+    ${i && editable() ? `<button class="btn link" type="button" data-restore="${r.id}">Restore this version</button>` : ''}</div>`).join('');
+  box.onclick = (e) => {
+    const b = e.target.closest('[data-restore]'); if (!b) return;
+    if (!confirm(`${S.dirty ? 'Your unsaved changes will be lost. ' : ''}Restore this version? The current one stays in the history.`)) return;
+    run(async () => { setPost(await api(`/revisions/${b.dataset.restore}/restore`, { method: 'POST' })); toast('Version restored.'); }, b);
+  };
+}
+function drawLinks(box, items) {
+  box.innerHTML = `<p class="hint" style="margin-top:0">Your client can see, comment on and approve this post without an account. Internal comments stay hidden.</p><button class="btn primary small" type="button" id="lNew">Create link</button>
+    ${items.map((l) => `<div class="cm"><b>${esc(l.label || 'Client link')}</b><div class="sub">${l.canApprove ? 'Can approve' : 'View and comment only'} · ${l.expired ? '<span class="err">expired</span>' : `until ${esc(fmt(l.expiresAt))}`}</div><button class="btn link danger" type="button" data-revoke="${l.id}">Remove link</button></div>`).join('')}`;
+  box.onclick = async (e) => {
+    const r = e.target.closest('[data-revoke]');
+    if (r) run(async () => { await api(`/review-links/${r.dataset.revoke}`, { method: 'DELETE' }); drawSide(); });
+    if (!e.target.closest('#lNew')) return;
+    const v = await ask('Client link', `${input('Client name', 'label', '', 'maxlength="60"')}${select('Works for', 'days', [['3', '3 days'], ['7', '7 days'], ['14', '14 days'], ['30', '30 days']], '7')}<label class="check"><input type="checkbox" name="canApprove" checked> Client can approve</label>`, 'Create link');
+    if (!v) return;
+    const l = await run(() => api(`/posts/${S.post.id}/review-links`, { body: { label: v.label, days: v.days, canApprove: !!v.canApprove } })); if (!l) return;
+    drawSide();
+    const done = ask('Send this link to your client', `<div class="key">${esc(l.url)}</div><p class="hint">It's shown only once. It works until ${esc(fmt(l.expiresAt))}.${S.post.status !== 'IN_REVIEW' ? ' The client can approve once the post is in review.' : ''}</p>`, 'Copy link');
+    if (await done) copy(l.url);
+  };
+}
+
+// ================================================================ channels
+const MODE = { api: 'Automatic', manual: 'One-click by hand', browser: 'Browser helper (your PC)' };
+/** Weekly slots are stored in UTC and shown in local time. */
+function slotLocal(x) { const [h, m] = x.timeUtc.split(':').map(Number); const n = new Date(); const d = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() - n.getUTCDay() + x.dayOfWeek, h, m)); return { day: d.getDay(), time: `${two(d.getHours())}:${two(d.getMinutes())}` }; }
+function slotUtc(day, time) { const [h, m] = time.split(':').map(Number); const n = new Date(); const d = new Date(n.getFullYear(), n.getMonth(), n.getDate() - n.getDay() + day, h, m); return { dayOfWeek: d.getUTCDay(), timeUtc: `${two(d.getUTCHours())}:${two(d.getUTCMinutes())}` }; }
+async function channels(seq) {
+  S.accounts = (await api(w('/accounts'))).items;
+  const manage = can.manage();
+  const oauth = S.me.platforms.filter((p) => p.oauth);
+  if (!draw(seq, `<div class="row bar"><h2>Channels</h2></div>
+    ${manage ? `<section class="panel"><h3>Add a channel</h3><div class="row">${oauth.filter((p) => p.configured || p.id !== 'x').map((p) => `<button class="btn" type="button" data-connect="${p.id}" ${p.configured ? '' : 'disabled title="Not set up on the server yet"'}>${plat(p.id)} Connect ${esc(p.label)}</button>`).join('')}<button class="btn" type="button" id="addManual">+ Channel posted by hand</button>${S.me.platforms.some((p) => p.id === 'mock') ? '<button class="btn" type="button" id="addMock">+ Mock channel (testing)</button>' : ''}</div>
+      <p class="hint">${oauth.some((p) => !p.configured && p.id !== 'x') ? 'Greyed-out platforms need free app keys on the server (see SOCIAL_MODULE_README.md). Until then, add them as a channel posted by hand.' : 'Connect opens the platform\'s own sign-in page.'} Add X as a channel posted by hand, because its API charges for every post.</p></section>` : ''}
+    ${S.accounts.map((a) => `<section class="panel" data-a="${a.id}"><div class="row">${plat(a.platform)}<b>${esc(a.accountName)}</b>${a.status === 'reauth' ? '<span class="pill FAILED">Reconnect needed</span>' : ''}<span class="sub">${esc(MODE[a.publishMode])}${a.tokenExpiresAt && !a.canRefresh ? ` · reconnect before ${esc(fmt(a.tokenExpiresAt))}` : ''}</span><span class="spacer"></span>
+      ${manage && a.platform !== 'mock' ? `<select data-pm aria-label="How to publish">${Object.entries(MODE).filter(([k]) => (k !== 'api' || a.hasToken) && (k !== 'browser' || a.platform === 'x')).map(([k, t]) => `<option value="${k}" ${k === a.publishMode ? 'selected' : ''}>${t}</option>`).join('')}</select>` : ''}
+      ${manage ? '<button class="btn small danger" type="button" data-remove>Remove</button>' : ''}</div>
+      <div class="row" style="margin-top:12px"><span class="sub"><b>Weekly slots</b> (your local time)</span>${a.slots.map((x, i) => ({ ...slotLocal(x), i })).sort((p, q) => p.day - q.day || p.time.localeCompare(q.time)).map((l) => `<span class="chip">${DAYS[l.day]} ${l.time}${manage ? `<button type="button" data-ds="${l.i}" aria-label="Remove ${DAYS[l.day]} ${l.time}">×</button>` : ''}</span>`).join('') || '<span class="hint">None</span>'}
+      ${manage ? '<button class="btn small" type="button" data-as>+ Add slots</button>' : ''}</div></section>`).join('') || '<section class="panel empty">No channels yet.</section>'}`)) return;
+  $$('[data-connect]').forEach((b) => b.addEventListener('click', () => run(async () => { const { url } = await api(w(`/connect/${b.dataset.connect}`), { method: 'POST' }); location.href = url; }, b)));
+  $('#addManual')?.addEventListener('click', async () => {
+    const v = await ask('Channel posted by hand', `${select('Platform', 'platform', oauth.map((p) => [p.id, p.label]), 'x')}${input('Account name', 'accountName', '', 'required placeholder="@taminsight"')}${input('Profile link (optional)', 'profileUrl', '', 'type="url" placeholder="https://"')}${select('How to post', 'publishMode', [['manual', 'One-click by hand: you get an alert and press Post'], ['browser', 'Browser helper on your PC (X only)']], 'manual')}`, 'Add channel');
+    if (v) await run(async () => { await api(w('/accounts'), { body: v }); go(); });
+  });
+  $('#addMock')?.addEventListener('click', async () => { const v = await ask('Mock channel', input('Name', 'accountName', 'Test channel', 'required'), 'Add'); if (v) await run(async () => { await api(w('/accounts'), { body: { ...v, platform: 'mock' } }); go(); }); });
+  $$('[data-a]').forEach((el) => {
+    const a = S.accounts.find((x) => x.id === Number(el.dataset.a));
+    const saveSlots = (slots) => run(async () => { await api(`/accounts/${a.id}/slots`, { method: 'PUT', body: { slots } }); go(); });
+    $('[data-pm]', el)?.addEventListener('change', (e) => run(async () => { await api(`/accounts/${a.id}`, { method: 'PATCH', body: { publishMode: e.target.value } }); toast('Saved.'); go(); }));
+    $('[data-remove]', el)?.addEventListener('click', () => { if (confirm(`Remove ${a.accountName}? Scheduled posts won't be published there.`)) run(async () => { await api(`/accounts/${a.id}`, { method: 'DELETE' }); go(); }); });
+    $$('[data-ds]', el).forEach((b) => b.addEventListener('click', () => saveSlots(a.slots.filter((_, i) => i !== Number(b.dataset.ds)))));
+    $('[data-as]', el)?.addEventListener('click', async () => {
+      const v = await ask('Add weekly slots', `<div class="row">${DAYS.map((d, i) => `<label class="check"><input type="checkbox" name="d${i}"> ${d}</label>`).join('')}</div>${input('Time', 'time', '09:00', 'type="time" required')}`, 'Add');
+      if (v) saveSlots([...a.slots, ...DAYS.map((_, i) => i).filter((i) => v[`d${i}`]).map((i) => slotUtc(i, v.time))]);
+    });
+  });
+}
+
+// ================================================================ templates
+async function library(seq) {
+  const { items } = await api(w('/snippets'));
+  const group = (kind, title, add) => `<section class="panel"><div class="row"><h3 style="margin:0">${title}</h3><span class="spacer"></span><button class="btn small" type="button" data-new="${kind}">${add}</button></div>${items.filter((x) => x.kind === kind).map((x) => `<div class="cm"><b>${esc(x.name)}</b><p>${esc(x.content)}</p><button class="btn link" type="button" data-edit="${x.id}">Edit</button><button class="btn link danger" type="button" data-del="${x.id}">Delete</button></div>`).join('') || '<p class="hint">None yet.</p>'}</section>`;
+  if (!draw(seq, `<div class="row bar"><h2>Templates</h2></div>${group('caption', 'Caption templates', '+ Template')}${group('hashtags', 'Hashtag groups', '+ Hashtag group')}`)) return;
+  const edit = async (x) => { const v = await ask(x.id ? 'Edit' : x.kind === 'caption' ? 'New template' : 'New hashtag group', `${input('Name', 'name', x.name, 'required maxlength="120"')}<div><label class="f" for="d_content">${x.kind === 'caption' ? 'Text' : 'Hashtags, separated by spaces'}</label><textarea id="d_content" name="content" rows="6" required>${esc(x.content)}</textarea></div>`); if (v) await run(async () => { await api(x.id ? `/snippets/${x.id}` : w('/snippets'), { method: x.id ? 'PATCH' : 'POST', body: { ...v, kind: x.kind } }); go(); }); };
+  $$('[data-new]').forEach((b) => b.addEventListener('click', () => edit({ kind: b.dataset.new, name: '', content: '' })));
+  $$('[data-edit]').forEach((b) => b.addEventListener('click', () => edit(items.find((x) => x.id === Number(b.dataset.edit)))));
+  $$('[data-del]').forEach((b) => b.addEventListener('click', () => { if (confirm('Delete this?')) run(async () => { await api(`/snippets/${b.dataset.del}`, { method: 'DELETE' }); go(); }); }));
+}
+
+// ================================================================ analytics
+let days = 30;
+async function analytics(seq) {
+  const { totals, items } = await api(w(`/analytics?from=${new Date(Date.now() - days * 86400000).toISOString()}`));
+  const n = (v) => (v == null ? '–' : Number(v).toLocaleString('en-US'));
+  const card = (v, l) => `<div class="card"><div class="n">${n(v)}</div><div class="l">${l}</div></div>`;
+  if (!draw(seq, `<div class="row bar"><h2>Analytics</h2><span class="spacer"></span><select id="aDays" aria-label="Period">${[7, 30, 90, 365].map((d) => `<option value="${d}" ${d === days ? 'selected' : ''}>Last ${d} days</option>`).join('')}</select></div>
+    <div class="cards">${card(totals.published, 'Published')}${card(totals.impressions, 'Impressions')}${card(totals.likes, 'Likes')}${card(totals.comments, 'Comments')}${card(totals.shares, 'Shares')}${card(totals.clicks, 'Clicks')}</div>
+    <div class="panel flush"><table class="list"><thead><tr><th>Post</th><th>Channel</th><th>Published</th><th class="num">Impressions</th><th class="num">Likes</th><th class="num">Comments</th><th class="num">Shares</th><th class="num">Clicks</th></tr></thead><tbody>
+    ${items.map((r) => `<tr><td><button class="btn link" type="button" data-go="post/${r.postId}">${esc(r.title || 'Untitled')}</button></td><td>${plat(r.platform)} ${esc(r.accountName)}</td><td>${esc(fmt(r.publishedAt))}</td>${['impressions', 'likes', 'comments', 'shares', 'clicks'].map((k) => `<td class="num">${n(r[k])}</td>`).join('')}</tr>`).join('') || '<tr><td colspan="8" class="empty">Nothing was published in this period.</td></tr>'}</tbody></table></div>
+    <p class="hint">Numbers are fetched every 6 hours for 30 days after publishing. A dash means the platform doesn't report it, or the post was published by hand or by the browser helper.</p>`)) return;
+  $('#aDays').addEventListener('change', (e) => { days = Number(e.target.value); go(); });
+}
+
+// ================================================================ team
+const ROLE = { OWNER: 'Owner', ADMIN: 'Admin', EDITOR: 'Editor', REVIEWER: 'Reviewer / client', VIEWER: 'Viewer' };
+const ROLE_HELP = { OWNER: 'Everything.', ADMIN: 'Manages channels and people, edits and approves.', EDITOR: 'Writes, edits and schedules approved posts.', REVIEWER: 'Comments, approves and asks for changes. Can\'t see internal notes.', VIEWER: 'Only looks.' };
+async function team(seq) {
+  S.members = (await api(w('/members'))).items;
+  const manage = can.manage();
+  const roles = Object.entries(ROLE).filter(([k]) => k !== 'OWNER' || role() === 'OWNER');
+  if (!draw(seq, `<div class="row bar"><h2>Team</h2><span class="spacer"></span>${manage ? '<button class="btn" type="button" id="wsEdit">Workspace settings</button><button class="btn primary" type="button" id="mAdd">+ Add person</button>' : ''}</div>
+    <div class="panel flush"><table class="list"><thead><tr><th>Name</th><th>Role</th><th></th></tr></thead><tbody>${S.members.map((m) => `<tr><td><b>${esc(m.name)}</b> <span class="sub">@${esc(m.handle)}</span></td><td>${manage && !m.isOwner && (m.role !== 'OWNER' || role() === 'OWNER') ? `<select data-role="${m.id}" aria-label="Role of ${esc(m.name)}" style="width:auto">${roles.map(([k, t]) => `<option value="${k}" ${k === m.role ? 'selected' : ''}>${t}</option>`).join('')}</select>` : esc(ROLE[m.role])}</td>
+      <td class="num">${S.me.user.isOwner ? `<button class="btn small" type="button" data-key="${m.id}">${m.isOwner ? 'Create key' : 'New sign-in key'}</button>` : ''} ${manage && !m.isOwner ? `<button class="btn small danger" type="button" data-rmm="${m.id}">Remove</button>` : ''}</td></tr>`).join('')}</tbody></table></div>
+    <section class="panel" style="margin-top:14px"><h3>What each role can do</h3>${Object.entries(ROLE).map(([k, t]) => `<div><b>${t}:</b> ${ROLE_HELP[k]}</div>`).join('')}<p class="hint">People sign in at <b>${esc(location.origin + BASE)}</b> with their key. They never see your invoices, projects or applications.</p></section>`)) return;
+  const showKey = async (name, key) => { if (await ask(`Sign-in key for ${name}`, `<div class="key">${esc(key)}</div><p class="hint">It's shown only once. Send it privately, with the address ${esc(location.origin + BASE)}.</p>`, 'Copy key')) copy(key); };
+  $('#mAdd')?.addEventListener('click', async () => {
+    const v = await ask('Add person', `${input('Name', 'name', '', 'maxlength="100"')}${input('@name for mentions', 'handle', '', 'required placeholder="rahim"')}${input('Email (optional)', 'email', '', 'type="email"')}${select('Role', 'role', roles, 'EDITOR')}<p class="hint">Someone who already has a key: enter only their @name.</p>`, 'Add');
+    if (v) await run(async () => { const m = await api(w('/members'), { body: v }); await team(S.seq); if (m.key) showKey(m.name, m.key); });
+  });
+  $('#wsEdit')?.addEventListener('click', async () => {
+    const v = await ask('Workspace settings', `${input('Name', 'name', S.ws.name, 'required maxlength="120"')}${input('Client', 'client', S.ws.client)}${S.me.user.isOwner ? '<label class="check err"><input type="checkbox" name="del"> Delete this workspace (only when it has no posts or media)</label>' : ''}`);
+    if (v) await run(async () => { if (v.del) { await api(w(''), { method: 'DELETE' }); location.hash = 'calendar'; } else await api(w(''), { method: 'PATCH', body: v }); await boot(); });
+  });
+  $$('[data-role]').forEach((s) => s.addEventListener('change', () => run(async () => { await api(w(`/members/${s.dataset.role}`), { method: 'PATCH', body: { role: s.value } }); toast('Role changed.'); }).then(() => team(S.seq))));
+  $$('[data-rmm]').forEach((b) => b.addEventListener('click', () => { if (confirm('Remove this person from the workspace?')) run(async () => { await api(w(`/members/${b.dataset.rmm}`), { method: 'DELETE' }); go(); }); }));
+  $$('[data-key]').forEach((b) => b.addEventListener('click', () => { const m = S.members.find((x) => x.id === Number(b.dataset.key)); if (confirm(`Create a new key for ${m.name}? Their old key stops working.`)) run(async () => showKey(m.name, (await api(`/users/${m.id}/reset-key`, { method: 'POST' })).key)); }));
+}
+
+boot().catch((e) => { app.innerHTML = `<div class="empty err">${esc(e.message)}</div>`; });
+})();
+</script>
+</body>
+</html>

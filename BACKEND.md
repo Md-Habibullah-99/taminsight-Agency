@@ -31,6 +31,9 @@ no command line needed. Bookmark it.
   sheets (for everything, one year or month folder, or one project); **CSV** gives the projects or
   transactions table. Both open in Excel and upload to Google Sheets.
 
+- **Social:** plan, review and publish social media posts with your team and clients. See
+  [SOCIAL_MODULE_README.md](SOCIAL_MODULE_README.md).
+
 Security: the panel's address isn't linked anywhere, and any other `/api/...` address answers like
 it doesn't exist. The real protection is the password. After 5 wrong passwords an IP is locked out
 for 15 minutes. Sessions last 12 hours and use a secure, HttpOnly cookie. Changing the password
@@ -81,6 +84,9 @@ npm run db:migrate:remote                   # creates the tables (run again afte
 npx wrangler secret put ADMIN_PASSWORD      # the password you'll type on the login page
 npx wrangler secret put ADMIN_PATH          # hidden address, must start with /api/  e.g. /api/desk-xxxxxxxxxxxx
 npx wrangler secret put IP_SALT             # any random string
+npx wrangler kv namespace create SOCIAL_MEDIA_KV    # social module: images and videos; copy the id into wrangler.toml
+npx wrangler queues create taminsight-social        # social module: publishing queue
+npx wrangler secret put SOCIAL_TOKEN_KEY    # social module: 32+ random characters
 npx wrangler secret put OPENWEATHER_API_KEY
 npx wrangler secret put ADMIN_TOKEN         # optional: only for scripts that call /api/admin/* directly
 npm run deploy
@@ -93,8 +99,7 @@ doesn't need it anymore, and anything prefixed `VITE_` is published in the JS bu
 
 ```bash
 cp .dev.vars.example .dev.vars              # fill in the values
-npm run db:migrate:local
-npm run build && npm run dev:api            # Worker + local D1 on :8787
+npm run build && npm run dev:api            # Worker + local D1 on :8787 (applies new migrations first)
 npm run dev                                 # Vite on :5173, proxies /api to :8787
 ```
 

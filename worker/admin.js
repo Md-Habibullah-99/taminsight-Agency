@@ -39,7 +39,7 @@ export function safeEqual(a, b) {
   return diff === 0;
 }
 
-async function hmac(secret, message) {
+export async function hmac(secret, message) {
   const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return hex(await crypto.subtle.sign('HMAC', key, enc.encode(message)));
 }
@@ -57,7 +57,7 @@ export function cleanPassword(value) {
 }
 
 // Changing ADMIN_PASSWORD (or SESSION_SECRET) signs everyone out.
-const sessionSecret = (env) => `${env.SESSION_SECRET || ''}|${env.ADMIN_PASSWORD}`;
+export const sessionSecret = (env) => `${env.SESSION_SECRET || ''}|${env.ADMIN_PASSWORD}`;
 
 // ---------------------------------------------------------------- config
 
@@ -83,7 +83,7 @@ export function isLocalDev(request, env) {
 
 // ---------------------------------------------------------------- sessions
 
-function readCookie(request, name) {
+export function readCookie(request, name) {
   const header = request.headers.get('cookie') || '';
   for (const part of header.split(';')) {
     const [k, ...v] = part.trim().split('=');
@@ -112,7 +112,7 @@ const sessionCookie = (request, env, value, maxAge) => (isLocalDev(request, env)
 
 // ---------------------------------------------------------------- pages
 
-const pageHeaders = (nonce) => ({
+export const pageHeaders = (nonce) => ({
   'content-type': 'text/html; charset=utf-8',
   'cache-control': 'no-store',
   'x-robots-tag': 'noindex, nofollow',
@@ -133,7 +133,7 @@ const pageHeaders = (nonce) => ({
   ].join('; '),
 });
 
-function render(template, base, extra = {}) {
+export function render(template, base, extra = {}) {
   const nonce = crypto.randomUUID().replace(/-/g, '');
   let html = template.replaceAll('{{NONCE}}', nonce).replaceAll('{{BASE}}', base);
   for (const [k, v] of Object.entries(extra)) html = html.replaceAll(`{{${k}}}`, v);

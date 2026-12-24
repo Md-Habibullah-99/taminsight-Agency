@@ -21,6 +21,8 @@
   .top nav { display:flex; gap:4px; }
   .top nav button { background:none; border:0; color:#bbb; padding:8px 14px; border-radius:8px; font-weight:600; }
   .top nav button.active, .top nav button:hover { background:#262626; color:#fff; }
+  .top nav a { color:#bbb; padding:8px 14px; border-radius:8px; font-weight:600; text-decoration:none; }
+  .top nav a:hover { background:#262626; color:#fff; }
   .top form { margin-left:auto; }
   .top form button { background:none; border:1px solid #444; color:#ddd; padding:6px 12px; border-radius:8px; }
 
@@ -204,6 +206,7 @@
   }
   @media (max-width: 640px) {
     .top { gap:8px; padding:0 10px; } .top .brand { display:none; }
+    .top nav { overflow-x:auto; }
     .g2, .g3 { grid-template-columns:1fr; }
     table.list .hide-sm { display:none; }
     .tree .proj { grid-template-columns:minmax(0,1fr) 90px; padding-left:24px; }
@@ -221,6 +224,7 @@
     <button type="button" data-view="projects">Projects</button>
     <button type="button" data-view="invoices">Invoices</button>
     <button type="button" data-view="receipts">Receipts</button>
+    <a href="/api/social">Social</a>
   </nav>
   <form method="post" action="{{BASE}}/logout"><button type="submit">Sign out</button></form>
 </header>

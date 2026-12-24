@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Post review</title>
+<style nonce="{{NONCE}}">
+  :root { --ink:#111; --muted:#6b6b6b; --line:#e3e3e3; --ok:#1d7a3a; --danger:#b00020; }
+  * { box-sizing:border-box; } [hidden] { display:none !important; }
+  body { margin:0; background:#f5f5f3; color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif; }
+  header { background:#0f0f0f; color:#fff; padding:16px 20px; font-weight:800; letter-spacing:1px; }
+  main { max-width:680px; margin:0 auto; padding:24px 16px 60px; display:grid; gap:16px; }
+  h1 { font-size:22px; margin:0; } h2 { font-size:15px; margin:0 0 10px; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .sub { color:var(--muted); font-size:13px; }
+  .caption { white-space:pre-wrap; word-break:break-word; margin:0; }
+  .media { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); margin-top:12px; }
+  .media img, .media video { width:100%; border-radius:8px; display:block; background:#eee; }
+  input, textarea { width:100%; font:inherit; padding:10px; border:1px solid #d4d4d4; border-radius:8px; }
+  label { display:block; font-size:12px; font-weight:600; margin:10px 0 4px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  button { font:inherit; font-weight:600; padding:10px 16px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background:var(--ok); border-color:var(--ok); color:#fff; } button:disabled { opacity:.5; }
+  .c { padding:10px 0; border-top:1px solid var(--line); white-space:pre-wrap; word-break:break-word; } .c.reply { margin-left:22px; }
+  .msg { min-height:1.4em; } .msg.err { color:var(--danger); } .msg.ok { color:var(--ok); }
+</style>
+</head>
+<body>
+<header>TAMINSIGHT</header>
+<main>
+  <div><h1 id="title">Loading…</h1><div class="sub" id="meta"></div></div>
+  <div id="versions" style="display:grid;gap:16px"></div>
+  <section class="panel" id="respond" hidden>
+    <h2 id="respondTitle">Your answer</h2>
+    <label for="name">Your name</label><input id="name" maxlength="60" autocomplete="name">
+    <label for="note">Message</label><textarea id="note" rows="3" maxlength="3000"></textarea>
+    <div class="row">
+      <button type="button" class="primary" id="approve">Approve post</button>
+      <button type="button" id="changes">Request changes</button>
+      <button type="button" id="comment">Only comment</button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+  </section>
+  <section class="panel" id="commentsBox" hidden><h2>Comments</h2><div id="comments"></div></section>
+</main>
+<script nonce="{{NONCE}}">
+(() => {
+'use strict';
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const url = location.pathname.replace(/\/$/, '');
+let post;
+async function call(path, body) {
+  const res = await fetch(url + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+  return data;
+}
+const LABEL = { linkedin: 'LinkedIn', x: 'X', facebook: 'Facebook', instagram: 'Instagram', mock: 'Test channel' };
+const STATUS = { IN_REVIEW: 'Waiting for your review', APPROVED: 'Approved', SCHEDULED: 'Approved and scheduled', CHANGES_REQUESTED: 'Changes requested', PUBLISHED: 'Published', PUBLISHING: 'Being published' };
+async function load() {
+  post = await call('/data');
+  $('#title').textContent = post.title;
+  $('#meta').textContent = [STATUS[post.status] || 'Being prepared', post.scheduledAt && `Planned for ${new Date(post.scheduledAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}`].filter(Boolean).join(' · ');
+  const file = (id) => { const m = post.files.find((f) => f.id === id); return !m ? '' : m.mime.startsWith('video/') ? `<video src="${m.url}" controls preload="metadata"></video>` : `<img src="${m.url}" alt="">`; };
+  $('#versions').innerHTML = post.versions.map((v) => `<article class="panel">${v.platform ? `<h2>${esc(LABEL[v.platform] || v.platform)} <span class="sub">${esc(v.accountName)}</span></h2>` : ''}
+    <p class="caption">${esc(v.caption)}</p>${v.media.length ? `<div class="media">${v.media.map(file).join('')}</div>` : ''}</article>`).join('');
+  const decide = post.canApprove && post.status === 'IN_REVIEW';
+  $('#respond').hidden = false;
+  $('#approve').hidden = $('#changes').hidden = !decide;
+  $('#comment').textContent = decide ? 'Only comment' : 'Send comment';
+  $('#respondTitle').textContent = decide ? 'Your answer' : 'Leave a comment';
+  if (!$('#name').value) $('#name').value = post.name;
+  $('#commentsBox').hidden = !post.comments.length;
+  const roots = post.comments.filter((c) => !c.parentId);
+  const one = (c, cls = '') => `<div class="c ${cls}"><b>${esc(c.authorName)}</b> <span class="sub">${esc(new Date(c.createdAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))}${c.isResolved ? ' · resolved' : ''}</span>\n${esc(c.body)}</div>`;
+  $('#comments').innerHTML = roots.map((r) => one(r) + post.comments.filter((c) => c.parentId === r.id).map((c) => one(c, 'reply')).join('')).join('');
+}
+function say(text, cls) { $('#msg').textContent = text; $('#msg').className = `msg ${cls}`; }
+async function send(path, body, done) {
+  const buttons = document.querySelectorAll('#respond button');
+  buttons.forEach((b) => { b.disabled = true; });
+  try {
+    await call(path, { name: $('#name').value, ...body });
+    $('#note').value = '';
+    await load();
+    say(done, 'ok');
+  } catch (e) { say(e.message, 'err'); if (/changed this post/.test(e.message)) load().catch(() => {}); }
+  buttons.forEach((b) => { b.disabled = false; });
+}
+$('#approve').addEventListener('click', () => send('/decision', { decision: 'approve', version: post.version, note: $('#note').value }, 'Thank you. The post is approved.'));
+$('#changes').addEventListener('click', () => send('/decision', { decision: 'changes', version: post.version, note: $('#note').value }, 'Thank you. The team has been told what to change.'));
+$('#comment').addEventListener('click', () => send('/comments', { body: $('#note').value }, 'Comment sent.'));
+load().catch((e) => { $('#title').textContent = 'Link not available'; $('#meta').textContent = e.message; });
+})();
+</script>
+</body>
+</html>
